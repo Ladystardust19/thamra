@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { pageMetadata, SITE_URL } from "@/lib/seo";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import HeroCover from "@/components/HeroCover";
@@ -8,6 +10,12 @@ import QuizCTABanner from "@/components/QuizCTABanner";
 import FormulaMap from "@/components/quiz/FormulaMap";
 import PricingSection from "@/components/PricingSection";
 import FormulaSelector from "@/components/FormulaSelector";
+
+export const metadata = pageMetadata(
+  "/",
+  "თამრა (THAMRA) — თმის მოვლა შიგნიდან",
+  "გაიცანი THAMRA-ს თმის მოვლის ფორმულები: Venice Hair Elixir, Nano Collagen Hair Active DA-1 და Hair Cell NAD+. დაათვალიერე შემადგენლობა და პროგრამები.",
+);
 
 /* ------------------------------------------------------------------ */
 /* Data                                                                */
@@ -324,6 +332,27 @@ function Stars() {
 export default function Home() {
   return (
     <main className="w-full overflow-x-hidden">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": `${SITE_URL}/#website`,
+            url: SITE_URL,
+            name: "THAMRA",
+            alternateName: "თამრა",
+            inLanguage: "ka",
+            publisher: { "@id": `${SITE_URL}/#organization` },
+          },
+          {
+            "@type": "Organization",
+            "@id": `${SITE_URL}/#organization`,
+            url: SITE_URL,
+            name: "THAMRA",
+            alternateName: "თამრა",
+          },
+        ],
+      }} />
       {/* ============================================================ */}
       {/* COVER HERO — full-screen background image                    */}
       {/* ============================================================ */}

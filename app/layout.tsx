@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/seo";
 import {
   Cormorant_Garamond,
   Jost,
@@ -47,9 +48,8 @@ const notoSansGeorgian = Noto_Sans_Georgian({
 const fontVars = `${cormorant.variable} ${jost.variable} ${notoSerifGeorgian.variable} ${notoSansGeorgian.variable}`;
 
 export const metadata: Metadata = {
-  title: "თამრა — თმის ჯანმრთელობა იწყება შიგნიდან",
-  description:
-    "14 კლინიკურად შესწავლილი ინგრედიენტი. ერთი კოვზი დღეში. შედეგი 90 დღეში. თმის ფორმულა 45+ ქალებისთვის.",
+  metadataBase: new URL(SITE_URL),
+  title: "THAMRA",
 };
 
 export default function RootLayout({

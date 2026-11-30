@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import PolicyShell, { P, PolicySection, PolicyList, ContactBlock } from "@/components/PolicyShell";
 
-export const metadata: Metadata = {
-  title: "წესები და პირობები | Thamra",
-  description:
-    "THAMRA-ს გამოყენების წესები და პირობები — პროდუქტი, ფასები, გადახდა, წინასწარი შეკვეთა, მიწოდება, დაბრუნება და სამართლებრივი პირობები.",
-};
+export const metadata = pageMetadata(
+  "/terms",
+  "წესები და პირობები | Thamra",
+  "THAMRA-ს გამოყენების წესები და პირობები — პროდუქტი, ფასები, გადახდა, წინასწარი შეკვეთა, მიწოდება, დაბრუნება და სამართლებრივი პირობები.",
+);
 
 const linkStyle = { color: "#8B2F3A", textDecoration: "underline" };
 

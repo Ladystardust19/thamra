@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PolicyShell, { P, PolicySection, PolicyList, ContactBlock } from "@/components/PolicyShell";
 
-export const metadata: Metadata = {
-  title: "მიწოდება, გაუქმება, დაბრუნება და თანხის ანაზღაურება | Thamra",
-  description:
-    "THAMRA-ს მიწოდების, შეკვეთის გაუქმების, პროდუქტის დაბრუნებისა და თანხის ანაზღაურების პირობები.",
-};
+export const metadata = pageMetadata(
+  "/delivery-returns",
+  "მიწოდება, გაუქმება, დაბრუნება და თანხის ანაზღაურება | Thamra",
+  "THAMRA-ს მიწოდების, შეკვეთის გაუქმების, პროდუქტის დაბრუნებისა და თანხის ანაზღაურების პირობები.",
+);
 
 export default function DeliveryReturnsPage() {
   return (

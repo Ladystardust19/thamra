@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PolicyShell, { P, PolicySection, PolicyList, ContactBlock } from "@/components/PolicyShell";
 
-export const metadata: Metadata = {
-  title: "კონფიდენციალურობის პოლიტიკა | Thamra",
-  description:
-    "როგორ აგროვებს, იყენებს და იცავს THAMRA შენს პერსონალურ მონაცემებს — შეკვეთის, კითხვარისა და ვებგვერდის მონაცემების ჩათვლით.",
-};
+export const metadata = pageMetadata(
+  "/privacy",
+  "კონფიდენციალურობის პოლიტიკა | Thamra",
+  "როგორ აგროვებს, იყენებს და იცავს THAMRA შენს პერსონალურ მონაცემებს — შეკვეთის, კითხვარისა და ვებგვერდის მონაცემების ჩათვლით.",
+);
 
 export default function PrivacyPage() {
   return (

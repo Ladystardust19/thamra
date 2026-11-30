@@ -17,10 +17,9 @@ const LONGEVITY_PRICE = LONGEVITY?.price ?? 749;
 const LONGEVITY_MONTHLY = Math.round(LONGEVITY_PRICE / 6);
 
 // --- Product config -------------------------------------------------------
-// Featured program shown on this PDP (Thamra Signature, 90-day). Prices and
-// program come from lib/products.ts.
+// Featured program shown on this PDP (Thamra Foundation, 30-day).
 const PLAN_ID = "foundation";
-const PRICE = 149;
+const PRICE = getProduct(PLAN_ID)?.price ?? 149;
 const SUPPLY_LINE = "30-დღიანი პროგრამა";
 
 const DESCRIPTION =

@@ -1,0 +1,78 @@
+import type { Metadata } from "next";
+import type { Product } from "@/lib/products";
+
+export const SITE_URL = "https://thamra.ge";
+
+export const MENOPAUSE_HAIR_ARTICLE = "/blog/menopause-hair-volume";
+
+export const INDEXABLE_PATHS = [
+  "/",
+  "/about",
+  MENOPAUSE_HAIR_ARTICLE,
+  "/product",
+  "/product/nano-collagen",
+  "/product/hair-cell-nad",
+  "/programs",
+  "/quiz",
+  "/delivery-returns",
+  "/privacy",
+  "/terms",
+] as const;
+
+export function pageMetadata(
+  path: (typeof INDEXABLE_PATHS)[number],
+  title: string,
+  description: string,
+  image = "/hero-cover-v4.webp",
+): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      locale: "ka_GE",
+      siteName: "THAMRA",
+      url: path,
+      title,
+      description,
+      images: [{ url: image }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+  };
+}
+
+export function productStructuredData({
+  path,
+  name,
+  description,
+  image,
+  offers = [],
+}: {
+  path: string;
+  name: string;
+  description: string;
+  image: string;
+  offers?: Product[];
+}) {
+  const url = new URL(path, SITE_URL).href;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${url}#product`,
+    url,
+    name,
+    description,
+    image: new URL(image, SITE_URL).href,
+    brand: { "@type": "Brand", name: "THAMRA" },
+    ...(offers.length > 0 && {
+      offers: offers.map(({ id, price, name }) => ({
+        "@type": "Offer",
+        name,
+        price,
+        priceCurrency: "GEL",
+        url: `${SITE_URL}/checkout?plan=${encodeURIComponent(id)}`,
+      })),
+    }),
+  };
+}

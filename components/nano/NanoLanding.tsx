@@ -4,6 +4,7 @@ import { ArrowUp, Check, ChevronDown, Clock3, GlassWater, Maximize2, Minimize2, 
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
 import {
   HERO,
   BUNDLES,
@@ -51,6 +52,11 @@ export default function NanoLanding({ prices }: { prices: Prices }) {
         <Ritual />
         <Experts />
         <Faq />
+        <div className="border-y border-gold/20 bg-cream px-5 py-7 text-center">
+          <Link href={MENOPAUSE_HAIR_ARTICLE} className="text-oxblood underline decoration-gold underline-offset-4">
+            რატომ კარგავს თმა მოცულობას მენოპაუზის დროს?
+          </Link>
+        </div>
         <FinalCta href={checkoutHref} />
       </main>
 

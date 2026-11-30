@@ -45,7 +45,9 @@ export default function SiteHeader() {
   // Pages with a light background at the very top (no dark hero) need the solid
   // header from the start, otherwise the light nav text is invisible.
   const solidHeader =
-    pathname?.startsWith("/cabinet") || pathname?.startsWith("/product");
+    pathname?.startsWith("/cabinet") ||
+    pathname?.startsWith("/product") ||
+    pathname?.startsWith("/blog/");
   const dark = scrolled || menuOpen || solidHeader;
   const links = NAV_LINKS;
 

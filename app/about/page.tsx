@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "ჩვენ შესახებ | Thamra",
-  description:
-    "THAMRA შეიქმნა მენოპაუზის პერიოდში თმის ცვლილებებზე მრავალმხრივი ზრუნვისთვის — მეცნიერებისა და ბუნების გააზრებული ნაზავი.",
-};
+export const metadata = pageMetadata(
+  "/about",
+  "ჩვენ შესახებ | Thamra",
+  "THAMRA შეიქმნა მენოპაუზის პერიოდში თმის ცვლილებებზე მრავალმხრივი ზრუნვისთვის — მეცნიერებისა და ბუნების გააზრებული ნაზავი.",
+);
 
 export default function AboutPage() {
   return (

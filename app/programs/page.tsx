@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PRODUCTS } from "@/lib/products";
 
-export const metadata: Metadata = {
-  title: "პროგრამები და ფასები | Thamra",
-  description:
-    "THAMRA-ს პროგრამები და ფასები — Foundation (149 ₾), Signature (399 ₾) და Hair Longevity (749 ₾). ყველა ფასი ლარში.",
-};
+export const metadata = pageMetadata(
+  "/programs",
+  "პროგრამები და ფასები | Thamra",
+  "ნახე THAMRA-ს თმის მოვლის პროგრამები, მათი ხანგრძლივობა და ფასები ლარში.",
+);
 
 const FD = "LariSerif, var(--font-cormorant), var(--font-ge-serif), Georgia, serif";
 const FB = "var(--font-jost), var(--font-ge-sans), sans-serif";

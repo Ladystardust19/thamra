@@ -11,6 +11,12 @@ const nextConfig = {
   // Strip the x-powered-by header and keep gzip/br compression on.
   poweredByHeader: false,
   compress: true,
+  async headers() {
+    return ["/admin/:path*", "/cabinet/:path*", "/formula-preview", "/result-preview"].map((source) => ({
+      source,
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    }));
+  },
   async redirects() {
     return [
       // Venice moved from its copy-only formula page to the full product page

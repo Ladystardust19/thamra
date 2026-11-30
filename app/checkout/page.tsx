@@ -4,6 +4,7 @@ import CheckoutForm from "./CheckoutForm";
 
 export const metadata: Metadata = {
   title: "შეკვეთა | Thamra",
+  robots: { index: false, follow: false },
   description: "დაასრულე შენი Thamra პროგრამის შეკვეთა.",
 };
 

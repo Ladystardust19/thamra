@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import QuizClient from "@/components/quiz/QuizClient";
 
-export const metadata: Metadata = {
-  title: "თმის ანალიზი | Thamra",
-  description: "8 კითხვა, 2 წუთი. მიიღე შენი პერსონალური თმის ანალიზი.",
-};
+export const metadata = pageMetadata(
+  "/quiz",
+  "თმის ანალიზი | Thamra",
+  "უპასუხე კითხვებს შენი თმის ცვლილებების შესახებ და სურვილის შემთხვევაში მოითხოვე კონსულტაცია.",
+);
 
 export default function QuizPage() {
   return <QuizClient />;
