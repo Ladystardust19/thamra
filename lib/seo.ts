@@ -5,11 +5,14 @@ export const SITE_URL = "https://thamra.ge";
 
 export const MENOPAUSE_HAIR_ARTICLE = "/blog/menopause-hair-volume";
 
+export const HAIR_LOSS_ARTICLE = "/blog/hair-loss-and-thinning";
+
 export const INDEXABLE_PATHS = [
   "/",
   "/about",
   "/blog",
   MENOPAUSE_HAIR_ARTICLE,
+  HAIR_LOSS_ARTICLE,
   "/product",
   "/product/nano-collagen",
   "/product/hair-cell-nad",

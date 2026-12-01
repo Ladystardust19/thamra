@@ -4,7 +4,7 @@ import { title, description, cover } from "../article-details";
 import JsonLd from "@/components/JsonLd";
 import { BUNDLE_3M_ID, CATALOG_ID } from "@/lib/nanoCollagen";
 import { getProduct } from "@/lib/products";
-import { MENOPAUSE_HAIR_ARTICLE, pageMetadata, SITE_URL } from "@/lib/seo";
+import { HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE, pageMetadata, SITE_URL } from "@/lib/seo";
 
 const productPath = "/product/nano-collagen";
 const checkout = (id: string) => `/checkout?plan=${id}`;
@@ -176,7 +176,7 @@ export default function MenopauseHairVolumePage() {
                     className="h-auto w-full"
                   />
                 </figure>
-                <p>მასში ერთად არის თავმოყრილი ყველაფერი, რაც ქალის თმას 45 წლის შემდეგ სჭირდება: მაქსიმალურად ათვისებადი <strong>ნანოკოლაგენი</strong>, ბიო-აქტიური <strong>კერატინი HNS</strong>, დაპატენტებული <strong>ბიოტინი ლუსტრივა®</strong> (რომელიც სწორედ არსებული თმის გასქელებაზე მუშაობს), <strong>ლიპოსომური ვიტამინები C და D3</strong>, <strong>ჰიალურონის მჟავა</strong>, <strong>თუთია</strong>, <strong>ვიტამინი B5</strong> და დამამშვიდებელი <strong>L-თიანინი</strong>.</p>
+                <p>მასში ერთად არის თავმოყრილი ყველაფერი, რაც ქალის თმას 45 წლის შემდეგ სჭირდება: მაქსიმალურად ათვისებადი <strong>ნანო-კოლაგენი</strong>, ბიო-აქტიური <strong>კერატინი HNS</strong>, დაპატენტებული <strong>ბიოტინი ლუსტრივა®</strong> (რომელიც სწორედ არსებული თმის გასქელებაზე მუშაობს), <strong>ლიპოსომური ვიტამინები C და D3</strong>, <strong>ჰიალურონის მჟავა</strong>, <strong>თუთია</strong>, <strong>ვიტამინი B5</strong> და დამამშვიდებელი <strong>L-თიანინი</strong>.</p>
                 <figure className="mx-auto max-w-[440px] overflow-hidden rounded-sm border border-gold/20">
                   <Image
                     src="/blog/nano-collagen-drink-powder.webp"
@@ -211,6 +211,11 @@ export default function MenopauseHairVolumePage() {
                 </ul>
                 <p>თმის ცვლილება ასაკთან ერთად ბუნებრივი პროცესია, მაგრამ მასთან შეგუება სულაც არ არის აუცილებელი. მიეცი შენს თმას ის ზრუნვა, რომელსაც იმსახურებს, და ის აუცილებლად გიპასუხებს სილამაზით.</p>
               </section>
+              <p className="border-t border-gold/20 pt-6">
+                <Link href={HAIR_LOSS_ARTICLE} className="text-oxblood underline decoration-gold underline-offset-4">
+                  ასევე წაიკითხე თმის ცვენისა და შეთხელების შესახებ
+                </Link>
+              </p>
             </div>
           </div>
         </div>
