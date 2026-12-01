@@ -1,14 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { title, description, cover } from "../article-details";
 import JsonLd from "@/components/JsonLd";
 import { BUNDLE_3M_ID, CATALOG_ID } from "@/lib/nanoCollagen";
 import { getProduct } from "@/lib/products";
 import { MENOPAUSE_HAIR_ARTICLE, pageMetadata, SITE_URL } from "@/lib/seo";
 
-const title = "რატომ კარგავს თმა მოცულობას მენოპაუზის დროს და როგორ დავუბრუნოთ მას ძველი სისქე";
-const description =
-  "რატომ თხელდება თმა მენოპაუზის დროს, როგორ იცვლება თმის ღერი და როგორ ჩართო THAMRA Nano Collagen Hair Active DA-1 ყოველდღიურ მოვლაში.";
-const cover = "/blog/menopause-hair-volume.webp";
 const productPath = "/product/nano-collagen";
 const checkout = (id: string) => `/checkout?plan=${id}`;
 

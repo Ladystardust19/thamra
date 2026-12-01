@@ -8,6 +8,7 @@ export const MENOPAUSE_HAIR_ARTICLE = "/blog/menopause-hair-volume";
 export const INDEXABLE_PATHS = [
   "/",
   "/about",
+  "/blog",
   MENOPAUSE_HAIR_ARTICLE,
   "/product",
   "/product/nano-collagen",

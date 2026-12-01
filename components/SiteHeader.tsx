@@ -22,6 +22,7 @@ const NAV_LINKS: NavLink[] = [
   { label: "პროგრამები",   href: "/programs" },
   { label: "კონსულტაცია",  href: "/consultation" },
   { label: "მეცნიერება",   href: "/#science" },
+  { label: "ბლოგი", href: "/blog" },
   { label: "ჩემი ოთახი",    href: "/cabinet" },
 ];
 
@@ -47,6 +48,7 @@ export default function SiteHeader() {
   const solidHeader =
     pathname?.startsWith("/cabinet") ||
     pathname?.startsWith("/product") ||
+    pathname === "/blog" ||
     pathname?.startsWith("/blog/");
   const dark = scrolled || menuOpen || solidHeader;
   const links = NAV_LINKS;

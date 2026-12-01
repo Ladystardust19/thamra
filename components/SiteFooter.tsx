@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
 import { usePathname } from "next/navigation";
 
 /*
@@ -18,7 +17,7 @@ const NAV_LINKS = [
   { l: "ჩვენ შესახებ", h: "/about" },
   { l: "პროგრამები", h: "/programs" },
   { l: "ტესტი", h: "/quiz" },
-  { l: "თმის მოვლა მენოპაუზის დროს", h: MENOPAUSE_HAIR_ARTICLE },
+  { l: "ბლოგი", h: "/blog" },
 ];
 
 const INFO_LINKS = [
