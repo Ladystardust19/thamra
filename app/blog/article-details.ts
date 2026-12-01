@@ -1,3 +1,5 @@
+import { HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
+
 export const title = "რატომ კარგავს თმა მოცულობას მენოპაუზის დროს და როგორ დავუბრუნოთ მას ძველი სისქე";
 export const description =
   "რატომ თხელდება თმა მენოპაუზის დროს, როგორ იცვლება თმის ღერი და როგორ ჩართო THAMRA Nano Collagen Hair Active DA-1 ყოველდღიურ მოვლაში.";
@@ -8,3 +10,8 @@ export const hairLossArticle = {
   description: "გაიგე, როგორ უკავშირდება თმის ცვენა და შეთხელება კვებასა და სტრესს და რას შეიცავს THAMRA Nano Collagen Hair Active DA-1.",
   cover: "/blog/hair-loss-and-thinning.webp",
 };
+
+export const blogArticles = [
+  { path: HAIR_LOSS_ARTICLE, ...hairLossArticle },
+  { path: MENOPAUSE_HAIR_ARTICLE, cover, description, title },
+];

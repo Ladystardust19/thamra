@@ -1,21 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE, pageMetadata } from "@/lib/seo";
-import { cover, description, title, hairLossArticle } from "./article-details";
+import { HAIR_LOSS_ARTICLE, pageMetadata } from "@/lib/seo";
+import { blogArticles, cover } from "./article-details";
 
 export const metadata = pageMetadata("/blog", "ბლოგი | THAMRA", "წაიკითხე THAMRA-ს სტატიები თმის მოვლაზე.", cover);
-
-const articles = [
-  { path: HAIR_LOSS_ARTICLE, ...hairLossArticle },
-  { path: MENOPAUSE_HAIR_ARTICLE, cover, description, title },
-];
 
 export default function BlogPage() {
   return (
     <main className="bg-cream px-5 pb-20 pt-28 sm:px-10 sm:pt-32">
       <div className="mx-auto max-w-[1100px]">
         <h1 className="mb-9 font-display text-4xl text-oxblood sm:text-5xl">ბლოგი</h1>
-        {articles.map(({ path, cover, description, title }) => (
+        {blogArticles.map(({ path, cover, description, title }) => (
           <article key={path} className="border-t border-gold/20 py-6 last:border-b sm:py-8">
             <Link href={path} className="group grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-center md:gap-10">
               <div className="relative aspect-[5/4] overflow-hidden rounded-sm bg-surface">

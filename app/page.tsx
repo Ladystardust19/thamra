@@ -1,6 +1,8 @@
 import JsonLd from "@/components/JsonLd";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import Image from "next/image";
+import Link from "next/link";
+import { blogArticles } from "./blog/article-details";
 import Reveal from "@/components/Reveal";
 import HeroCover from "@/components/HeroCover";
 import KeyReasons from "@/components/KeyReasons";
@@ -615,6 +617,30 @@ export default function Home() {
       {/* 8 — FINAL CTA                                                */}
       {/* ============================================================ */}
       <PricingSection />
+
+      <section id="blog" aria-labelledby="home-blog-title" className="bg-paper px-5 py-14 sm:px-10 sm:py-20">
+        <div className="mx-auto max-w-[1100px]">
+          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 sm:mb-8">
+            <h2 id="home-blog-title" className="font-display text-3xl text-oxblood sm:text-5xl">თამრას ბლოგი</h2>
+            <Link href="/blog" className="text-sm text-oxblood underline decoration-gold underline-offset-4">ყველა სტატია <span aria-hidden="true">→</span></Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
+            {blogArticles.map(({ path, cover, title, description }) => (
+              <article key={path} className="overflow-hidden rounded-lg border border-gold/25 bg-cream">
+                <Link href={path} className="group block h-full">
+                  <div className="relative aspect-[16/9] bg-surface">
+                    <Image src={cover} alt="" fill sizes="(min-width: 1180px) 538px, (min-width: 640px) 50vw, 100vw" className="object-cover object-[center_48%]" />
+                  </div>
+                  <div className="p-4 sm:p-6">
+                    <h3 className="font-display text-xl leading-snug text-oxblood group-hover:underline group-hover:decoration-gold group-hover:underline-offset-4 sm:text-2xl">{title}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-read sm:text-base">{description}</p>
+                  </div>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
