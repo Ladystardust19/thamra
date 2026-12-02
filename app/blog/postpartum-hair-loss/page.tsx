@@ -1,3 +1,4 @@
+import RelatedBlogs from "../RelatedBlogs";
 import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
@@ -7,12 +8,13 @@ import { getProduct } from "@/lib/products";
 import { postpartumArticle } from "../article-details";
 
 const { title, description, cover, path } = postpartumArticle;
-export const metadata = pageMetadata(path, title, description, cover);
+const page = pageMetadata(path, "მშობიარობის შემდეგ თმის ცვენა | THAMRA", description, cover);
+export const metadata = { ...page, openGraph: { ...page.openGraph, type: "article" as const } };
 
 export default function PostpartumHairLossPage() {
   return (
     <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: title, description, image: SITE_URL + cover, mainEntityOfPage: SITE_URL + path, inLanguage: "ka" }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: title, description, image: SITE_URL + cover, mainEntityOfPage: SITE_URL + path, inLanguage: "ka", url: SITE_URL + path, author: { "@type": "Organization", name: "THAMRA", url: SITE_URL }, publisher: { "@type": "Organization", name: "THAMRA", "@id": SITE_URL + "/#organization" } }} />
       <article className="mx-auto max-w-3xl space-y-5 text-lg leading-relaxed text-read">
         <header className="mb-8 space-y-4">
           <h1 className="font-display text-4xl leading-tight text-oxblood sm:text-5xl">{title}</h1>
@@ -73,6 +75,7 @@ export default function PostpartumHairLossPage() {
         <p className="font-semibold">ფასი: {getProduct(CATALOG_ID)!.price} ₾</p>
         <Link className="inline-flex rounded-sm bg-oxblood px-6 py-3 text-white" href={`/checkout?plan=${CATALOG_ID}`}>👉 შეუკვეთე 1-თვიანი კურსი აქ</Link>
       </article>
+    <RelatedBlogs path="/blog/postpartum-hair-loss" />
     </main>
   );
 }

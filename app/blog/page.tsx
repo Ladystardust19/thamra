@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
@@ -8,6 +10,7 @@ export const metadata = pageMetadata("/blog", "ბლოგი | THAMRA", "წ�
 export default function BlogPage() {
   return (
     <main className="bg-cream px-5 pb-20 pt-28 sm:px-10 sm:pt-32">
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "THAMRA ბლოგი", url: SITE_URL + "/blog", inLanguage: "ka", mainEntity: { "@type": "ItemList", itemListElement: blogArticles.map((article, index) => ({ "@type": "ListItem", position: index + 1, url: SITE_URL + article.path, name: article.title })) } }} />
       <div className="mx-auto max-w-[1100px]">
         <h1 className="mb-9 font-display text-4xl text-oxblood sm:text-5xl">ბლოგი</h1>
         {blogArticles.map(({ path, cover, description, title }) => (
@@ -29,7 +32,7 @@ export default function BlogPage() {
                   {title}
                 </h2>
                 <p className="mt-4 max-w-[34rem] text-base leading-relaxed text-read">{description}</p>
-                <span className="mt-5 inline-block text-sm text-oxblood underline decoration-gold underline-offset-4">წაიკითხე სტატია <span aria-hidden="true">→</span></span>
+                <span className="mt-5 inline-block text-sm text-oxblood underline decoration-gold underline-offset-4">წაიკითხე ბლოგი <span aria-hidden="true">→</span></span>
               </div>
             </Link>
           </article>
