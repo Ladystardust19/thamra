@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HAIR_LOSS_ARTICLE, pageMetadata } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { blogArticles, cover } from "./article-details";
 
 export const metadata = pageMetadata("/blog", "ბლოგი | THAMRA", "წაიკითხე THAMRA-ს სტატიები თმის მოვლაზე.", cover);
@@ -18,7 +18,7 @@ export default function BlogPage() {
                   src={cover}
                   alt=""
                   fill
-                  priority={path === HAIR_LOSS_ARTICLE}
+                  priority={path === blogArticles[0].path}
                   quality={85}
                   sizes="(min-width: 1180px) 424px, (min-width: 768px) 40vw, (min-width: 640px) calc(100vw - 80px), calc(100vw - 40px)"
                   className="object-cover object-[center_55%]"

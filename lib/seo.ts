@@ -7,10 +7,13 @@ export const MENOPAUSE_HAIR_ARTICLE = "/blog/menopause-hair-volume";
 
 export const HAIR_LOSS_ARTICLE = "/blog/hair-loss-and-thinning";
 
+export const POSTPARTUM_ARTICLE = "/blog/postpartum-hair-loss";
+
 export const INDEXABLE_PATHS = [
   "/",
   "/about",
   "/blog",
+  POSTPARTUM_ARTICLE,
   MENOPAUSE_HAIR_ARTICLE,
   HAIR_LOSS_ARTICLE,
   "/product",
