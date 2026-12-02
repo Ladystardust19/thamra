@@ -45,7 +45,7 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 </ol>
 <h2 id="section-3" className="!mt-14 scroll-mt-28 border-t border-gold/25 pt-8 font-display text-[1.65rem] leading-[1.4] text-oxblood sm:text-[2rem] [text-wrap:balance]">როგორ დავეხმაროთ თმას ისე, რომ კუჭი არ გადავტვირთოთ?</h2>
 <p className="">როცა მადა ისედაც დაქვეითებულია, დიდი რაოდენობით საკვების მიღება ან მძიმე აბების დალევა რთულია. ამ დროს საუკეთესო გამოსავალია <strong className="font-semibold text-inherit">თხევადი, მაღალშეწოვადი კვება</strong>, რომელიც მცირე მოცულობით აწვდის თმას ყველა საჭირო კომპონენტს.</p>
-<p className="">სწორედ ამ პრინციპით მუშაობს <strong className="font-semibold text-inherit">THAMRA Nano Collagen Hair Active Da-1</strong>.</p>
+<p className="">სწორედ ამ პრინციპით მუშაობს <Link href="/product/nano-collagen" className="font-semibold text-oxblood underline decoration-gold underline-offset-4 hover:decoration-oxblood focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">THAMRA Nano Collagen Hair Active Da-1</Link>.</p>
 <p className="">ნახე, როგორ პასუხობს ის ოზემპიკის დროს გაჩენილ თითოეულ პრობლემას:</p>
 <ul className="!my-7 space-y-5 rounded-xl border border-gold/20 bg-white/40 p-5 sm:p-7">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]"><strong className="font-semibold text-inherit">ავსებს ცილების დეფიციტს მძიმე საკვების გარეშე:</strong> <strong className="font-semibold text-inherit">ნანოკოლაგენის პეპტიდები (3,000 მგ)</strong> და <strong className="font-semibold text-inherit">ჰიდროლიზებული კერატინი HNS (500 მგ)</strong> უკვე მიკრო-ნაწილაკებად არის დაშლილი. ორგანიზმი მათ სრულად ითვისებს, ამაგრებს თმის ძირებს და აჩერებს ცვენას.</li>
