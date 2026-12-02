@@ -109,14 +109,20 @@ export default function BleachedHairCarePage() {
           <li>პირველ 3–4 კვირაში თმა ხდება უფრო რბილი, ტენიანი და დამყოლი, ვარცხნისას კი აღარ იმუხტება და აღარ იხლართება.</li>
           <li>მეორე და მესამე თვეში იზრდება ახალი, მკვრივი ღერები, თმა წყვეტს შუა გზაში გადატეხვას და იბრუნებს ბუნებრივ სიგრძესა და ბზინვარებას.</li>
         </ul>
-        <Image
-          src="/blog/bleached-hair/hair-texture-comparison.webp"
-          alt="ღია ფერის თმის ტექსტურის ორი კადრი გვერდიგვერდ"
-          width={1254}
-          height={1254}
-          unoptimized
-          className="mx-auto !my-8 h-auto w-full max-w-[480px] rounded-xl"
-        />
+        <figure className="mx-auto !my-8 max-w-[480px]">
+          <Image
+            src="/blog/bleached-hair/hair-texture-comparison.webp"
+            alt="ღია ფერის თმის ტექსტურის ორი კადრი გვერდიგვერდ"
+            width={1254}
+            height={1254}
+            unoptimized
+            className="h-auto w-full rounded-xl"
+          />
+          <figcaption className="mt-3 grid grid-cols-2 divide-x divide-gold/40 text-center text-xs italic leading-snug text-read sm:text-sm">
+            <span className="px-2">თამრას დაწყებამდე</span>
+            <span className="px-2">თამრას კურსის დაწყებიდან 3 თვის შემდეგ</span>
+          </figcaption>
+        </figure>
         <CourseChoice />
         <p>გაქვს შეკითხვა, როგორ აღადგინო შეღებვით დაზიანებული თმა? <Link href="https://www.facebook.com/profile.php?id=61591199567325" className="text-oxblood underline underline-offset-4">მოგვწერე პირად შეტყობინებაში</Link> და სიამოვნებით გაგიწევთ ინდივიდუალურ კონსულტაციას.</p>
       </article>
