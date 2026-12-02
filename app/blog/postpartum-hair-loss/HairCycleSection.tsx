@@ -8,7 +8,7 @@ export default function HairCycleSection() {
   return (
     <section aria-labelledby="hair-cycle-title" className="!my-12 space-y-8 border-y border-gold/25 py-10 sm:!my-16 sm:py-12">
       <header className="space-y-3">
-        <h2 id="hair-cycle-title" className="scroll-mt-28 font-display text-3xl leading-snug text-oxblood sm:text-4xl">რა ხდება სინამდვილეში?</h2>
+        <h2 id="hair-cycle-title" className="scroll-mt-28 font-display text-3xl leading-snug text-oxblood sm:text-4xl font-bold">რა ხდება სინამდვილეში?</h2>
         <p className="text-read">ყველაფერი ძალიან მარტივი ასახსნელია.</p>
       </header>
       <div className="space-y-5 leading-[1.85]">
@@ -34,7 +34,7 @@ export default function HairCycleSection() {
               </div>
               <div className="space-y-2 px-5 pb-6 pt-5">
                 <p className="text-sm text-gold-ink">{stage.title}</p>
-                <h3 className="font-display text-xl leading-snug text-oxblood">{stage.phase}</h3>
+                <h3 className="font-display text-xl leading-snug text-oxblood font-bold">{stage.phase}</h3>
                 <p className="text-base leading-relaxed">{stage.detail}</p>
               </div>
             </li>

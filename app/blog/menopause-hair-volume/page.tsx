@@ -47,7 +47,7 @@ export const metadata = {
   openGraph: { ...summaryMetadata.openGraph, type: "article" as const },
 };
 
-const heading = "font-display text-[clamp(1.55rem,3.4vw,2.35rem)] leading-[1.22] text-oxblood";
+const heading = "font-display font-bold text-[clamp(1.55rem,3.4vw,2.35rem)] leading-[1.22] text-oxblood";
 const section = "scroll-mt-28 space-y-5 border-t border-gold/20 pt-9";
 const priceFormatter = new Intl.NumberFormat("ka-GE", { maximumFractionDigits: 2 });
 
@@ -72,7 +72,7 @@ export default function MenopauseHairVolumePage() {
 
         <header className="mx-auto grid max-w-[1320px] gap-8 px-5 pb-12 pt-28 sm:px-10 sm:pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:pb-16">
           <div className="max-w-[40rem]">
-            <h1 className="font-display text-[clamp(1.95rem,4.25vw,4rem)] leading-[1.13] text-oxblood">
+            <h1 className="font-display text-[clamp(1.95rem,4.25vw,4rem)] leading-[1.13] text-oxblood font-normal">
               {title}
             </h1>
             <p className="mt-6 max-w-[31rem] text-[1.075rem] leading-[1.85] text-read">

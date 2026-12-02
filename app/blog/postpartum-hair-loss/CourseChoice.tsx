@@ -35,7 +35,7 @@ export default function CourseChoice() {
   return (
     <section aria-labelledby="course-choice" className="!my-14 border-t border-gold/30 pt-12">
       <header className="mb-8 space-y-4">
-        <h2 id="course-choice" className="scroll-mt-28 font-display text-3xl leading-snug text-oxblood sm:text-4xl">დაიწყე შენი თმის აღდგენა დღესვე</h2>
+        <h2 id="course-choice" className="scroll-mt-28 font-display text-3xl leading-snug text-oxblood sm:text-4xl font-bold">დაიწყე შენი თმის აღდგენა დღესვე</h2>
         <p className="text-base leading-relaxed">აირჩიე შენთვის სასურველი კურსი.</p>
       </header>
       <div className="grid gap-5 md:grid-cols-2">
@@ -48,7 +48,7 @@ export default function CourseChoice() {
                 <Icon aria-hidden="true" strokeWidth={1.2} className="h-6 w-6 shrink-0" />
                 {featured && <p className="text-sm">რეკომენდებული არჩევანი</p>}
               </div>
-              <h3 className="font-display text-2xl leading-snug">{plan.title}</h3>
+              <h3 className="font-display text-2xl leading-snug font-bold">{plan.title}</h3>
               <p className="mt-3 text-sm">{plan.quantity}</p>
               <p className="mt-6 text-base leading-[1.85]">
                 {plan.summary}

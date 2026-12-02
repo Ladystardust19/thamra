@@ -1,4 +1,4 @@
-import { STRESS_ARTICLE, OZEMPIC_ARTICLE, POSTPARTUM_ARTICLE, HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
+import { BLEACHED_HAIR_ARTICLE, STRESS_ARTICLE, OZEMPIC_ARTICLE, POSTPARTUM_ARTICLE, HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
 
 export const title = "რატომ კარგავს თმა მოცულობას მენოპაუზის დროს და როგორ დავუბრუნოთ მას ძველი სისქე";
 export const description =
@@ -31,7 +31,15 @@ title: "რატომ გვცვივა თმა სტრესის �
 description: "სტრესი, უძილობა და თმის ცვენა — თმის მოვლის ყოველდღიური რიტუალი გადატვირთული დღის განმავლობაში.",
 cover: "/blog/stress/stress-shedding.webp",
 } as const;
+export const bleachedHairArticle = {
+  path: BLEACHED_HAIR_ARTICLE,
+  title: "შეღებვით და გაღიავებით დაზიანებული თმა: როგორ მოუარო მტვრევად ღერებს",
+  description: "გაიგე, როგორ ცვლის გაღიავება თმის ღერს და როგორ მოუარო გამომშრალ, მტვრევად თმას.",
+  cover: "/blog/bleached-hair/dyed-hair-portrait.webp",
+} as const;
+
 export const blogArticles = [
+  bleachedHairArticle,
 stressArticle,
 ozempicArticle,
   postpartumArticle,

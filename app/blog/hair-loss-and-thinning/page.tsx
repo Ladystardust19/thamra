@@ -43,7 +43,7 @@ const plans = [
   },
 ];
 
-const heading = "font-display text-[clamp(1.55rem,3.4vw,2.35rem)] leading-tight text-oxblood";
+const heading = "font-display font-bold text-[clamp(1.55rem,3.4vw,2.35rem)] leading-tight text-oxblood";
 const section = "scroll-mt-28 space-y-5 border-t border-gold/20 pt-9";
 const price = new Intl.NumberFormat("ka-GE", { maximumFractionDigits: 2 });
 
@@ -95,7 +95,7 @@ export default function HairLossArticle() {
                 <li aria-current="page">თმის ცვენა და შეთხელება</li>
               </ol>
             </nav>
-            <h1 className="font-display text-[clamp(1.9rem,3.75vw,3.5rem)] leading-[1.15] text-oxblood">{title}</h1>
+            <h1 className="font-display text-[clamp(1.9rem,3.75vw,3.5rem)] leading-[1.15] text-oxblood font-normal">{title}</h1>
             <p className="mt-6 text-lg leading-relaxed text-read">
               თმის შეთხელება იშვიათად იწყება ერთ დღეში.<br />
               ჯერ ამჩნევ, რომ თმა მალე კარგავს ფორმას. მერე ხვდები, რომ ბოლოები ზედმეტად თხელი გახდა. ბოლოს კი სარკეში საკუთარ თავს ეკითხები: „სად წავიდა ჩემი ძველი თმა?“
@@ -182,7 +182,7 @@ export default function HairLossArticle() {
               return (
                 <div key={id} className={`flex flex-col rounded-sm border p-6 sm:p-8 ${featured ? "border-oxblood bg-oxblood text-cream-soft" : "border-gold/30 bg-paper text-read"}`}>
                   <p className="text-sm">{quantity}{featured && " · რეკომენდებული არჩევანი"}</p>
-                  <h3 className="mt-2 font-display text-2xl">{title}</h3>
+                  <h3 className="mt-2 font-display text-2xl font-bold">{title}</h3>
                   <p className="mt-3 flex-1 leading-relaxed">{summary}</p>
                   <p className="mb-4 mt-6 text-3xl">{price.format(product.price)} <span style={{ fontFamily: "LariSerif" }}>₾</span></p>
                   <Link href={`/checkout?plan=${id}`} className={`rounded-sm border px-4 py-3 text-center ${featured ? "border-cream-soft bg-cream-soft text-oxblood hover:bg-white" : "border-oxblood text-oxblood hover:bg-oxblood hover:text-cream-soft"}`}>{action}</Link>

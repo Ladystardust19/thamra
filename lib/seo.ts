@@ -13,10 +13,13 @@ export const OZEMPIC_ARTICLE = "/blog/ozempic-hair-loss";
 
 export const STRESS_ARTICLE = "/blog/stress-hair-loss";
 
+export const BLEACHED_HAIR_ARTICLE = "/blog/bleached-hair-care";
+
 export const INDEXABLE_PATHS = [
   "/",
   "/about",
   "/blog",
+  BLEACHED_HAIR_ARTICLE,
   STRESS_ARTICLE,
   OZEMPIC_ARTICLE,
   POSTPARTUM_ARTICLE,
