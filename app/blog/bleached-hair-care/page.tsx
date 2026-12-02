@@ -3,6 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { bleachedHairArticle } from "../article-details";
+import IngredientDetails from "./IngredientDetails";
 import RelatedBlogs from "../RelatedBlogs";
 import CourseChoice from "../stress-hair-loss/CourseChoice";
 
@@ -101,14 +102,7 @@ export default function BleachedHairCarePage() {
         <h2 className="!mt-10 border-t border-gold/25 pt-7 font-display text-2xl leading-snug text-oxblood font-bold">THAMRA Nano Collagen Hair Active Da-1</h2>
         <p>სწორედ ამ ბიოლოგიური მიდგომით შევქმენით <Link href="/product/nano-collagen" className="font-semibold text-oxblood underline underline-offset-4">THAMRA Nano Collagen Hair Active Da-1</Link>. კანადელ ბიოქიმიკოს ანდრეს ვან რიეზენთან ერთად თამრას გუნდმა შექმნა სინერგიული ფორმულა, რომელიც თმის ღერს შიგნიდან აშენებს და უბრუნებს მას ქიმიური დამუშავებით დაკარგულ სიმტკიცეს.</p>
         <p>ნახე, როგორ მუშაობს თითოეული კომპონენტი დაზიანებული და მტვრევადი თმის აღსადგენად:</p>
-        <ul className="list-disc space-y-3 pl-6 marker:text-gold-ink">
-          <li><strong>ჰიდროლიზებული კერატინი HNS (500 მგ):</strong> ბიოხელმისაწვდომი კერატინი, რომელიც უშუალოდ თმის ღერის მთავარი საშენი ცილაა. ის აძლიერებს ცილოვან ბმებს, ამცირებს ღერის შუა გზაში გადატეხვას და თმას სიმტკიცეს მატებს.</li>
-          <li><strong>ნანო-კოლაგენის პეპტიდები (3,000 მგ):</strong> ულტრადაბალ მოლეკულურ წონამდე დაშლილი კოლაგენი ორგანიზმში დანაკარგის გარეშე შეიწოვება. ის კვებავს თმის ფოლიკულს და უზრუნველყოფს, რომ ახალი თმა თავიდანვე სქელი და ჯანსაღი გაიზარდოს.</li>
-          <li><strong>ჰიალურონის მჟავა (120 მგ) და ვიტამინი B5 (28 მგ):</strong> ორი კომპონენტი, რომელიც ებრძვის გაღიავებით გამოწვეულ ქრონიკულ სიმშრალეს. ჰიალურონის მჟავა აკავებს ტენიანობას უჯრედულ დონეზე, ვიტამინი B5 კი თმას ელასტიურობასა და ბუნებრივ ბზინვარებას უბრუნებს.</li>
-          <li><strong>დაპატენტებული ბიოტინი Lustriva® (200 მკგ):</strong> ბიოტინისა და სილიციუმის კლინიკურად დადასტურებული ფორმა, რომელიც ამკვრივებს თმის ღერს და უბრუნებს მას დაკარგულ სიმძიმესა და სისავსეს.</li>
-          <li><strong>ლიპოსომური ვიტამინი C (75 მგ), ლიპოსომური D3 (25 მკგ) და სუფთა თუთია (15 მგ):</strong> დაცულ ლიპოსომურ გარსში მოთავსებული ვიტამინები დანაკარგის გარეშე აღწევს ბოლქვამდე. ვიტამინი C ხელს უწყობს საკუთარი კოლაგენის გამომუშავებას, თუთია კი იცავს ფოლიკულს დაზიანებისგან.</li>
-          <li><strong>L-თეანინი (200 მგ):</strong> ამშვიდებს ნერვულ სისტემას და ქმნის მშვიდ შინაგან გარემოს, სადაც თმის ზრდის ფაზა შეუფერხებლად მიმდინარეობს.</li>
-        </ul>
+        <IngredientDetails />
         <h2 className="!mt-10 border-t border-gold/25 pt-7 font-display text-2xl leading-snug text-oxblood font-bold">როდის იგრძნობ ცვლილებას?</h2>
         <p>თმის სტრუქტურის განახლებას დრო და სტაბილურობა სჭირდება. დღეში ერთხელ, ჭიქა წყალში გახსნი ერთ საზომ კოვზს და 30 წამში ასრულებ შენს ყოველდღიურ რიტუალს.</p>
         <ul className="list-disc space-y-3 pl-6 marker:text-gold-ink">
