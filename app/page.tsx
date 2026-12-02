@@ -15,7 +15,7 @@ import FormulaSelector from "@/components/FormulaSelector";
 
 export const metadata = pageMetadata(
   "/",
-  "თამრა (THAMRA) — თმის მოვლა შიგნიდან",
+  "თამრა (THAMRA) — ქალის თმის უჯრედული აღდგენა",
   "გაიცანი THAMRA-ს თმის მოვლის ფორმულები: Venice Hair Elixir, Nano Collagen Hair Active DA-1 და Hair Cell NAD+. დაათვალიერე შემადგენლობა და პროგრამები.",
 );
 

@@ -49,7 +49,7 @@ const fontVars = `${cormorant.variable} ${jost.variable} ${notoSerifGeorgian.var
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "THAMRA",
+  title: "თამრა (THAMRA) — ქალის თმის უჯრედული აღდგენა",
 };
 
 export default function RootLayout({
