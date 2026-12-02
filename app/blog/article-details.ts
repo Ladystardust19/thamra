@@ -20,7 +20,7 @@ export const postpartumArticle = {
 
 export const ozempicArticle = {
 path: OZEMPIC_ARTICLE,
-title: "თმის ცვენა ოზემპიკის დროს: რატომ ხდება ეს და როგორ დავიბრუნოთ მოცულობა",
+title: "თმის ცვენა ოზემპიკის დროს: მიზეზები და როგორ შევაჩეროთ ცვენა",
 description: "თმის ცვენა ოზემპიკის დროს, წონის სწრაფი კლება და თმის მოვლის ყოველდღიური რიტუალი.",
 cover: "/blog/ozempic/hair-thinning.webp",
 } as const;

@@ -15,7 +15,7 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <header className="relative !mb-12 grid items-center gap-8 lg:left-1/2 lg:w-[min(1100px,calc(100vw-80px))] lg:-translate-x-1/2 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
   <h1 className="text-oxblood">
     <span className="mb-5 block font-body text-[15px] font-medium leading-relaxed text-gold-ink sm:text-base">თმის ცვენა ოზემპიკის დროს<span className="sr-only">: </span></span>
-    <span className="block max-w-[19ch] font-display text-[clamp(1.9rem,4.2vw,3.25rem)] font-normal leading-[1.25] [text-wrap:balance]">რატომ ხდება ეს და როგორ დავიბრუნოთ მოცულობა?</span>
+    <span className="block max-w-[19ch] font-display text-[clamp(1.9rem,4.2vw,3.25rem)] font-normal leading-[1.25] [text-wrap:balance]">მიზეზები და როგორ შევაჩეროთ ცვენა</span>
   </h1>
   <figure className="mx-auto w-full max-w-[420px]">
     <Image src="/blog/ozempic/hair-thinning.webp" width={1000} height={1500} alt="ქალი თმას აკვირდება" unoptimized priority className="h-auto w-full rounded-xl" />
