@@ -1,4 +1,4 @@
-import { OZEMPIC_ARTICLE, POSTPARTUM_ARTICLE, HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
+import { STRESS_ARTICLE, OZEMPIC_ARTICLE, POSTPARTUM_ARTICLE, HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
 
 export const title = "რატომ კარგავს თმა მოცულობას მენოპაუზის დროს და როგორ დავუბრუნოთ მას ძველი სისქე";
 export const description =
@@ -25,7 +25,14 @@ description: "თმის ცვენა ოზემპიკის დრო
 cover: "/blog/ozempic/hair-thinning.webp",
 } as const;
 
+export const stressArticle = {
+path: STRESS_ARTICLE,
+title: "როცა თმა სტრესისგან გცვივა: რატომ ჩერდება თმის ზრდა უძილობისა და დაძაბულობის დროს",
+description: "სტრესი, უძილობა და თმის ცვენა — თმის მოვლის ყოველდღიური რიტუალი გადატვირთული დღის განმავლობაში.",
+cover: "/blog/stress/stress-shedding.webp",
+} as const;
 export const blogArticles = [
+stressArticle,
 ozempicArticle,
   postpartumArticle,
   { path: HAIR_LOSS_ARTICLE, ...hairLossArticle },

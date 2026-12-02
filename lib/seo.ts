@@ -11,10 +11,13 @@ export const POSTPARTUM_ARTICLE = "/blog/postpartum-hair-loss";
 
 export const OZEMPIC_ARTICLE = "/blog/ozempic-hair-loss";
 
+export const STRESS_ARTICLE = "/blog/stress-hair-loss";
+
 export const INDEXABLE_PATHS = [
   "/",
   "/about",
   "/blog",
+  STRESS_ARTICLE,
   OZEMPIC_ARTICLE,
   POSTPARTUM_ARTICLE,
   MENOPAUSE_HAIR_ARTICLE,
