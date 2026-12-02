@@ -15,29 +15,38 @@ export default function PostpartumHairLossPage() {
   return (
     <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: title, description, image: SITE_URL + cover, mainEntityOfPage: SITE_URL + path, inLanguage: "ka", url: SITE_URL + path, author: { "@type": "Organization", name: "THAMRA", url: SITE_URL }, publisher: { "@type": "Organization", name: "THAMRA", "@id": SITE_URL + "/#organization" } }} />
-      <article className="mx-auto max-w-3xl space-y-5 text-lg leading-relaxed text-read">
+      <article className="mx-auto max-w-3xl space-y-6 font-body text-[17px] leading-[1.9] text-read sm:text-lg [&>p]:mx-auto [&>p]:max-w-[42rem]">
         <header className="mb-8 space-y-4">
-          <h1 className="font-display text-4xl leading-tight text-oxblood sm:text-5xl">{title}</h1>
-          <p>{description}</p>
+          <h1 className="max-w-[18ch] font-display text-[clamp(2.1rem,5vw,3.4rem)] leading-[1.18] text-oxblood scroll-mt-28 [text-wrap:balance]">{title}</h1>
+          <p className="max-w-[38rem] text-xl leading-[1.65] text-read">{description}</p>
         </header>
         <figure className="mx-auto max-w-2xl"><Image src="/blog/postpartum/mother-and-child.webp" width={1536} height={1024} alt="დედა შვილთან ერთად" unoptimized priority className="h-auto w-full rounded-sm" /></figure>
+        <nav aria-label="ბლოგის სარჩევი" className="!my-8 border-y border-gold/25 py-5">
+          <p className="mb-3 text-sm font-medium text-oxblood">ამ ბლოგში</p>
+          <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm leading-relaxed">
+            <a href="#hair-cycle-title" className="underline decoration-gold/60 underline-offset-4">თმის ციკლი</a>
+            <a href="#care-steps" className="underline decoration-gold/60 underline-offset-4">მოვლის 3 ნაბიჯი</a>
+            <a href="#formula" className="underline decoration-gold/60 underline-offset-4">აქტიური კომპონენტები</a>
+            <a href="#course-choice" className="underline decoration-gold/60 underline-offset-4">აირჩიე კურსი</a>
+          </div>
+        </nav>
         <p>ორსულობის დროს თმა ხშირად ისეთი სავსე და ბზინვარეა, როგორც არასდროს. ბევრ ქალს ჰგონია, რომ ეს სისქე სულ ასე დარჩება.</p>
-        <p>მაგრამ, შემდეგ გადის მშობიარობიდან სამი ან ოთხი თვე და ერთ დღესაც სიტუაცია სრულიად იცვლება.</p>
-        <p>დაბანისას ყველგან თმას ხედავ, და უფრო მეტია ვიდრე ოდესმე გინახავს.</p>
-        <p>ბალიშზეც, ტანსაცმელზეც, იატაკზეც.</p>
+        <p>მაგრამ მშობიარობიდან სამი ან ოთხი თვე გადის და ერთ დღესაც სიტუაცია სრულიად იცვლება.</p>
+        <p>დაბანისას ყველგან თმას ხედავ — უფრო მეტს, ვიდრე ოდესმე გინახავს. ბალიშზეც, ტანსაცმელზეც, იატაკზეც.</p>
         <p>საფეთქლებთანაც თმა თითქოს უკან იწევს და პატარა ცარიელი ადგილები ჩნდება.</p>
-        <p>პირველი რეაქცია ყოველთვის შიშია.</p>
-        <p>გგონია, რომ შეიძლება თმა სრულიად დაკარგო.</p>
+        <p>პირველი რეაქცია ყოველთვის შიშია. გგონია, რომ შეიძლება თმა სრულიად დაკარგო.</p>
         <p>მაგრამ მინდა დაგამშვიდო. შენი თმა არ ქრება, ის უბრალოდ ჩვეულ მდგომარეობას უბრუნდება.</p>
         <HairCycleSection />
-        <h2 className="pt-6 font-display text-2xl leading-snug text-oxblood sm:text-3xl">მაგრამ რატომ უჭირს თმას ძველი მოცულობის დაბრუნება?</h2>
+        <h2 className="!mt-14 border-t border-gold/20 pt-8 font-display text-[1.65rem] leading-[1.4] text-oxblood sm:text-[2rem] scroll-mt-28 [text-wrap:balance]" id="why-volume">მაგრამ რატომ უჭირს თმას ძველი მოცულობის დაბრუნება?</h2>
         <p>თავად ცვენა დროებითია, მაგრამ მთავარი გამოწვევა ის არის, როგორი თმა ამოვა მის ადგილას, როდესაც თმის რიტმი ჩვეულ რეჟიმს დაუბრუნდება.</p>
         <p>მშობიარობისა და ბავშვზე ზრუნვის პირველ თვეებში ქალის ორგანიზმი გამოფიტულია:</p>
-        <p>მთელი რესურსი ბავშვის კვებასა და აღდგენას ხმარდება.</p>
-        <p>ძილი დარღვეულია, გადაღლა და სტრესი კი ყოველდღიურობის ნაწილია.</p>
-        <p>ორგანიზმს აკლია „საშენი მასალა“ (ცილები, შეწოვადი კოლაგენი, მინერალები, ვიტამინები).</p>
-        <p>ასეთ დროს თმის ბოლქვს აღარ ჰყოფნის ენერგია. ახალი ღერები კი იზრდება, მაგრამ უფრო და უფრო თხელი და სუსტი, ძველი სისქე და მოცულობა კი ვეღარ ბრუნდება…</p>
-        <h2 className="pt-6 font-display text-2xl leading-snug text-oxblood sm:text-3xl">3 რამ, რაც ახლა ყველაზე მეტად დაგეხმარება</h2>
+        <ul className="mx-auto max-w-[42rem] list-disc space-y-3 pl-6 marker:text-gold-ink">
+          <li className="pl-2">მთელი რესურსი ბავშვის კვებასა და აღდგენას ხმარდება.</li>
+          <li className="pl-2">ძილი დარღვეულია, გადაღლა და სტრესი კი ყოველდღიურობის ნაწილია.</li>
+          <li className="pl-2">ორგანიზმს აკლია „საშენი მასალა“ (ცილები, შეწოვადი კოლაგენი, მინერალები, ვიტამინები).</li>
+        </ul>
+        <p>ასეთ დროს თმის ბოლქვს აღარ ჰყოფნის ენერგია. ახალი ღერები კი იზრდება, მაგრამ უფრო და უფრო თხელი და სუსტია. ძველი სისქე და მოცულობა კი ვეღარ ბრუნდება…</p>
+        <h2 className="!mt-14 border-t border-gold/20 pt-8 font-display text-[1.65rem] leading-[1.4] text-oxblood sm:text-[2rem] scroll-mt-28 [text-wrap:balance]" id="care-steps">3 რამ, რაც ახლა ყველაზე მეტად დაგეხმარება</h2>
         <p>ამ ეტაპზე არ გჭირდება რთული და დამღლელი რუტინა. ახალბედა დედას ამის დრო უბრალოდ არ აქვს. მაგრამ თუ ამ სამ ნაბიჯს გადადგამ, შენი თმის მდგომარეობა აუცილებლად გაუმჯობესდება და თან 3-ჯერ უფრო სწრაფად.</p>
         <ol aria-label="თმის მოვლის სამი ნაბიჯი" className="!my-8 space-y-4 sm:!my-10">
             <li className="relative grid gap-4 rounded-2xl border border-gold/20 bg-white/50 p-6 sm:grid-cols-[3rem_1fr] sm:gap-6 sm:p-8">
@@ -65,15 +74,15 @@ export default function PostpartumHairLossPage() {
               </div>
             </li>
         </ol>
-        <h2 className="pt-6 font-display text-2xl leading-snug text-oxblood sm:text-3xl">როგორ დაგეხმარება THAMRA Nano Collagen Hair Active Da-1?</h2>
+        <h2 className="!mt-14 border-t border-gold/20 pt-8 font-display text-[1.65rem] leading-[1.4] text-oxblood sm:text-[2rem] scroll-mt-28 [text-wrap:balance]" id="formula">როგორ დაგეხმარება THAMRA Nano Collagen Hair Active DA-1?</h2>
         <p>როდესაც პატარა გყავს, არც დრო გაქვს და არც ენერგია, ცალ-ცალკე არჩიო, რა აკლია შენს თმას და როგორ შეივსო დეფიციტები.</p>
-        <p>THAMRA Nano Collagen Hair Active Da-1 ერთ უგემრიელეს სასმელში აერთიანებს ყველა იმ ბუნებრივ ვიტამინს, მინერალს და საშენ მაღალშეწოვად ცილას, რომელიც მშობიარობის შემდეგ შენი თმის სრული აღდგენისთვის გჭირდება.</p>
-        <figure className="mx-auto max-w-2xl"><Image src="/blog/postpartum/drinking-thamra.webp" width={941} height={1671} alt="THAMRA-ს სასმელი" unoptimized className="h-auto w-full rounded-sm" /></figure>
+        <p>THAMRA Nano Collagen Hair Active DA-1 ერთ უგემრიელეს სასმელში აერთიანებს ყველა იმ ბუნებრივ ვიტამინს, მინერალსა და სწრაფად შეწოვად საშენ ცილას, რომელიც მშობიარობის შემდეგ შენი თმის სრული აღდგენისთვის გჭირდება.</p>
+        <figure className="!my-10 mx-auto max-w-[400px]"><Image src="/blog/postpartum/drinking-thamra.webp" width={941} height={1671} alt="THAMRA-ს სასმელი" unoptimized className="h-auto w-full rounded-sm" /></figure>
         <p>ნახე, როგორ მუშაობს თითოეული კომპონენტი დედობის პირველ თვეებში:</p>
         <IngredientNotes />
         <figure className="mx-auto max-w-2xl"><div className="relative overflow-hidden rounded-sm" style={{ aspectRatio: "905 / 1151" }}><Image src="/blog/postpartum/six-month-progress.webp" width={941} height={1671} alt="თმის მდგომარეობა მიღებამდე და ექვსი თვის შემდეგ" unoptimized className="absolute h-auto max-w-none" style={{ width: "103.978%", left: "-1.989%", top: "-22.589%" }} /></div><figcaption className="mt-3 text-sm text-read">THAMRA ნანო-კოლაგენის ჰეარ აქტივის მიღებიდან 6 თვის შემდეგ.</figcaption></figure>
         <p>პირველ ცვლილებას, როცა დაბანისას ნაკლები თმა გრჩება ხელში, უკვე მე-3–4 კვირას შეამჩნევ.</p>
-        <p>თმის სრულად შესავსებად და ძველი მოცულობის დასაბრუნებლად კი 3-6 თვიანი კურსია საჭირო.</p>
+        <p>თმის სრულად შესავსებად და ძველი მოცულობის დასაბრუნებლად კი 3–6-თვიანი კურსია საჭირო.</p>
         <CourseChoice />
       </article>
     <RelatedBlogs path="/blog/postpartum-hair-loss" />

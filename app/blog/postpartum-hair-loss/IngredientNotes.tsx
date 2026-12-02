@@ -1,12 +1,12 @@
 import { Plus, Atom } from "lucide-react";
 const ingredients = [
   {
-    "name": "ნანოკოლაგენის პეპტიდები (3,000 მგ)",
-    "body": "მიკრო-ნაწილაკებად დაშლილი ცილა, რომელსაც ორგანიზმი სრულად ითვისებს. მშობიარობის შემდეგ ის ავსებს ორგანიზმში შემცირებულ კოლაგენის მარაგს, ამაგრებს თმის ძირებს და საფეთქლებთან ახალი, ძლიერი ღერების ამოსვლას ეხმარება."
+    "name": "ნანოკოლაგენის პეპტიდები (3 000 მგ)",
+    "body": "მიკრონაწილაკებად დაშლილი ცილა, რომელსაც ორგანიზმი სრულად ითვისებს. მშობიარობის შემდეგ ის ავსებს ორგანიზმში შემცირებულ კოლაგენის მარაგს, ამაგრებს თმის ძირებს და საფეთქლებთან ახალი, ძლიერი ღერების ამოსვლას ეხმარება."
   },
   {
     "name": "ჰიდროლიზებული კერატინი HNS (500 მგ)",
-    "body": "ბიო-აქტიური ცილა, რომელიც უშუალოდ თმის ღერის სტრუქტურას აშენებს. ის ამცირებს მშობიარობის შემდგომ ინტენსიურ ცვენას, ავსებს დაზიანებულ უბნებს და თითოეულ ღერს სიმტკიცეს მატებს."
+    "body": "ბიოაქტიური ცილა, რომელიც უშუალოდ თმის ღერის სტრუქტურას აშენებს. ის ამცირებს მშობიარობის შემდგომ ინტენსიურ ცვენას, ავსებს დაზიანებულ უბნებს და თითოეულ ღერს სიმტკიცეს მატებს."
   },
   {
     "name": "დაპატენტებული ბიოტინი Lustriva® (200 მკგ)",
@@ -34,9 +34,9 @@ return <div className="!my-8 divide-y divide-gold/20 rounded-2xl border border-g
 {ingredients.map(({name, body}) => {
 const split = body.indexOf(". ");
 return <details key={name} className="group py-6">
-<summary className="flex cursor-pointer list-none items-start gap-4 [&::-webkit-details-marker]:hidden">
+<summary className="flex cursor-pointer list-none items-start gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oxblood sm:gap-4 [&::-webkit-details-marker]:hidden">
 <Atom aria-hidden="true" strokeWidth={1.2} className="mt-1 h-7 w-7 shrink-0 text-gold-ink" />
-<span className="flex-1 space-y-3"><span className="block font-display text-xl leading-snug text-oxblood sm:text-2xl">{name}</span>
+<span className="flex-1 space-y-3"><span className="block font-display text-xl leading-snug text-oxblood sm:text-2xl">{name.split(/(\([^)]*\))/).map((part, index) => part.startsWith("(") ? <span key={index} className="inline-block font-body text-sm font-normal text-gold-ink">{part}</span> : <span key={index}>{part}</span>)}</span>
 <span className="block text-base leading-[1.8] text-read">{body.slice(0,split+1)}</span>
 <span className="block text-sm text-gold-ink group-open:hidden">წაიკითხე ვრცლად</span></span>
 <Plus aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-oxblood transition-transform group-open:rotate-45" />

@@ -35,7 +35,7 @@ export default function CourseChoice() {
   return (
     <section aria-labelledby="course-choice" className="!my-14 border-t border-gold/30 pt-12">
       <header className="mb-8 space-y-4">
-        <h2 id="course-choice" className="font-display text-3xl leading-snug text-oxblood sm:text-4xl">დაიწყე შენი თმის აღდგენა დღესვე</h2>
+        <h2 id="course-choice" className="scroll-mt-28 font-display text-3xl leading-snug text-oxblood sm:text-4xl">დაიწყე შენი თმის აღდგენა დღესვე</h2>
         <p className="text-base leading-relaxed">აირჩიე შენთვის სასურველი კურსი.</p>
       </header>
       <div className="grid gap-5 md:grid-cols-2">
