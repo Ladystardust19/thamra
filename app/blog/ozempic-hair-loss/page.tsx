@@ -11,8 +11,15 @@ export default function OzempicHairLossPage() {
 return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <JsonLd data={{"@context":"https://schema.org","@type":"BlogPosting",headline:title,description,image:SITE_URL+cover,url:SITE_URL+OZEMPIC_ARTICLE,mainEntityOfPage:SITE_URL+OZEMPIC_ARTICLE,inLanguage:"ka",author:{"@type":"Organization",name:"THAMRA",url:SITE_URL},publisher:{"@type":"Organization",name:"THAMRA","@id":SITE_URL+"/#organization"}}} />
 <article className="mx-auto max-w-3xl space-y-6 font-body text-[17px] leading-[1.9] text-read sm:text-lg [&>p]:mx-auto [&>p]:max-w-[42rem]">
-<h1 className="font-display text-[clamp(2rem,5vw,3.3rem)] leading-[1.2] text-oxblood [text-wrap:balance]">{title}</h1>
-<figure className="!my-10 mx-auto max-w-2xl"><Image src="/blog/ozempic/hair-thinning.webp" width={1000} height={1500} alt="ქალი თმას აკვირდება" unoptimized priority className="h-auto w-full rounded-xl" /></figure>
+<header className="relative !mb-12 grid items-center gap-8 lg:left-1/2 lg:w-[min(1100px,calc(100vw-80px))] lg:-translate-x-1/2 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+  <h1 className="text-oxblood">
+    <span className="mb-5 block font-body text-[15px] font-medium leading-relaxed text-gold-ink sm:text-base">თმის ცვენა ოზემპიკის დროს<span className="sr-only">: </span></span>
+    <span className="block max-w-[19ch] font-display text-[clamp(1.9rem,4.2vw,3.25rem)] font-normal leading-[1.25] [text-wrap:balance]">რატომ ხდება ეს და როგორ დავიბრუნოთ მოცულობა?</span>
+  </h1>
+  <figure className="mx-auto w-full max-w-[420px]">
+    <Image src="/blog/ozempic/hair-thinning.webp" width={1000} height={1500} alt="ქალი თმას აკვირდება" unoptimized priority className="h-auto w-full rounded-xl" />
+  </figure>
+</header>
 <nav aria-label="ბლოგის სარჩევი" className="!my-8 border-y border-gold/25 py-5"><p className="mb-3 text-sm font-medium">ამ ბლოგში</p><ul className="space-y-3 text-sm"><li><a href="#section-1" className="underline decoration-gold/60 underline-offset-4">მთავარი სიმართლე: თმას ოზემპიკი კი არა, სწრაფი კლება აშფოთებს</a></li><li><a href="#section-2" className="underline decoration-gold/60 underline-offset-4">კიდევ ორი ფარული მიზეზი, რასაც ვერც ამჩნევ</a></li><li><a href="#section-3" className="underline decoration-gold/60 underline-offset-4">როგორ დავეხმაროთ თმას ისე, რომ კუჭი არ გადავტვირთოთ?</a></li><li><a href="#section-4" className="underline decoration-gold/60 underline-offset-4">როგორ გამოვიყენოთ სწორად მაქსიმალური შედეგისთვის?</a></li><li><a href="#section-5" className="underline decoration-gold/60 underline-offset-4">დაიცავი და აღადგინე შენი თმა წონის კლების პარალელურად</a></li></ul></nav>
 <p className="">ოზემპიკმა და წონის კლების თანამედროვე საშუალებებმა ბევრი ქალის ცხოვრება შეცვალა. სასწორზე სასურველ ციფრებს ხედავ, ტანსაცმელი უკეთ გადგება და ენერგიაც გემატება.</p>
 <p className="">მაგრამ დაწყებიდან მესამე ან მეოთხე თვეს ჩნდება ერთი უცნაური და შემაშფოთებელი ცვლილება. ქალები, რომლებმაც ეს გზა გაიარეს, სამ კონკრეტულ სიმპტომს აღწერენ:</p>
