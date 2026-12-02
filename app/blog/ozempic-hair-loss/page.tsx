@@ -82,6 +82,6 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <p className="mb-6 mt-4 text-3xl leading-[1.5]"><strong className="font-semibold text-inherit">90 ₾</strong> <em>(3 ₾ დღეში)</em></p>
 <Link href="/checkout?plan=nano-collagen" className="mt-auto flex min-h-14 items-center justify-between gap-3 rounded-lg border border-current transition-colors hover:bg-current/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 px-4 py-3 text-center text-base font-medium"><strong className="font-semibold text-inherit">შეუკვეთე 1-თვიანი კურსი</strong><ArrowUpRight aria-hidden="true" strokeWidth={1.4} className="h-5 w-5 shrink-0" /></Link>
 </section></div>
-<p className=""><em>გაქვს შეკითხვა და გირჩევნია ჯერ გავისაუბროთ? მოგვწერე პირად შეტყობინებაში სიტყვა <strong className="font-semibold text-inherit">„თმა“</strong> და სიამოვნებით გაგიწევთ ინდივიდუალურ კონსულტაციას.</em></p>
+<p className=""><em>გაქვს შეკითხვა და გირჩევნია ჯერ გავისაუბროთ? მოგვწერე პირად შეტყობინებაში და სიამოვნებით გაგიწევთ ინდივიდუალურ კონსულტაციას.</em></p>
 </article><RelatedBlogs path={OZEMPIC_ARTICLE} /></main>;
 }
