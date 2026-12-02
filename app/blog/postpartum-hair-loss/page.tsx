@@ -1,11 +1,10 @@
+import IngredientNotes from "./IngredientNotes";
+import CourseChoice from "./CourseChoice";
 import HairCycleSection from "./HairCycleSection";
 import RelatedBlogs from "../RelatedBlogs";
 import Image from "next/image";
-import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
-import { BUNDLE_3M_ID, CATALOG_ID } from "@/lib/nanoCollagen";
-import { getProduct } from "@/lib/products";
 import { postpartumArticle } from "../article-details";
 
 const { title, description, cover, path } = postpartumArticle;
@@ -71,28 +70,11 @@ export default function PostpartumHairLossPage() {
         <p>THAMRA Nano Collagen Hair Active Da-1 ერთ უგემრიელეს სასმელში აერთიანებს ყველა იმ ბუნებრივ ვიტამინს, მინერალს და საშენ მაღალშეწოვად ცილას, რომელიც მშობიარობის შემდეგ შენი თმის სრული აღდგენისთვის გჭირდება.</p>
         <figure className="mx-auto max-w-2xl"><Image src="/blog/postpartum/drinking-thamra.webp" width={941} height={1671} alt="THAMRA-ს სასმელი" unoptimized className="h-auto w-full rounded-sm" /></figure>
         <p>ნახე, როგორ მუშაობს თითოეული კომპონენტი დედობის პირველ თვეებში:</p>
-        <p>ნანოკოლაგენის პეპტიდები (3,000 მგ): მიკრო-ნაწილაკებად დაშლილი ცილა, რომელსაც ორგანიზმი სრულად ითვისებს. მშობიარობის შემდეგ ის ავსებს ორგანიზმში შემცირებულ კოლაგენის მარაგს, ამაგრებს თმის ძირებს და საფეთქლებთან ახალი, ძლიერი ღერების ამოსვლას ეხმარება.</p>
-        <p>ჰიდროლიზებული კერატინი HNS (500 მგ): ბიო-აქტიური ცილა, რომელიც უშუალოდ თმის ღერის სტრუქტურას აშენებს. ის ამცირებს მშობიარობის შემდგომ ინტენსიურ ცვენას, ავსებს დაზიანებულ უბნებს და თითოეულ ღერს სიმტკიცეს მატებს.</p>
-        <p>დაპატენტებული ბიოტინი Lustriva® (200 მკგ): ბიოტინისა და სილიციუმის კლინიკურად დადასტურებული ფორმა. ის ასქელებს უკვე არსებულ თმას, რის შედეგადაც საფეთქლებთან შეთხელებული ადგილები ივსება და თმას ძველი მოცულობა უბრუნდება.</p>
-        <p>ლიპოსომური ვიტამინი D3 (25 მკგ) და ლიპოსომური ვიტამინი C (75 მგ): დაცულ ლიპოსომურ გარსში მოთავსებული ვიტამინები უჯრედებამდე დანაკარგის გარეშე აღწევს. D3 აღვიძებს მიძინებულ თმის ბოლქვებს, ხოლო ვიტამინი C აორმაგებს ნანოკოლაგენის ათვისებას და გამოფიტულ ორგანიზმს ენერგიას მატებს.</p>
-        <p>სუფთა ელემენტური თუთია (15 მგ) და ვიტამინი B5 (28 მგ): აუცილებელი მიკროელემენტები თმის ფოლიკულის სიჯანსაღისთვის. თუთია აჩერებს ცვენას და აჩქარებს რეგენერაციას, ვიტამინი B5 კი იცავს თმას მტვრევადობისგან.</p>
-        <p>ჰიალურონის მჟავა (120 მგ): ტენიანობის შემანარჩუნებელი ბუნებრივი კომპონენტი. ის აქრობს მშობიარობის შემდეგ გაჩენილ სიმშრალეს, არბილებს თმას და ბუნებრივ ბზინვარებას უბრუნებს.</p>
-        <p>L-თიანინი (200 მგ): მწვანე ჩაის ბუნებრივი ამინომჟავა. უძილო ღამეებისა და მუდმივი დაძაბულობის ფონზე ის ამშვიდებს ნერვულ სისტემას ძილიანობის გარეშე და იცავს თმის ძირებს სტრესით გამოწვეული შეთხელებისგან.</p>
+        <IngredientNotes />
         <figure className="mx-auto max-w-2xl"><div className="relative overflow-hidden rounded-sm" style={{ aspectRatio: "905 / 1151" }}><Image src="/blog/postpartum/six-month-progress.webp" width={941} height={1671} alt="თმის მდგომარეობა მიღებამდე და ექვსი თვის შემდეგ" unoptimized className="absolute h-auto max-w-none" style={{ width: "103.978%", left: "-1.989%", top: "-22.589%" }} /></div><figcaption className="mt-3 text-sm text-read">THAMRA ნანო-კოლაგენის ჰეარ აქტივის მიღებიდან 6 თვის შემდეგ.</figcaption></figure>
         <p>პირველ ცვლილებას, როცა დაბანისას ნაკლები თმა გრჩება ხელში, უკვე მე-3–4 კვირას შეამჩნევ.</p>
         <p>თმის სრულად შესავსებად და ძველი მოცულობის დასაბრუნებლად კი 3-6 თვიანი კურსია საჭირო.</p>
-        <h2 className="pt-6 font-display text-2xl leading-snug text-oxblood sm:text-3xl">დაიწყე შენი თმის აღდგენა დღესვე</h2>
-        <p>აირჩიე შენთვის სასურველი კურსი და გადადი შესაკვეთად:</p>
-        <h3 className="pt-6 font-display text-2xl leading-snug text-oxblood sm:text-3xl">✨ სრული 3-თვიანი კურსი (რეკომენდებული არჩევანი)</h3>
-        <p>3 შეფუთვა (90 პორცია) სრული ტრანსფორმაციისთვის</p>
-        <p>თმის ბოლქვს სრული აღდგენისა და ახალი, მკვრივი ღერების ჩამოსაყალიბებლად 12 კვირა სჭირდება. 3-თვიანი კურსის არჩევისას თმას სრულყოფილად აწვდი ყველა საჭირო კომპონენტს და იღებ მაქსიმალურ, მყარ შედეგს.</p>
-        <p className="font-semibold">ფასი: {getProduct(BUNDLE_3M_ID)!.price} ₾</p>
-        <Link className="inline-flex rounded-sm bg-oxblood px-6 py-3 text-white" href={`/checkout?plan=${BUNDLE_3M_ID}`}>👉 შეუკვეთე 3-თვიანი სრული კურსი აქ</Link>
-        <h3 className="pt-6 font-display text-2xl leading-snug text-oxblood sm:text-3xl">🌿 1-თვიანი საწყისი კურსი</h3>
-        <p>1 შეფუთვა (30 პორცია) პირველი ნაბიჯისთვის</p>
-        <p>თუ გსურს, ჯერ გამოსცადო პროდუქტი, შეაფასო კენკრის არომატი და დაინახო პირველი ცვლილებები: შემცირებული ცვენა და თმის სირბილე.</p>
-        <p className="font-semibold">ფასი: {getProduct(CATALOG_ID)!.price} ₾</p>
-        <Link className="inline-flex rounded-sm bg-oxblood px-6 py-3 text-white" href={`/checkout?plan=${CATALOG_ID}`}>👉 შეუკვეთე 1-თვიანი კურსი აქ</Link>
+        <CourseChoice />
       </article>
     <RelatedBlogs path="/blog/postpartum-hair-loss" />
     </main>
