@@ -14,8 +14,8 @@ const plans = [
     "id": "nano-collagen",
     "title": "1-თვიანი საწყისი კურსი",
     "quantity": "1 შეფუთვა · 30 პორცია",
-    "purpose": "პირველი ნაბიჯისთვის",
-    "summary": "თუ გსურს, ჯერ გამოსცადო პროდუქტი, შეაფასო კენკრის არომატი და დაინახო პირველი ცვლილებები: შემცირებული ცვენა და თმის სირბილე.",
+    "purpose": "",
+    "summary": "შემცირებული ცვენა და თმის სირბილე.",
     "button": "შეუკვეთე 1-თვიანი კურსი"
   }
 ];
@@ -29,7 +29,7 @@ return <div key={plan.id} className={"flex flex-col rounded-2xl border p-6 sm:p-
 <Icon aria-hidden="true" strokeWidth={1} className="mb-6 h-10 w-10" />
 {featured && <p className="mb-3 text-sm">რეკომენდებული არჩევანი</p>}
 <h3 className="font-display text-2xl leading-snug">{plan.title}</h3>
-<p className="mt-4 text-base">{plan.quantity}</p><p className="mt-1 text-base">{plan.purpose}</p>
+<p className="mt-4 text-base">{plan.quantity}</p>{plan.purpose && <p className="mt-1 text-base">{plan.purpose}</p>}
 <p className="mt-5 flex-1 text-base leading-[1.85]">{plan.summary}</p>
 <p className="mb-5 mt-7 text-4xl">{new Intl.NumberFormat("ka-GE").format(getProduct(plan.id)!.price)} <span style={{fontFamily:"LariSerif"}}>₾</span></p>
 <Link href={"/checkout?plan="+plan.id} className={"flex min-h-14 items-center justify-between gap-3 rounded-lg px-4 py-4 text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 "+(featured?"bg-cream-soft text-oxblood hover:bg-white":"bg-oxblood text-cream-soft hover:opacity-90")}>
