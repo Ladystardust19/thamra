@@ -1,4 +1,4 @@
-import { POSTPARTUM_ARTICLE, HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
+import { OZEMPIC_ARTICLE, POSTPARTUM_ARTICLE, HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
 
 export const title = "რატომ კარგავს თმა მოცულობას მენოპაუზის დროს და როგორ დავუბრუნოთ მას ძველი სისქე";
 export const description =
@@ -18,7 +18,15 @@ export const postpartumArticle = {
   cover: "/blog/postpartum/mother-and-child.webp",
 } as const;
 
+export const ozempicArticle = {
+path: OZEMPIC_ARTICLE,
+title: "თმის ცვენა ოზემპიკის დროს: რატომ ხდება ეს და როგორ დავიბრუნოთ მოცულობა",
+description: "თმის ცვენა ოზემპიკის დროს, წონის სწრაფი კლება და თმის მოვლის ყოველდღიური რიტუალი.",
+cover: "/blog/ozempic/hair-thinning.webp",
+} as const;
+
 export const blogArticles = [
+ozempicArticle,
   postpartumArticle,
   { path: HAIR_LOSS_ARTICLE, ...hairLossArticle },
   { path: MENOPAUSE_HAIR_ARTICLE, cover, description, title },
