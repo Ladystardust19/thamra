@@ -76,7 +76,7 @@ export default function MenopauseHairVolumePage() {
               {title}
             </h1>
             <p className="mt-6 max-w-[31rem] text-[1.075rem] leading-[1.85] text-read">
-              არის ცვლილება, რომელსაც ბევრი ქალი 45 წლის შემდეგ ამჩნევს, მაგრამ ხშირად ვერ ხსნის, რა ხდება.
+              თმის ცვლილება 45 წლის შემდეგ, რომელსაც ბევრი ქალი ამჩნევს, მაგრამ ვერ ხსნის რატომ.
             </p>
           </div>
           <div className="relative aspect-[5/4] overflow-hidden rounded-sm bg-surface sm:aspect-[3/2] lg:aspect-[5/4]">

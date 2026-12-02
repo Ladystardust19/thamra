@@ -27,7 +27,7 @@ cover: "/blog/ozempic/hair-thinning.webp",
 
 export const stressArticle = {
 path: STRESS_ARTICLE,
-title: "როცა თმა სტრესისგან გცვივა: რატომ ჩერდება თმის ზრდა უძილობისა და დაძაბულობის დროს",
+title: "რატომ გვცვივა თმა სტრესის დროს და როგორ შევაჩეროთ ცვენა",
 description: "სტრესი, უძილობა და თმის ცვენა — თმის მოვლის ყოველდღიური რიტუალი გადატვირთული დღის განმავლობაში.",
 cover: "/blog/stress/stress-shedding.webp",
 } as const;
