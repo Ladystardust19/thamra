@@ -98,7 +98,7 @@ export default function HairLossArticle() {
             <h1 className="font-display text-[clamp(1.9rem,3.75vw,3.5rem)] leading-[1.15] text-oxblood">{title}</h1>
             <p className="mt-6 text-lg leading-relaxed text-read">
               თმის შეთხელება იშვიათად იწყება ერთ დღეში.<br />
-              ჯერ ამჩნევ, რომ თმა მალე კარგავს ფორმას. მერე ხვდები, რომ ბოლოები ზედმეტად თხელი გახდა. ბოლოს კი სარკეში საკუთარ თავს ეკითხები: „სად წავიდა ჩემი ძველი მოცულობა?“
+              ჯერ ამჩნევ, რომ თმა მალე კარგავს ფორმას. მერე ხვდები, რომ ბოლოები ზედმეტად თხელი გახდა. ბოლოს კი სარკეში საკუთარ თავს ეკითხები: „სად წავიდა ჩემი ძველი თმა?“
             </p>
           </div>
           <div className="relative aspect-[5/4] overflow-hidden rounded-sm bg-oxblood">
