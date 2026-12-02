@@ -160,7 +160,7 @@ export default function HairLossArticle() {
 
               <section id="formula" className={section}>
                 <h2 className={heading}>რატომ ირჩევენ ქალები THAMRA Nano Collagen Hair Active Da-1-ს?</h2>
-                <p>სწორედ ამ სამი პრობლემის გადასაჭრელად შეიქმნა <Link href="/product/nano-collagen" className="font-semibold text-oxblood underline decoration-gold underline-offset-4">THAMRA Nano Collagen Hair Active Da-1</Link>. ეს არის ყოველდღიური სასმელი კომპლექსი, რომელიც თმას ერთდროულად კვებავს, ასქელებს და იცავს.</p>
+                <p>სწორედ ამ სამი პრობლემის გადასაჭრელად შევქმენით <Link href="/product/nano-collagen" className="font-semibold text-oxblood underline decoration-gold underline-offset-4">THAMRA Nano Collagen Hair Active Da-1</Link>.</p>
                 <FormulaBenefits />
                 <IngredientGallery />
                 <p>და რაც ყველაზე სასიამოვნოა, ეს არ არის აბების მთელი მუჭა. დღეში მხოლოდ ერთხელ, ჭიქა წყალში გახსნი ერთ საზომ კოვზს და მიირთმევ კენკრის არომატულ სასმელს.</p>
