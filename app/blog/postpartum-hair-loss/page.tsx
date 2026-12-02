@@ -40,9 +40,32 @@ export default function PostpartumHairLossPage() {
         <p>ასეთ დროს თმის ბოლქვს აღარ ჰყოფნის ენერგია. ახალი ღერები კი იზრდება, მაგრამ უფრო და უფრო თხელი და სუსტი, ძველი სისქე და მოცულობა კი ვეღარ ბრუნდება…</p>
         <h2 className="pt-6 font-display text-2xl leading-snug text-oxblood sm:text-3xl">3 რამ, რაც ახლა ყველაზე მეტად დაგეხმარება</h2>
         <p>ამ ეტაპზე არ გჭირდება რთული და დამღლელი რუტინა. ახალბედა დედას ამის დრო უბრალოდ არ აქვს. მაგრამ თუ ამ სამ ნაბიჯს გადადგამ, შენი თმის მდგომარეობა აუცილებლად გაუმჯობესდება და თან 3-ჯერ უფრო სწრაფად.</p>
-        <p>არ გადატვირთო თმა მძიმე ზეთებითა და ნიღბებით: როცა ძირები სუსტია, მძიმე საშუალებები თმას კიდევ უფრო ამძიმებს და ცვენას აჩქარებს. აირჩიე მსუბუქი მოვლა.</p>
-        <p>იყავი ფრთხილი თმის შეკვრისას: დედების უმეტესობა თმას მჭიდროდ იკრავს, რომ ბავშვს ხელი არ შეუშალოს. მჭიდრო შეკვრა კი საფეთქლებთან ძირებს კიდევ უფრო ასუსტებს. გამოიყენე რბილი სამაგრი და თმა თავისუფლად დაიჭირე.</p>
-        <p>შეავსე ორგანიზმის მარაგი შიგნიდან: იმისთვის, რომ საფეთქლებთან სწრაფად ამოვიდეს ახალი, ძლიერი თმა და არსებული ღერებიც გამკვრივდეს, ბოლქვს პირდაპირი, სწრაფად შეწოვადი კვება სჭირდება.</p>
+        <ol aria-label="თმის მოვლის სამი ნაბიჯი" className="!my-8 space-y-4 sm:!my-10">
+            <li className="relative grid gap-4 rounded-2xl border border-gold/20 bg-white/50 p-6 sm:grid-cols-[3rem_1fr] sm:gap-6 sm:p-8">
+              <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 font-display text-xl text-oxblood">1</span>
+              <div className="space-y-4">
+                <h3 className="font-display text-[1.35rem] leading-snug text-oxblood sm:text-2xl">არ გადატვირთო თმა მძიმე ზეთებითა და ნიღბებით</h3>
+                <p className="text-[1.05rem] leading-[1.85]">როცა ძირები სუსტია, მძიმე საშუალებები თმას კიდევ უფრო ამძიმებს და ცვენას აჩქარებს.</p>
+                <p className="border-l-2 border-gold/60 pl-4 text-[1.05rem] font-medium leading-[1.8] text-oxblood">აირჩიე მსუბუქი მოვლა.</p>
+              </div>
+            </li>
+            <li className="relative grid gap-4 rounded-2xl border border-gold/20 bg-white/50 p-6 sm:grid-cols-[3rem_1fr] sm:gap-6 sm:p-8">
+              <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 font-display text-xl text-oxblood">2</span>
+              <div className="space-y-4">
+                <h3 className="font-display text-[1.35rem] leading-snug text-oxblood sm:text-2xl">იყავი ფრთხილი თმის შეკვრისას</h3>
+                <p className="text-[1.05rem] leading-[1.85]">დედების უმეტესობა თმას მჭიდროდ იკრავს, რომ ბავშვს ხელი არ შეუშალოს. მჭიდრო შეკვრა კი საფეთქლებთან ძირებს კიდევ უფრო ასუსტებს.</p>
+                <p className="border-l-2 border-gold/60 pl-4 text-[1.05rem] font-medium leading-[1.8] text-oxblood">გამოიყენე რბილი სამაგრი და თმა თავისუფლად დაიჭირე.</p>
+              </div>
+            </li>
+            <li className="relative grid gap-4 rounded-2xl border border-gold/20 bg-white/50 p-6 sm:grid-cols-[3rem_1fr] sm:gap-6 sm:p-8">
+              <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 font-display text-xl text-oxblood">3</span>
+              <div className="space-y-4">
+                <h3 className="font-display text-[1.35rem] leading-snug text-oxblood sm:text-2xl">შეავსე ორგანიზმის მარაგი შიგნიდან</h3>
+                <p className="text-[1.05rem] leading-[1.85]">იმისთვის, რომ საფეთქლებთან სწრაფად ამოვიდეს ახალი, ძლიერი თმა და არსებული ღერებიც გამკვრივდეს, ბოლქვს პირდაპირი, სწრაფად შეწოვადი კვება სჭირდება.</p>
+                
+              </div>
+            </li>
+        </ol>
         <h2 className="pt-6 font-display text-2xl leading-snug text-oxblood sm:text-3xl">როგორ დაგეხმარება THAMRA Nano Collagen Hair Active Da-1?</h2>
         <p>როდესაც პატარა გყავს, არც დრო გაქვს და არც ენერგია, ცალ-ცალკე არჩიო, რა აკლია შენს თმას და როგორ შეივსო დეფიციტები.</p>
         <p>THAMRA Nano Collagen Hair Active Da-1 ერთ უგემრიელეს სასმელში აერთიანებს ყველა იმ ბუნებრივ ვიტამინს, მინერალს და საშენ მაღალშეწოვად ცილას, რომელიც მშობიარობის შემდეგ შენი თმის სრული აღდგენისთვის გჭირდება.</p>
