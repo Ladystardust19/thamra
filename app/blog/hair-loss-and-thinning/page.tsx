@@ -191,7 +191,7 @@ export default function HairLossArticle() {
             })}
           </div>
           <p className="mt-5 text-center text-sm text-read">უფასო მიწოდება მთელ საქართველოში</p>
-          <p className="mx-auto mt-8 max-w-xl text-center text-read">გაქვს შეკითხვა და გირჩევნია ჯერ გავისაუბროთ? <a href="https://www.facebook.com/profile.php?id=61591199567325" className="text-oxblood underline decoration-gold underline-offset-4">მოგვწერე პირად შეტყობინებაში</a> სიტყვა <strong>„თმა“</strong> და სიამოვნებით გაგიწევთ ინდივიდუალურ კონსულტაციას.</p>
+          <p className="mx-auto mt-8 max-w-xl text-center text-read">გაქვს შეკითხვა და გირჩევნია ჯერ გავისაუბროთ? <a href="https://www.facebook.com/profile.php?id=61591199567325" className="text-oxblood underline decoration-gold underline-offset-4">მოგვწერე პირად შეტყობინებაში</a> და სიამოვნებით გაგიწევთ ინდივიდუალურ კონსულტაციას.</p>
         </section>
       </article>
     </main>
