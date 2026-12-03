@@ -58,7 +58,7 @@ cover: "/blog/hair-thickening/hero-1200.webp",
 } as const;
 export const womenHairLossArticle = {
 path: WOMEN_HAIR_LOSS_ARTICLE,
-title: "თმის ცვენა ქალებში",
+title: "თმის ცვენა ქალებში და როგორ შევაჩეროთ ის სწორი მიდგომით",
 description: "ჰორმონები, სტრესი, კვება და თმის დაზიანება — ქალებში თმის ცვენის მიზეზები და ყოველდღიური მოვლა.",
 cover: "/blog/women-hair-loss/hero-1200.webp",
 } as const;
