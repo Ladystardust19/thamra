@@ -1,3 +1,4 @@
+import VenicePrograms from "./VenicePrograms";
 import Image from "next/image";
 import Link from "next/link";
 import { FlowerLotusIcon, BrainIcon, BowlFoodIcon, ScissorsIcon, DropIcon, CrownIcon, ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
@@ -46,6 +47,7 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.9]"><strong className="mb-3 block text-lg font-medium">უჯრედული შეწოვის სიზუსტე:</strong> ლიპოსომური ვიტამინი D3 (25 მკგ), ლიპოსომური ვიტამინი C (75 მგ) და 15 მგ სუფთა თუთია დაცული ფორმით აღწევს ბოლქვამდე და ასტიმულირებს თმის განახლების ბუნებრივ ფაზას.</li>
 <div id="venice-formula" className="!mt-14 scroll-mt-28 border-t border-gold/25 pt-8"><FlowerLotusIcon aria-hidden="true" weight="duotone" size={44} className="text-oxblood" /></div>
 </ul>
+<figure className="!my-10 mx-auto max-w-[440px]"><Image src="/blog/women-hair-loss/venice-hair-elixir.webp" width={1122} height={1402} alt="THAMRA Venice Hair Elixir" unoptimized className="h-auto w-full rounded-2xl" /></figure>
 <p className="">თუ თმის შეთხელება და მოცულობის კარგვა დაიწყო პერიმენოპაუზის ან მენოპაუზის პერიოდში, ორგანიზმს სჭირდება სპეციალიზებული, ჰორმონალურ ბალანსზე მორგებული მხარდაჭერა:</p>
 <ul className="!my-7 space-y-5 rounded-xl border border-gold/25 bg-paper p-5 sm:p-7">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.9]"><strong className="mb-3 block text-lg font-medium">ფოლიკულის დაცვა ჰორმონალური მგრძნობელობისგან:</strong> ფორმულაში შემავალი ჯუჯა პალმა (სო პალმეტო) მუშაობს როგორც ბუნებრივი ფარი და იცავს თმის ბოლქვს იმ ჰორმონალური ფაქტორებისგან, რომლებიც მენოპაუზის დროს თმის გათხელებას იწვევს.</li>
@@ -71,11 +73,7 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 </ul>
 <p className="mb-5 text-base leading-[1.85]">90 ₾ (3 ₾ დღეში)</p>
 <Link href="/checkout?plan=nano-collagen" className="mt-auto flex min-h-14 items-center justify-between gap-3 rounded-lg border border-current px-4 py-3 text-base">შეუკვეთე 1-თვიანი კურსი<ArrowUpRightIcon aria-hidden="true" size={20} /></Link>
-</section></div><section className="!my-10 rounded-2xl border border-gold/30 bg-paper p-7"><h2 className="mb-5 font-display text-2xl text-oxblood">THAMRA VENICE HAIR ELIXIR</h2>
-<p className="mb-5 text-base leading-[1.85]">შექმნილია სპეციალურად მენოპაუზისა და პერიმენოპაუზის პერიოდში თმის მოცულობისა და ჰორმონალური ბალანსის აღსადგენად.</p>
-<Link href="/product" className="mt-auto flex min-h-14 items-center justify-between gap-3 rounded-lg border border-current px-4 py-3 text-base">აღმოაჩინე THAMRA VENICE HAIR ELIXIR<ArrowUpRightIcon aria-hidden="true" size={20} /></Link>
-</section>
-<p className="">არ ხარ დარწმუნებული, რომელი ფორმულა შეეფერება შენს მდგომარეობას? გაიარე <Link href="/quiz" className="font-medium text-oxblood underline decoration-gold underline-offset-4">ჩვენი 2-წუთიანი ტესტი</Link> ან მოგვწერე პირად შეტყობინებაში სიტყვა „თმა“ ინდივიდუალური კონსულტაციისთვის.</p>
+</section></div><VenicePrograms />
 <ul className="!my-7 space-y-5 rounded-xl border border-gold/25 bg-paper p-5 sm:p-7">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.9]">1. National Center for Biotechnology Information (NCBI / PubMed Central) · Do you have hair loss or hair shedding? (დღიური ნორმისა და თმის ცვენის განმასხვავებელი კლინიკური კრიტერიუმები).</li>
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.9]">2. National Library of Medicine (NLM) · Evaluation and diagnosis of hair loss in women (ქალებში თმის ცვენის ოთხი ძირითადი მიზეზის მიმოხილვა).</li>
