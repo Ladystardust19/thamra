@@ -48,7 +48,7 @@ export const oneWeekArticle = {
 path: ONE_WEEK_ARTICLE,
 title: "როგორ გავიზარდოთ თმა 1 კვირაში?",
 description: "თმის ზრდა ერთ კვირაში — ოთხი ყოველდღიური ნაბიჯი, თმის მოვლა და გრძელვადიანი რიტუალი.",
-cover: "/blog/hair-growth/hero.webp",
+cover: "/blog/one-week/hero.webp",
 } as const;
 export const blogArticles = [
 oneWeekArticle,
