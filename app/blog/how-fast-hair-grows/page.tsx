@@ -41,7 +41,7 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]"><strong className="mb-2 block font-medium text-lg leading-relaxed">თავის კანის მსუბუქი მასაჟი:</strong> თმის ძირები საკვებს სისხლის მიმოქცევით იღებს. ყოველდღე სულ ორი-სამი წუთით თითებით მსუბუქი მასაჟი ძირებს „აღვიძებს“.</li>
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]"><strong className="mb-2 block font-medium text-lg leading-relaxed">სწორი კვება შიგნიდან:</strong> იმისთვის, რომ ახალი ღერი იყოს სქელი და არ გადატყდეს შუა გზაში, მას შიგნიდან სჭირდება ისეთი ვიტამინები და ცილები, რომლებსაც სხეული მარტივად შეითვისებს.</li>
 </ul>
-<figure className="!my-10 mx-auto max-w-[440px]"><Image src="/blog/ozempic/morning-ritual.webp" alt="THAMRA-ს სასმელის დილის რიტუალი" width={1080} height={1350} sizes="440px" className="h-auto w-full rounded-xl" /></figure>
+<figure className="!my-10 mx-auto max-w-[440px]"><Image src="/blog/hair-growth/morning-drink.webp" alt="THAMRA-ს სასმელის დილის რიტუალი" width={1122} height={1402} unoptimized className="h-auto w-full rounded-xl" /></figure>
 <h2 id="section-4" className="!mt-14 scroll-mt-28 border-t border-gold/25 pt-8 font-display text-2xl leading-[1.4] text-oxblood sm:text-3xl">როგორ ეხმარება THAMRA Nano Collagen Hair Active Da-1 თმას</h2>
 <p className=""><strong className="font-semibold">THAMRA Nano Collagen Hair Active Da-1</strong> კანადელ ბიოქიმიკოს ანდრეს ვან რიეზენთან და ნევროლოგ ლაშა ჯაყელთან ერთად შეიქმნა იმისთვის, რომ თმის ძირებს მიეცეს ყველაფერი, რაც ზრდისა და სიმტკიცისთვის სჭირდება:</p>
 <ul className="!my-10 space-y-5">
