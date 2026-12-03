@@ -1,4 +1,4 @@
-import { BLEACHED_HAIR_ARTICLE, STRESS_ARTICLE, OZEMPIC_ARTICLE, POSTPARTUM_ARTICLE, HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
+import { HAIR_GROWTH_ARTICLE, BLEACHED_HAIR_ARTICLE, STRESS_ARTICLE, OZEMPIC_ARTICLE, POSTPARTUM_ARTICLE, HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
 
 export const title = "რატომ კარგავს თმა მოცულობას მენოპაუზის დროს და როგორ დავუბრუნოთ მას ძველი სისქე";
 export const description =
@@ -38,8 +38,15 @@ export const bleachedHairArticle = {
   cover: "/blog/bleached-hair/dyed-hair-portrait.webp",
 } as const;
 
+export const hairGrowthArticle = {
+path: HAIR_GROWTH_ARTICLE,
+title: "რამდენ ხანში იზრდება თმა სინამდვილეში",
+description: "თმის ზრდის ტემპი, სასიცოცხლო ციკლი და ყოველდღიური მოვლა — რამდენი დრო სჭირდება თმის სიგრძის ცვლილებას.",
+cover: "/blog/menopause-hair-volume.webp",
+} as const;
 export const blogArticles = [
   bleachedHairArticle,
+hairGrowthArticle,
 stressArticle,
 ozempicArticle,
   postpartumArticle,
