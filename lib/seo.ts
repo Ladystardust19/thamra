@@ -18,10 +18,13 @@ export const HAIR_GROWTH_ARTICLE = "/blog/how-fast-hair-grows";
 
 export const ONE_WEEK_ARTICLE = "/blog/hair-growth-in-one-week";
 
+export const THICKER_HAIR_ARTICLE = "/blog/how-to-thicken-hair";
+
 export const INDEXABLE_PATHS = [
   "/",
   "/about",
   "/blog",
+  THICKER_HAIR_ARTICLE,
   ONE_WEEK_ARTICLE,
   BLEACHED_HAIR_ARTICLE,
   HAIR_GROWTH_ARTICLE,

@@ -1,4 +1,4 @@
-import { ONE_WEEK_ARTICLE, HAIR_GROWTH_ARTICLE, BLEACHED_HAIR_ARTICLE, STRESS_ARTICLE, OZEMPIC_ARTICLE, POSTPARTUM_ARTICLE, HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
+import { THICKER_HAIR_ARTICLE, ONE_WEEK_ARTICLE, HAIR_GROWTH_ARTICLE, BLEACHED_HAIR_ARTICLE, STRESS_ARTICLE, OZEMPIC_ARTICLE, POSTPARTUM_ARTICLE, HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
 
 export const title = "რატომ კარგავს თმა მოცულობას მენოპაუზის დროს და როგორ დავუბრუნოთ მას ძველი სისქე";
 export const description =
@@ -50,7 +50,14 @@ title: "როგორ გავიზარდოთ თმა 1 კვირ�
 description: "თმის ზრდა ერთ კვირაში — ოთხი ყოველდღიური ნაბიჯი, თმის მოვლა და გრძელვადიანი რიტუალი.",
 cover: "/blog/one-week/hero.webp",
 } as const;
+export const thickerHairArticle = {
+path: THICKER_HAIR_ARTICLE,
+title: "როგორ გავიხშიროთ თმა?",
+description: "თმის ფოლიკულები, ღერის სისქე და ყოველდღიური მოვლა — თმის გახშირების სამი ეტაპი.",
+cover: "/blog/nano-collagen-drink-aa06d015.webp",
+} as const;
 export const blogArticles = [
+thickerHairArticle,
 oneWeekArticle,
   bleachedHairArticle,
 hairGrowthArticle,
