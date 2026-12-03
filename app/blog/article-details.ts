@@ -1,4 +1,4 @@
-import { HAIR_GROWTH_ARTICLE, BLEACHED_HAIR_ARTICLE, STRESS_ARTICLE, OZEMPIC_ARTICLE, POSTPARTUM_ARTICLE, HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
+import { ONE_WEEK_ARTICLE, HAIR_GROWTH_ARTICLE, BLEACHED_HAIR_ARTICLE, STRESS_ARTICLE, OZEMPIC_ARTICLE, POSTPARTUM_ARTICLE, HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
 
 export const title = "რატომ კარგავს თმა მოცულობას მენოპაუზის დროს და როგორ დავუბრუნოთ მას ძველი სისქე";
 export const description =
@@ -44,7 +44,14 @@ title: "რამდენ ხანში იზრდება თმა ს�
 description: "თმის ზრდის ტემპი, სასიცოცხლო ციკლი და ყოველდღიური მოვლა — რამდენი დრო სჭირდება თმის სიგრძის ცვლილებას.",
 cover: "/blog/hair-growth/hero.webp",
 } as const;
+export const oneWeekArticle = {
+path: ONE_WEEK_ARTICLE,
+title: "როგორ გავიზარდოთ თმა 1 კვირაში?",
+description: "თმის ზრდა ერთ კვირაში — ოთხი ყოველდღიური ნაბიჯი, თმის მოვლა და გრძელვადიანი რიტუალი.",
+cover: "/blog/hair-growth/hero.webp",
+} as const;
 export const blogArticles = [
+oneWeekArticle,
   bleachedHairArticle,
 hairGrowthArticle,
 stressArticle,
