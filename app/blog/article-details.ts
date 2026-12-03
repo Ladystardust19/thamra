@@ -42,7 +42,7 @@ export const hairGrowthArticle = {
 path: HAIR_GROWTH_ARTICLE,
 title: "რამდენ ხანში იზრდება თმა სინამდვილეში",
 description: "თმის ზრდის ტემპი, სასიცოცხლო ციკლი და ყოველდღიური მოვლა — რამდენი დრო სჭირდება თმის სიგრძის ცვლილებას.",
-cover: "/blog/menopause-hair-volume.webp",
+cover: "/blog/hair-growth/hero.webp",
 } as const;
 export const blogArticles = [
   bleachedHairArticle,
