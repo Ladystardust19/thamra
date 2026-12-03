@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { FlowerLotusIcon, BrainIcon, BowlFoodIcon, ScissorsIcon, DropIcon, CrownIcon, ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import HairCountVisual from "./HairCountVisual";
@@ -49,6 +50,7 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.9]"><strong className="mb-3 block text-lg font-medium">შინაგანი ბალანსი და ენერგია:</strong> მაკა, ტოკოტრიენოლის კომპლექსი და თერაკურმინი ეხმარება ორგანიზმს ასაკობრივ გარდაქმნებთან ადაპტაციაში და ამცირებს ფოლიკულის გარშემო არსებულ მიკროანთებას.</li>
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.9]"><strong className="mb-3 block text-lg font-medium">სიმკვრივისა და სისავსის დაბრუნება:</strong> ზღვის პეპტიდების კომპლექსი, ჰიალურონი და ფუკოიდანი კვებავს და ატენიანებს თმას ფესვიდან ღერის ბოლომდე, რის შედეგადაც თმა იბრუნებს დაკარგულ მოცულობასა და სიცოცხლისუნარიანობას.</li>
 </ul>
+<figure id="course-results" className="!my-12 scroll-mt-28"><Image src="/blog/women-hair-loss/course-comparison.webp" width={1184} height={717} alt="თმის შედარება თამრას კურსის დაწყებამდე და სამი თვის შემდეგ" unoptimized className="h-auto w-full rounded-2xl" /><figcaption className="mt-4 text-center text-sm leading-relaxed text-read"><em>თამრას კურსის დაწყებამდე | თამრას კურსის 3 თვის შემდეგ</em></figcaption></figure>
 <p className="">თმის ბოლქვის სრულ განახლებასა და ახალი, მკვრივი ღერების ამოსვლას 12 კვირა სჭირდება. პირველ 3–4 კვირაში მცირდება ცვენა და თმა უფრო ელასტიური ხდება, ხოლო სრული 3-თვიანი კურსის გავლის შემდეგ სარკეში უკვე თვალსაჩინოა რეალური სიმკვრივე და მოცულობა.</p>
 <div id="courses" className="!my-12 grid scroll-mt-28 gap-5 md:grid-cols-2"><section className="flex flex-col rounded-2xl bg-oxblood p-6 text-cream-soft sm:p-8"><CrownIcon aria-hidden="true" weight="duotone" size={30} className="mb-5" /><h2 className="mb-5 font-display text-2xl leading-snug">THAMRA Nano Collagen Hair Active Da-1 (სრული 3-თვიანი კურსი)</h2>
 <p className="mb-5 text-base leading-[1.85]">3 შეფუთვა · 90 პორცია</p>
