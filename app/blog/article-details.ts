@@ -54,7 +54,7 @@ export const thickerHairArticle = {
 path: THICKER_HAIR_ARTICLE,
 title: "როგორ გავიხშიროთ თმა?",
 description: "თმის ფოლიკულები, ღერის სისქე და ყოველდღიური მოვლა — თმის გახშირების სამი ეტაპი.",
-cover: "/blog/hair-thickening/morning-drink.webp",
+cover: "/blog/hair-thickening/hero.webp",
 } as const;
 export const blogArticles = [
 thickerHairArticle,

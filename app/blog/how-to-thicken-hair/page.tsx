@@ -14,6 +14,7 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <JsonLd data={{"@context":"https://schema.org","@type":"BlogPosting",headline:title,description,image:SITE_URL+cover,url:SITE_URL+THICKER_HAIR_ARTICLE,mainEntityOfPage:SITE_URL+THICKER_HAIR_ARTICLE,inLanguage:"ka",author:{"@type":"Organization",name:"THAMRA",url:SITE_URL},publisher:{"@type":"Organization",name:"THAMRA","@id":SITE_URL+"/#organization"}}} />
 <article className="mx-auto max-w-3xl space-y-7 font-body text-[17px] leading-[1.9] text-read sm:text-lg [&>p]:mx-auto [&>p]:max-w-[42rem]">
 <h1 className="max-w-[20ch] font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.2] text-oxblood">{title}</h1>
+<figure className="!my-10 overflow-hidden rounded-2xl"><Image src="/blog/hair-thickening/hero.webp" width={9344} height={11680} alt="თმის სიხშირე და ძირები ახლო კადრში" unoptimized priority className="h-auto w-full" /></figure>
 <nav aria-label="ბლოგის სარჩევი" className="!my-8 flex flex-wrap gap-3">
 {[["stage-1","გარემოს აღდგენა"],["stage-2","ბოლქვის გააქტიურება"],["stage-3","ღერის გასქელება"],["courses","აირჩიე კურსი"],["sources","კვლევები"]].map(([id,label])=><a key={id} href={"#"+id} className="rounded-full border border-gold/30 bg-paper px-4 py-3 text-sm text-oxblood hover:bg-white">{label}</a>)}
 </nav>
