@@ -1,4 +1,4 @@
-import { THICKER_HAIR_ARTICLE, ONE_WEEK_ARTICLE, HAIR_GROWTH_ARTICLE, BLEACHED_HAIR_ARTICLE, STRESS_ARTICLE, OZEMPIC_ARTICLE, POSTPARTUM_ARTICLE, HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
+import { WOMEN_HAIR_LOSS_ARTICLE, THICKER_HAIR_ARTICLE, ONE_WEEK_ARTICLE, HAIR_GROWTH_ARTICLE, BLEACHED_HAIR_ARTICLE, STRESS_ARTICLE, OZEMPIC_ARTICLE, POSTPARTUM_ARTICLE, HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
 
 export const title = "რატომ კარგავს თმა მოცულობას მენოპაუზის დროს და როგორ დავუბრუნოთ მას ძველი სისქე";
 export const description =
@@ -56,7 +56,14 @@ title: "როგორ გავიხშიროთ თმა?",
 description: "თმის ფოლიკულები, ღერის სისქე და ყოველდღიური მოვლა — თმის გახშირების სამი ეტაპი.",
 cover: "/blog/hair-thickening/hero-1200.webp",
 } as const;
+export const womenHairLossArticle = {
+path: WOMEN_HAIR_LOSS_ARTICLE,
+title: "თმის ცვენა ქალებში",
+description: "ჰორმონები, სტრესი, კვება და თმის დაზიანება — ქალებში თმის ცვენის მიზეზები და ყოველდღიური მოვლა.",
+cover: "/blog/women-hair-loss/cover.svg",
+} as const;
 export const blogArticles = [
+womenHairLossArticle,
 thickerHairArticle,
 oneWeekArticle,
   bleachedHairArticle,
