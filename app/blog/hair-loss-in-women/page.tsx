@@ -47,7 +47,7 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
   <h2 className={sectionHeading}>THAMRA Venice Hair Elixir</h2>
 </header>
 <figure className="!my-10 mx-auto max-w-[440px]"><Image src="/blog/women-hair-loss/venice-hair-elixir.webp" width={1122} height={1402} alt="THAMRA Venice Hair Elixir" unoptimized className="h-auto w-full rounded-2xl" /></figure>
-<p>თუ თმის შეთხელება და მოცულობის კარგვა დაიწყო პერიმენოპაუზის ან მენოპაუზის პერიოდში, ორგანიზმს სჭირდება სპეციალიზებული, ჰორმონალურ ბალანსზე მორგებული მხარდაჭერა:</p>
+<p>თუ თმის შეთხელება და მოცულობის კარგვა ჰორმონალურ ცვლილებებს უკავშირდება, ორგანიზმს სჭირდება სპეციალიზებული, ჰორმონალურ ბალანსზე მორგებული მხარდაჭერა:</p>
 <FormulaDetails formula="venice" />
 <header className={sectionHeader}><h2 className={sectionHeading}>როდის ჩანს ცვლილება?</h2></header>
 <figure id="course-results" className="!mb-12 !mt-6 scroll-mt-28"><Image src="/blog/women-hair-loss/course-comparison.webp" width={1184} height={717} alt="თმის შედარება თამრას კურსის დაწყებამდე და სამი თვის შემდეგ" unoptimized className="h-auto w-full rounded-2xl" /><figcaption className="mt-4 text-center text-sm leading-relaxed text-read"><em>თამრას კურსის დაწყებამდე | თამრას კურსის 3 თვის შემდეგ</em></figcaption></figure>
