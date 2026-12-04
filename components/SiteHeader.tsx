@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
 
 type NavLink = {
   label: string;
@@ -92,14 +93,15 @@ export default function SiteHeader() {
                     </svg>
                   </button>
                   <div className="invisible absolute left-0 top-full pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                    <div className="min-w-[240px] overflow-hidden rounded-md border border-gold/15 bg-cream/98 py-2 shadow-[0_12px_32px_-12px_rgba(61,51,53,0.35)] backdrop-blur-sm">
+                    <div className="w-[380px] max-w-[calc(100vw-40px)] overflow-hidden rounded-2xl border border-gold/30 bg-paper p-2 shadow-[0_18px_50px_-15px_rgba(61,51,53,0.24)]">
                       {l.children.map((c) => (
                         <a
                           key={c.href}
                           href={c.href}
-                          className="block px-5 py-3 font-body text-[15px] font-normal uppercase tracking-[0.08em] text-ink transition-colors hover:bg-gold/5 hover:text-oxblood"
+                          className="flex min-h-[76px] items-center justify-between gap-5 rounded-xl border-b border-gold/15 px-5 py-4 font-body text-[17px] font-medium normal-case leading-[1.5] tracking-normal text-ink transition-colors last:border-b-0 hover:bg-cream hover:text-oxblood focus-visible:bg-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-oxblood"
                         >
-                          <span className="block">{c.label}</span>                        </a>
+                          <span className="min-w-0 break-words">{c.label}</span>
+                          <ArrowUpRight aria-hidden="true" strokeWidth={1.4} className="h-5 w-5 shrink-0 text-oxblood" />                        </a>
                       ))}
                     </div>
                   </div>
@@ -149,9 +151,9 @@ export default function SiteHeader() {
               l.children ? (
                 <div
                   key={l.label}
-                  className="border-b border-gold/10 last:border-0 py-2"
+                  className="space-y-2 border-b border-gold/20 py-3 last:border-0"
                 >
-                  <span className="block font-body text-[13px] font-normal uppercase tracking-[0.2em] text-ink/50 py-2">
+                  <span className="block font-body text-[13px] font-normal uppercase tracking-[0.2em] text-read py-2">
                     {l.label}
                   </span>
                   {l.children.map((c) => (
@@ -159,9 +161,10 @@ export default function SiteHeader() {
                       key={c.href}
                       href={c.href}
                       onClick={() => setMenuOpen(false)}
-                      className="block font-body text-[17px] font-normal uppercase tracking-[0.1em] text-ink py-3 pl-4 hover:text-oxblood transition-colors"
+                      className="flex min-h-[68px] items-center justify-between gap-4 rounded-xl border border-gold/20 bg-paper px-4 py-4 font-body text-[17px] font-medium normal-case leading-[1.5] tracking-normal text-ink transition-colors hover:bg-cream hover:text-oxblood focus-visible:outline focus-visible:outline-2 focus-visible:outline-oxblood"
                     >
-                      <span className="block">{c.label}</span>                    </a>
+                      <span className="min-w-0 break-words">{c.label}</span>
+                          <ArrowUpRight aria-hidden="true" strokeWidth={1.4} className="h-5 w-5 shrink-0 text-oxblood" />                    </a>
                   ))}
                 </div>
               ) : (
