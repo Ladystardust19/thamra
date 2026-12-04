@@ -42,13 +42,13 @@ export const hairGrowthArticle = {
 path: HAIR_GROWTH_ARTICLE,
 title: "რამდენ ხანში იზრდება თმა სინამდვილეში",
 description: "თმის ზრდის ტემპი, სასიცოცხლო ციკლი და ყოველდღიური მოვლა — რამდენი დრო სჭირდება თმის სიგრძის ცვლილებას.",
-cover: "/blog/hair-growth/hero.webp",
+cover: "/blog/hair-growth/hero-web.webp",
 } as const;
 export const oneWeekArticle = {
 path: ONE_WEEK_ARTICLE,
 title: "როგორ გავიზარდოთ თმა 1 კვირაში?",
 description: "თმის ზრდა ერთ კვირაში — ოთხი ყოველდღიური ნაბიჯი, თმის მოვლა და გრძელვადიანი რიტუალი.",
-cover: "/blog/one-week/hero.webp",
+cover: "/blog/one-week/hero-web.webp",
 } as const;
 export const thickerHairArticle = {
 path: THICKER_HAIR_ARTICLE,

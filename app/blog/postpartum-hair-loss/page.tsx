@@ -1,3 +1,4 @@
+import BlogMeta from "../BlogMeta";
 import BlogConsultation from "../BlogConsultation";
 import IngredientNotes from "./IngredientNotes";
 import CourseChoice from "./CourseChoice";
@@ -16,12 +17,13 @@ export default function PostpartumHairLossPage() {
   return (
     <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: title, description, image: SITE_URL + cover, mainEntityOfPage: SITE_URL + path, inLanguage: "ka", url: SITE_URL + path, author: { "@type": "Organization", name: "THAMRA", url: SITE_URL }, publisher: { "@type": "Organization", name: "THAMRA", "@id": SITE_URL + "/#organization" } }} />
-      <article className="mx-auto max-w-3xl space-y-6 font-body text-[17px] leading-[1.9] text-read sm:text-lg [&>p]:mx-auto [&>p]:max-w-[42rem]">
+      <article className="blog-reading mx-auto max-w-3xl space-y-6 font-body text-[17px] leading-[1.9] text-read sm:text-lg [&>p]:mx-auto [&>p]:max-w-[42rem]">
         <header className="mb-8 space-y-4">
           <h1 className="max-w-[18ch] font-display text-[clamp(2.1rem,5vw,3.4rem)] leading-[1.18] text-oxblood scroll-mt-28 [text-wrap:balance] font-normal">{title}</h1>
+<BlogMeta slug="postpartum-hair-loss" />
           <p className="max-w-[38rem] text-xl leading-[1.65] text-read">{description}</p>
         </header>
-        <figure className="mx-auto max-w-2xl"><Image src="/blog/postpartum/mother-and-child.webp" width={1536} height={1024} alt="დედა შვილთან ერთად" unoptimized priority className="h-auto w-full rounded-sm" /></figure>
+        <figure className="mx-auto max-w-2xl"><Image src="/blog/postpartum/mother-and-child.webp" width={1536} height={1024} alt="დედა შვილთან ერთად" priority className="h-auto w-full rounded-sm"  quality={90}  sizes="(max-width:808px) calc(100vw - 40px),768px" /></figure>
         <nav aria-label="ბლოგის სარჩევი" className="!my-8 border-y border-gold/25 py-5">
           <p className="mb-3 text-sm font-medium text-oxblood">ამ ბლოგში</p>
           <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm leading-relaxed">
@@ -78,10 +80,10 @@ export default function PostpartumHairLossPage() {
         <h2 className="!mt-14 border-t border-gold/20 pt-8 font-display text-[1.65rem] leading-[1.4] text-oxblood sm:text-[2rem] scroll-mt-28 [text-wrap:balance] font-bold" id="formula">როგორ დაგეხმარება THAMRA Nano Collagen Hair Active DA-1?</h2>
         <p>როდესაც პატარა გყავს, არც დრო გაქვს და არც ენერგია, ცალ-ცალკე არჩიო, რა აკლია შენს თმას და როგორ შეივსო დეფიციტები.</p>
         <p>THAMRA Nano Collagen Hair Active DA-1 ერთ უგემრიელეს სასმელში აერთიანებს ყველა იმ ბუნებრივ ვიტამინს, მინერალსა და სწრაფად შეწოვად საშენ ცილას, რომელიც მშობიარობის შემდეგ შენი თმის სრული აღდგენისთვის გჭირდება.</p>
-        <figure className="!my-10 mx-auto max-w-[400px]"><Image src="/blog/postpartum/drinking-thamra.webp" width={941} height={1671} alt="THAMRA-ს სასმელი" unoptimized className="h-auto w-full rounded-sm" /></figure>
+        <figure className="!my-10 mx-auto max-w-[400px]"><Image src="/blog/postpartum/drinking-thamra.webp" width={941} height={1671} alt="THAMRA-ს სასმელი" className="h-auto w-full rounded-sm"  quality={90}  sizes="(max-width:808px) calc(100vw - 40px),768px" /></figure>
         <p>ნახე, როგორ მუშაობს თითოეული კომპონენტი დედობის პირველ თვეებში:</p>
         <IngredientNotes />
-        <figure className="mx-auto max-w-2xl"><div className="relative overflow-hidden rounded-sm" style={{ aspectRatio: "905 / 1151" }}><Image src="/blog/postpartum/six-month-progress.webp" width={941} height={1671} alt="თმის მდგომარეობა მიღებამდე და ექვსი თვის შემდეგ" unoptimized className="absolute h-auto max-w-none" style={{ width: "103.978%", left: "-1.989%", top: "-22.589%" }} /></div><figcaption className="mt-3 text-sm text-read">THAMRA ნანო-კოლაგენის ჰეარ აქტივის მიღებიდან 6 თვის შემდეგ.</figcaption></figure>
+        <figure className="mx-auto max-w-2xl"><div className="relative overflow-hidden rounded-sm" style={{ aspectRatio: "905 / 1151" }}><Image src="/blog/postpartum/six-month-progress.webp" width={941} height={1671} alt="თმის მდგომარეობა მიღებამდე და ექვსი თვის შემდეგ" className="absolute h-auto max-w-none" style={{ width: "103.978%", left: "-1.989%", top: "-22.589%" }}  quality={90}  sizes="(max-width:808px) calc(100vw - 40px),768px" /></div><figcaption className="mt-3 text-sm text-read">THAMRA ნანო-კოლაგენის ჰეარ აქტივის მიღებიდან 6 თვის შემდეგ.</figcaption></figure>
         <p>პირველ ცვლილებას, როცა დაბანისას ნაკლები თმა გრჩება ხელში, უკვე მე-3–4 კვირას შეამჩნევ.</p>
         <p>თმის სრულად შესავსებად და ძველი მოცულობის დასაბრუნებლად კი 3–6-თვიანი კურსია საჭირო.</p>
         <CourseChoice />

@@ -1,3 +1,4 @@
+import BlogMeta from "../BlogMeta";
 import BlogConsultation from "../BlogConsultation";
 import AbsorptionComparison from "./AbsorptionComparison";
 import FormulaBenefits from "./FormulaBenefits";
@@ -63,7 +64,7 @@ export default function HairLossArticle() {
 
   return (
     <main className="bg-cream">
-      <article>
+      <article className="blog-reading ">
         <JsonLd data={{
           "@context": "https://schema.org",
           "@type": "BlogPosting",
@@ -97,6 +98,7 @@ export default function HairLossArticle() {
               </ol>
             </nav>
             <h1 className="font-display text-[clamp(1.9rem,3.75vw,3.5rem)] leading-[1.15] text-oxblood font-normal">{title}</h1>
+<BlogMeta slug="hair-loss-and-thinning" />
             <p className="mt-6 text-lg leading-relaxed text-read">
               თმის შეთხელება იშვიათად იწყება ერთ დღეში.<br />
               ჯერ ამჩნევ, რომ თმა მალე კარგავს ფორმას. მერე ხვდები, რომ ბოლოები ზედმეტად თხელი გახდა. ბოლოს კი სარკეში საკუთარ თავს ეკითხები: „სად წავიდა ჩემი ძველი თმა?“

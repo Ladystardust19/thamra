@@ -1,3 +1,4 @@
+import BlogMeta from "../BlogMeta";
 import BlogConsultation from "../BlogConsultation";
 import RelatedBlogs from "../RelatedBlogs";
 import Image from "next/image";
@@ -57,7 +58,7 @@ export default function MenopauseHairVolumePage() {
 
   return (
     <main className="bg-cream">
-      <article>
+      <article className="blog-reading ">
         <JsonLd data={{
           "@context": "https://schema.org",
           "@type": "BlogPosting",
@@ -76,6 +77,7 @@ export default function MenopauseHairVolumePage() {
             <h1 className="font-display text-[clamp(1.95rem,4.25vw,4rem)] leading-[1.13] text-oxblood font-normal">
               {title}
             </h1>
+<BlogMeta slug="menopause-hair-volume" />
             <p className="mt-6 max-w-[31rem] text-[1.075rem] leading-[1.85] text-read">
               თმის ცვლილება 45 წლის შემდეგ, რომელსაც ბევრი ქალი ამჩნევს, მაგრამ ვერ ხსნის რატომ.
             </p>

@@ -1,3 +1,4 @@
+import BlogMeta from "../BlogMeta";
 import BlogConsultation from "../BlogConsultation";
 import { DropIcon, LightningIcon, PlantIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
@@ -14,8 +15,9 @@ export const metadata={...page,openGraph:{...page.openGraph,type:"article" as co
 export default function ThickerHairPage(){
 return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <JsonLd data={{"@context":"https://schema.org","@type":"BlogPosting",headline:title,description,image:SITE_URL+cover,url:SITE_URL+THICKER_HAIR_ARTICLE,mainEntityOfPage:SITE_URL+THICKER_HAIR_ARTICLE,inLanguage:"ka",author:{"@type":"Organization",name:"THAMRA",url:SITE_URL},publisher:{"@type":"Organization",name:"THAMRA","@id":SITE_URL+"/#organization"}}} />
-<article className="mx-auto max-w-3xl space-y-7 font-body text-[17px] leading-[1.9] text-read sm:text-lg [&>p]:mx-auto [&>p]:max-w-[42rem]">
+<article className="blog-reading mx-auto max-w-3xl space-y-7 font-body text-[17px] leading-[1.9] text-read sm:text-lg [&>p]:mx-auto [&>p]:max-w-[42rem]">
 <h1 className="max-w-[20ch] font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.2] text-oxblood">{title}</h1>
+<BlogMeta slug="how-to-thicken-hair" />
 <figure className="!my-10 overflow-hidden rounded-2xl">{/* eslint-disable-next-line @next/next/no-img-element */}
 <img src="/blog/hair-thickening/hero-1200.webp" srcSet="/blog/hair-thickening/hero-480.webp 480w, /blog/hair-thickening/hero-768.webp 768w, /blog/hair-thickening/hero-1200.webp 1200w, /blog/hair-thickening/hero-1600.webp 1600w" sizes="(max-width: 808px) calc(100vw - 40px), 768px" width={1600} height={2000} alt="თმის სიხშირე და ძირები ახლო კადრში" fetchPriority="high" decoding="async" className="h-auto w-full" /></figure>
 <nav aria-label="ბლოგის სარჩევი" className="!my-8 flex flex-wrap gap-3">

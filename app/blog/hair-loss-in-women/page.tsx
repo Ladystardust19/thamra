@@ -1,3 +1,4 @@
+import BlogMeta from "../BlogMeta";
 import BlogConsultation from "../BlogConsultation";
 import FormulaDetails from "./FormulaDetails";
 import VenicePrograms from "./VenicePrograms";
@@ -17,8 +18,9 @@ const sectionHeading = "min-w-0 font-display text-2xl font-bold leading-snug tex
 export default function WomenHairLossPage(){
 return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <JsonLd data={{"@context":"https://schema.org","@type":"BlogPosting",headline:title,description,url:SITE_URL+WOMEN_HAIR_LOSS_ARTICLE,mainEntityOfPage:SITE_URL+WOMEN_HAIR_LOSS_ARTICLE,inLanguage:"ka",author:{"@type":"Organization",name:"THAMRA",url:SITE_URL},publisher:{"@type":"Organization",name:"THAMRA","@id":SITE_URL+"/#organization"}}} />
-<article className="mx-auto max-w-3xl space-y-8 font-body text-[17px] leading-[1.9] text-read sm:text-lg [&>header+p]:!mt-5">
+<article className="blog-reading mx-auto max-w-3xl space-y-8 font-body text-[17px] leading-[1.9] text-read sm:text-lg [&>header+p]:!mt-5">
 <h1 className="max-w-[20ch] font-display font-normal text-[clamp(2.3rem,5vw,3.7rem)] leading-[1.2] text-oxblood">{title}</h1>
+<BlogMeta slug="hair-loss-in-women" />
 <figure className="!my-10 overflow-hidden rounded-2xl">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/blog/women-hair-loss/hero-1200.webp" srcSet="/blog/women-hair-loss/hero-480.webp 480w, /blog/women-hair-loss/hero-768.webp 768w, /blog/women-hair-loss/hero-1200.webp 1122w" sizes="(max-width:808px) calc(100vw - 40px),768px" width={1122} height={1402} alt="თმის ცვენა ქალებში" fetchPriority="high" decoding="async" className="h-auto w-full" /></figure>
 <nav aria-label="ბლოგის სარჩევი" className="!my-9 flex flex-wrap gap-3">{[["cause-1","ჰორმონები"],["cause-2","სტრესი"],["cause-3","კვება"],["cause-4","დაზიანება"],["nano-formula","Nano Collagen"],["venice-formula","Venice"],["courses","აირჩიე კურსი"]].map(([id,label])=><a key={id} href={"#"+id} className="rounded-full border border-gold/30 bg-paper px-4 py-3 text-sm text-oxblood transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2">{label}</a>)}</nav>
 <p>თმის ცვენა ქალებში ბევრად უფრო ფართო და მრავალმხრივი თემაა, ვიდრე ერთი კონკრეტული ვიტამინის ნაკლებობა. ქალის ორგანიზმი მუდმივად გადის ბიოლოგიურ, ჰორმონალურ და ემოციურ ცვლილებებს, თმა კი ამ პროცესებზე პირველი რეაგირებს.</p>
@@ -32,7 +34,7 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <p>თმის ბოლქვი სხეულის ერთ-ერთი ყველაზე სწრაფად მომუშავე ნაწილია, რომელსაც უწყვეტად სჭირდება ამინომჟავები, თუთია, D ვიტამინი და B ჯგუფის ელემენტები. მკაცრი დიეტების ან სწრაფი გახდომის დროს (მაგალითად, როცა ფიქსირდება <Link href="/blog/ozempic-hair-loss" className="font-medium text-oxblood underline decoration-gold underline-offset-4">თმის ცვენა ოზემპიკის დროს</Link>), ორგანიზმი ზოგავს რესურსს და თმის კვებას დროებით აჩერებს.</p>
 <header id="cause-4" className={sectionHeader}><span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-gold/25 bg-paper text-oxblood"><ScissorsIcon weight="duotone" size={32} /></span><h2 className={sectionHeading}>4. სტრუქტურული და ქიმიური დაზიანება</h2></header>
 <p>ხშირი გაღიავება, შეღებვა და მაღალი ტემპერატურა არღვევს თმის ღერის დამცავ გარსს. ამ დროს იწყება <Link href="/blog/bleached-hair-care" className="font-medium text-oxblood underline decoration-gold underline-offset-4">შეღებილი თმის მტვრევადობა</Link>, ღერი შუა გზაში წყდება და თმა კარგავს საერთო სიმკვრივეს.</p>
-<figure className="!my-10 mx-auto max-w-[600px]"><Image src="/blog/women-hair-loss/hair-shaft.webp" width={1200} height={1200} alt="თმის ღერის გლუვი და დაზიანებული ზედაპირი" unoptimized className="h-auto w-full rounded-2xl" /><figcaption className="mt-4 text-center text-sm leading-relaxed text-read"><em>თმის ღერის გლუვი და დაზიანებული ზედაპირის ილუსტრაცია.</em></figcaption></figure>
+<figure className="!my-10 mx-auto max-w-[600px]"><Image src="/blog/women-hair-loss/hair-shaft.webp" width={1200} height={1200} alt="თმის ღერის გლუვი და დაზიანებული ზედაპირი" className="h-auto w-full rounded-2xl"  quality={90}  sizes="(max-width:808px) calc(100vw - 40px),768px" /><figcaption className="mt-4 text-center text-sm leading-relaxed text-read"><em>თმის ღერის გლუვი და დაზიანებული ზედაპირის ილუსტრაცია.</em></figcaption></figure>
 <p>ქალების უმეტესობა ცდილობს პრობლემის მოგვარებას ერთი კონკრეტული საშუალებით: სვამს მხოლოდ ბიოტინს ან იყენებს ცვენის საწინააღმდეგო შამპუნს. მაგრამ რადგან თმის ცვენა ქალებში ერთდროულად რამდენიმე მექანიზმს უკავშირდება, ცალმხრივი მიდგომა ხშირად უშედეგოა.</p>
 <p>გარეგანი მოვლა მხოლოდ ღერის ზედაპირს აუმჯობესებს, ჩვეულებრივი აბების დიდი ნაწილი კი საჭმლის მომნელებელ სისტემაში იშლება და თმის ბოლქვამდე ვერ აღწევს.</p>
 <p>სწორედ ამიტომ, THAMRA-ს გუნდმა (ბიოქიმიკოს ანდრეს ვან რიეზენთან, ნევროლოგ ლაშა ჯაყელთან და გინეკოლოგ მაია სიდამონიშვილთან თანამშრომლობით) შევქმენით ორი მიზანმიმართული ფორმულა ქალის ცხოვრების სხვადასხვა ეტაპისთვის.</p>
@@ -40,18 +42,18 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
   <DropIcon aria-hidden="true" weight="duotone" size={36} className="shrink-0 text-oxblood" />
   <h2 className={sectionHeading}>THAMRA Nano Collagen Hair Active Da-1</h2>
 </header>
-<figure className="!my-10 mx-auto max-w-[440px]"><Image src="/blog/women-hair-loss/nano-collagen-drink.webp" width={1122} height={1402} alt="THAMRA Nano Collagen-ის შეფუთვა და სასმელი" unoptimized className="h-auto w-full rounded-2xl" /></figure>
+<figure className="!my-10 mx-auto max-w-[440px]"><Image src="/blog/women-hair-loss/nano-collagen-drink.webp" width={1122} height={1402} alt="THAMRA Nano Collagen-ის შეფუთვა და სასმელი" className="h-auto w-full rounded-2xl"  quality={90}  sizes="(max-width:808px) calc(100vw - 40px),768px" /></figure>
 <p>თუ შენი თმის ცვენა უკავშირდება გადაღლას, უძილობას, წონის კლებას, ორსულობის შემდგომ პერიოდს ან შეღებვით გამოწვეულ სისუსტეს, ეს ყოველდღიური სასმელი კომპლექსი ოთხი მიმართულებით მუშაობს:</p>
 <FormulaDetails formula="nano" />
 <header id="venice-formula" className={sectionHeader}>
   <FlowerLotusIcon aria-hidden="true" weight="duotone" size={36} className="shrink-0 text-oxblood" />
   <h2 className={sectionHeading}>THAMRA Venice Hair Elixir</h2>
 </header>
-<figure className="!my-10 mx-auto max-w-[440px]"><Image src="/blog/women-hair-loss/venice-hair-elixir.webp" width={1122} height={1402} alt="THAMRA Venice Hair Elixir" unoptimized className="h-auto w-full rounded-2xl" /></figure>
+<figure className="!my-10 mx-auto max-w-[440px]"><Image src="/blog/women-hair-loss/venice-hair-elixir.webp" width={1122} height={1402} alt="THAMRA Venice Hair Elixir" className="h-auto w-full rounded-2xl"  quality={90}  sizes="(max-width:808px) calc(100vw - 40px),768px" /></figure>
 <p>თუ თმის შეთხელება და მოცულობის კარგვა ჰორმონალურ ცვლილებებს უკავშირდება, ორგანიზმს სჭირდება სპეციალიზებული, ჰორმონალურ ბალანსზე მორგებული მხარდაჭერა:</p>
 <FormulaDetails formula="venice" />
 <header className={sectionHeader}><h2 className={sectionHeading}>როდის ჩანს ცვლილება?</h2></header>
-<figure id="course-results" className="!mb-12 !mt-6 scroll-mt-28"><Image src="/blog/women-hair-loss/course-comparison.webp" width={1184} height={717} alt="თმის შედარება თამრას კურსის დაწყებამდე და სამი თვის შემდეგ" unoptimized className="h-auto w-full rounded-2xl" /><figcaption className="mt-4 text-center text-sm leading-relaxed text-read"><em>თამრას კურსის დაწყებამდე | თამრას კურსის 3 თვის შემდეგ</em></figcaption></figure>
+<figure id="course-results" className="!mb-12 !mt-6 scroll-mt-28"><Image src="/blog/women-hair-loss/course-comparison.webp" width={1184} height={717} alt="თმის შედარება თამრას კურსის დაწყებამდე და სამი თვის შემდეგ" className="h-auto w-full rounded-2xl"  quality={90}  sizes="(max-width:808px) calc(100vw - 40px),768px" /><figcaption className="mt-4 text-center text-sm leading-relaxed text-read"><em>თამრას კურსის დაწყებამდე | თამრას კურსის 3 თვის შემდეგ</em></figcaption></figure>
 <p>თმის ბოლქვის სრულ განახლებასა და ახალი, მკვრივი ღერების ამოსვლას 12 კვირა სჭირდება. პირველ 3–4 კვირაში მცირდება ცვენა და თმა უფრო ელასტიური ხდება, ხოლო სრული 3-თვიანი კურსის გავლის შემდეგ სარკეში უკვე თვალსაჩინოა რეალური სიმკვრივე და მოცულობა.</p>
 <div id="courses" className="!my-12 grid scroll-mt-28 gap-5 md:grid-cols-2"><section className="flex flex-col rounded-2xl bg-oxblood p-6 text-cream-soft sm:p-8"><h2 className="mb-5 font-display text-2xl leading-snug">THAMRA Nano Collagen Hair Active Da-1 (სრული 3-თვიანი კურსი)</h2>
 <p className="mb-5 text-base leading-[1.85]">3 შეფუთვა · 90 პორცია</p>
