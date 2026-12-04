@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 type NavLink = {
   label: string;
   href?: string;
-  children?: { label: string; href: string }[];
+  children?: { label: string; href: string; description?: string }[];
 };
 
 const NAV_LINKS: NavLink[] = [
@@ -14,7 +14,7 @@ const NAV_LINKS: NavLink[] = [
   {
     label: "პროდუქტები",
     children: [
-      { label: "მენოპაუზის თმის ფორმულა", href: "/product" },
+      { label: "Venice HAIR ELIXIR", href: "/product", description: "ქალის ჰორმონალური თმის ცვენის აღდგენა" },
       { label: "THAMRA NANO COLLAGEN HAIR ACTIVE DA-1", href: "/product/nano-collagen" },
       { label: "THAMRA HAIR CELL NAD+", href: "/product/hair-cell-nad" },
     ],
@@ -99,7 +99,8 @@ export default function SiteHeader() {
                           href={c.href}
                           className="block px-5 py-3 font-body text-[15px] font-normal uppercase tracking-[0.08em] text-ink transition-colors hover:bg-gold/5 hover:text-oxblood"
                         >
-                          {c.label}
+                          <span className="block">{c.label}</span>
+                          {c.description && <span className="mt-1 block max-w-[260px] text-sm normal-case leading-relaxed tracking-normal text-read">{c.description}</span>}
                         </a>
                       ))}
                     </div>
@@ -162,7 +163,8 @@ export default function SiteHeader() {
                       onClick={() => setMenuOpen(false)}
                       className="block font-body text-[17px] font-normal uppercase tracking-[0.1em] text-ink py-3 pl-4 hover:text-oxblood transition-colors"
                     >
-                      {c.label}
+                      <span className="block">{c.label}</span>
+                          {c.description && <span className="mt-1 block max-w-[260px] text-sm normal-case leading-relaxed tracking-normal text-read">{c.description}</span>}
                     </a>
                   ))}
                 </div>
