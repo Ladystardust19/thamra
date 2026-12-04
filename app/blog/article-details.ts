@@ -1,4 +1,4 @@
-import { WOMEN_HAIR_LOSS_ARTICLE, THICKER_HAIR_ARTICLE, ONE_WEEK_ARTICLE, HAIR_GROWTH_ARTICLE, BLEACHED_HAIR_ARTICLE, STRESS_ARTICLE, OZEMPIC_ARTICLE, POSTPARTUM_ARTICLE, HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
+import { SHAMPOO_ARTICLE, WOMEN_HAIR_LOSS_ARTICLE, THICKER_HAIR_ARTICLE, ONE_WEEK_ARTICLE, HAIR_GROWTH_ARTICLE, BLEACHED_HAIR_ARTICLE, STRESS_ARTICLE, OZEMPIC_ARTICLE, POSTPARTUM_ARTICLE, HAIR_LOSS_ARTICLE, MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
 
 export const title = "რატომ კარგავს თმა მოცულობას მენოპაუზის დროს და როგორ დავუბრუნოთ მას ძველი სისქე";
 export const description =
@@ -62,7 +62,14 @@ title: "თმის ცვენა ქალებში და როგო�
 description: "ჰორმონები, სტრესი, კვება და თმის დაზიანება — ქალებში თმის ცვენის მიზეზები და ყოველდღიური მოვლა.",
 cover: "/blog/women-hair-loss/hero-1200.webp",
 } as const;
+export const shampooArticle = {
+path: SHAMPOO_ARTICLE,
+title: "თმის ცვენის საწინააღმდეგო შამპუნი და რა უნდა იცოდე სანამ ყიდვას გადაწყვეტ",
+description: "რა უნდა იცოდე თმის ცვენის საწინააღმდეგო შამპუნის არჩევამდე — თავის კანის მოვლა, კონდიციონერი და სრული ყოველდღიური რიტუალი.",
+cover: "/blog/shampoo/cover.svg",
+} as const;
 export const blogArticles = [
+shampooArticle,
 womenHairLossArticle,
 thickerHairArticle,
 oneWeekArticle,

@@ -22,10 +22,13 @@ export const THICKER_HAIR_ARTICLE = "/blog/how-to-thicken-hair";
 
 export const WOMEN_HAIR_LOSS_ARTICLE = "/blog/hair-loss-in-women";
 
+export const SHAMPOO_ARTICLE = "/blog/hair-loss-shampoo";
+
 export const INDEXABLE_PATHS = [
   "/",
   "/about",
   "/blog",
+  SHAMPOO_ARTICLE,
   WOMEN_HAIR_LOSS_ARTICLE,
   THICKER_HAIR_ARTICLE,
   ONE_WEEK_ARTICLE,
