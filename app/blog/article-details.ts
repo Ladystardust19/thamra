@@ -64,7 +64,7 @@ cover: "/blog/women-hair-loss/hero-1200.webp",
 } as const;
 export const shampooArticle = {
 path: SHAMPOO_ARTICLE,
-title: "თმის ცვენის საწინააღმდეგო შამპუნი და რა უნდა იცოდე სანამ ყიდვას გადაწყვეტ",
+title: "თმის ცვენის საწინააღმდეგო შამპუნები — რა უნდა იცოდე სანამ ყიდვას გადაწყვეტ",
 description: "რა უნდა იცოდე თმის ცვენის საწინააღმდეგო შამპუნის არჩევამდე — თავის კანის მოვლა, კონდიციონერი და სრული ყოველდღიური რიტუალი.",
 cover: "/blog/shampoo/hero.webp",
 } as const;
