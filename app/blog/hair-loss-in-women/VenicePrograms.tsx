@@ -11,7 +11,7 @@ export default function VenicePrograms() {
           <div className="mb-5 flex items-center gap-3 text-sm"><CrownIcon aria-hidden="true" weight="light" size={26} />რეკომენდებული არჩევანი</div>
           <h3 className="font-display text-2xl leading-snug">6-თვიანი სრული პროგრამა</h3>
           <p className="mt-3 text-sm leading-relaxed">6 შეფუთვა · სრული ჰორმონალური და უჯრედული აღდგენა</p>
-          <p className="mt-6 text-base leading-[1.85]">ჰორმონალური ცვლილებების ფონზე თმის სიმკვრივის სრულად აღსადგენად და ახალი ღერების გასაზრდელად 4–6 თვეა საჭირო. სრული პროგრამით იღებ მყარ შედეგს და <strong>ზოგავ 145 ₾-ს</strong>.</p>
+          <p className="mt-6 text-base leading-[1.85]">ჰორმონალური ცვენის დროს თმის სიმკვრივის სრულად აღსადგენად და ახალი ღერების გასაზრდელად 4–6 თვეა საჭირო. სრული პროგრამით იღებ მყარ შედეგს და <strong>ზოგავ 145 ₾-ს</strong>.</p>
           <ul className="mb-8 mt-6 space-y-4 text-base leading-relaxed">
             <li className="flex gap-3"><CheckIcon aria-hidden="true" className="mt-1 shrink-0" size={18} /><span><strong>სრული 6-თვიანი ციკლი</strong> თმის გასასქელებლად და მოცულობის დასაბრუნებლად.</span></li>
             <li className="flex gap-3"><CheckIcon aria-hidden="true" className="mt-1 shrink-0" size={18} /><span><strong>სულ ≈ 125 ₾ თვეში</strong> (დაახლოებით 4,15 ₾ დღეში).</span></li>
