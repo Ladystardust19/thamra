@@ -55,6 +55,7 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <p>თმის ბოლქვის სრულ განახლებასა და ახალი, მკვრივი ღერების ამოსვლას 12 კვირა სჭირდება. პირველ 3–4 კვირაში მცირდება ცვენა და თმა უფრო ელასტიური ხდება, ხოლო სრული 3-თვიანი კურსის გავლის შემდეგ სარკეში უკვე თვალსაჩინოა რეალური სიმკვრივე და მოცულობა.</p>
 <div id="courses" className="!my-12 grid scroll-mt-28 gap-5 md:grid-cols-2"><section className="flex flex-col rounded-2xl bg-oxblood p-6 text-cream-soft sm:p-8"><CrownIcon aria-hidden="true" weight="duotone" size={30} className="mb-5" /><h2 className="mb-5 font-display text-2xl leading-snug">THAMRA Nano Collagen Hair Active Da-1 (სრული 3-თვიანი კურსი)</h2>
 <p className="mb-5 text-base leading-[1.85]">3 შეფუთვა · 90 პორცია</p>
+<p className="mb-5 text-base leading-[1.85]">3-თვიანი კურსით თმას ბოლომდე აღადგენ და იბრუნებ ძველ მოცულობას.</p>
 
 <ul className="!my-7 space-y-5 ">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.9]">სრული 12 კვირა თმის გასასქელებლად.</li>
