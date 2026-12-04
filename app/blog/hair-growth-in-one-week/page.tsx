@@ -1,7 +1,7 @@
 import BlogConsultation from "../BlogConsultation";
 import Image from "next/image";
 import Link from "next/link";
-import { Crown, Sprout, ArrowUpRight } from "lucide-react";
+
 import JsonLd from "@/components/JsonLd";
 import RelatedBlogs from "../RelatedBlogs";
 import { pageMetadata, SITE_URL, ONE_WEEK_ARTICLE } from "@/lib/seo";
@@ -54,7 +54,7 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]">მე-3–4 კვირას იგრძნობ, რომ თმა ბევრად ცოცხალი, რბილი და ელასტიურია, სავარცხელზე კი მინიმალური რაოდენობის ღერი რჩება.</li>
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]">12 კვირის (3 თვის) ბოლოს კი, როცა დერმულ პაპილაში დაწყებული პროცესები სრულად აისახება თმის ღერზე, სარკეში დაინახავ იმ სიგრძესა და მოცულობას, რომელსაც წლების განმავლობაში ელოდი.</li>
 </ol>
-<div id="courses" className="!my-12 grid scroll-mt-28 gap-5 md:grid-cols-2"><section className="flex flex-col rounded-2xl bg-oxblood p-6 text-cream-soft sm:p-8"><h2 className="mb-6 flex items-center gap-3 font-display text-2xl"><Crown aria-hidden="true" strokeWidth={1.2} className="h-6 w-6" />სრული 3-თვიანი კურსი</h2>
+<div id="courses" className="!my-12 grid scroll-mt-28 gap-5 md:grid-cols-2"><section className="flex flex-col rounded-2xl bg-oxblood p-6 text-cream-soft sm:p-8"><h2 className="mb-6 flex items-center gap-3 font-display text-2xl">სრული 3-თვიანი კურსი</h2>
 <p className="mb-5 text-base leading-[1.85]">3 შეფუთვა · 90 პორცია</p>
 <p className="mb-5 text-base leading-[1.85]">ახალი, სქელი თმის ამოსვლას 12 კვირა სჭირდება. 3-თვიანი კურსით თმას ბოლომდე აღადგენ, ძველ მოცულობას დაიბრუნებ და ზოგავ 67,5 ₾-ს (-25%).</p>
 <ol className="!my-7 space-y-5 ">
@@ -62,15 +62,15 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]">სულ 2,25 ₾ დღეში.</li>
 </ol>
 <p className="mb-5 text-base leading-[1.85]"><del className="mr-3 text-lg opacity-70">270 ₾</del> 202,5 ₾</p>
-<Link href="/checkout?plan=nano-collagen-3m" className="mt-auto flex min-h-14 items-center justify-between gap-3 rounded-lg border border-current px-4 py-3 text-base">შეუკვეთე 3-თვიანი კურსი<ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0" /></Link>
-</section><section className="flex flex-col rounded-2xl border border-gold/30 bg-paper p-6 sm:p-8"><Sprout aria-hidden="true" strokeWidth={1.2} className="mb-6 h-7 w-7 text-oxblood" />
+<Link href="/checkout?plan=nano-collagen-3m" className="mt-auto flex min-h-14 items-center justify-center gap-3 rounded-lg border border-current px-4 py-3 text-base">შეუკვეთე 3-თვიანი კურსი</Link>
+</section><section className="flex flex-col rounded-2xl border border-gold/30 bg-paper p-6 sm:p-8">
 <p className="mb-5 text-base leading-[1.85]">1 შეფუთვა · 30 პორცია</p>
 <p className="mb-5 text-base leading-[1.85]">პირველი ნაბიჯისთვის, როცა გინდა ცვენის შემცირება, თმის დარბილება და ბუნებრივი ბზინვარების დაბრუნება.</p>
 <ol className="!my-7 space-y-5 ">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]">30 დღე თმის ძირების გასაძლიერებლად.</li>
 </ol>
 <p className="mb-5 text-base leading-[1.85]">90 ₾ (3 ₾ დღეში)</p>
-<Link href="/checkout?plan=nano-collagen" className="mt-auto flex min-h-14 items-center justify-between gap-3 rounded-lg border border-current px-4 py-3 text-base">შეუკვეთე 1-თვიანი კურსი<ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0" /></Link>
+<Link href="/checkout?plan=nano-collagen" className="mt-auto flex min-h-14 items-center justify-center gap-3 rounded-lg border border-current px-4 py-3 text-base">შეუკვეთე 1-თვიანი კურსი</Link>
 </section></div>
 <div id="sources" className="scroll-mt-28" />
 <ol className="!my-7 space-y-5 rounded-xl border border-gold/20 bg-paper p-5 sm:p-7">

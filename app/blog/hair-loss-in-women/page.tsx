@@ -3,7 +3,7 @@ import FormulaDetails from "./FormulaDetails";
 import VenicePrograms from "./VenicePrograms";
 import Image from "next/image";
 import Link from "next/link";
-import { FlowerLotusIcon, BrainIcon, BowlFoodIcon, ScissorsIcon, DropIcon, CrownIcon, ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
+import { FlowerLotusIcon, BrainIcon, BowlFoodIcon, ScissorsIcon, DropIcon } from "@phosphor-icons/react/ssr";
 import JsonLd from "@/components/JsonLd";
 import RelatedBlogs from "../RelatedBlogs";
 import { pageMetadata, SITE_URL, WOMEN_HAIR_LOSS_ARTICLE } from "@/lib/seo";
@@ -53,7 +53,7 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <header className={sectionHeader}><h2 className={sectionHeading}>როდის ჩანს ცვლილება?</h2></header>
 <figure id="course-results" className="!mb-12 !mt-6 scroll-mt-28"><Image src="/blog/women-hair-loss/course-comparison.webp" width={1184} height={717} alt="თმის შედარება თამრას კურსის დაწყებამდე და სამი თვის შემდეგ" unoptimized className="h-auto w-full rounded-2xl" /><figcaption className="mt-4 text-center text-sm leading-relaxed text-read"><em>თამრას კურსის დაწყებამდე | თამრას კურსის 3 თვის შემდეგ</em></figcaption></figure>
 <p>თმის ბოლქვის სრულ განახლებასა და ახალი, მკვრივი ღერების ამოსვლას 12 კვირა სჭირდება. პირველ 3–4 კვირაში მცირდება ცვენა და თმა უფრო ელასტიური ხდება, ხოლო სრული 3-თვიანი კურსის გავლის შემდეგ სარკეში უკვე თვალსაჩინოა რეალური სიმკვრივე და მოცულობა.</p>
-<div id="courses" className="!my-12 grid scroll-mt-28 gap-5 md:grid-cols-2"><section className="flex flex-col rounded-2xl bg-oxblood p-6 text-cream-soft sm:p-8"><CrownIcon aria-hidden="true" weight="duotone" size={30} className="mb-5" /><h2 className="mb-5 font-display text-2xl leading-snug">THAMRA Nano Collagen Hair Active Da-1 (სრული 3-თვიანი კურსი)</h2>
+<div id="courses" className="!my-12 grid scroll-mt-28 gap-5 md:grid-cols-2"><section className="flex flex-col rounded-2xl bg-oxblood p-6 text-cream-soft sm:p-8"><h2 className="mb-5 font-display text-2xl leading-snug">THAMRA Nano Collagen Hair Active Da-1 (სრული 3-თვიანი კურსი)</h2>
 <p className="mb-5 text-base leading-[1.85]">3 შეფუთვა · 90 პორცია</p>
 <p className="mb-5 text-base leading-[1.85]">3-თვიანი კურსით თმას ბოლომდე აღადგენ და იბრუნებ ძველ მოცულობას.</p>
 
@@ -61,13 +61,14 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.9]">სულ 2,25 ₾ დღეში.</li>
 </ul>
 <div className="mb-5 mt-auto pt-5"><p className="flex flex-wrap items-baseline gap-3"><del className="text-lg opacity-70">270 ₾</del><strong className="text-4xl font-normal">202,5 ₾</strong></p><p className="mt-2 text-sm font-medium">ზოგავ 67,5 ₾-ს (-25%)</p></div>
-<Link href="/checkout?plan=nano-collagen-3m" className="flex min-h-14 items-center justify-between gap-3 rounded-lg border border-current px-4 py-3 text-base">შეუკვეთე 3-თვიანი კურსი<ArrowUpRightIcon aria-hidden="true" size={20} /></Link>
-</section><section className="flex flex-col rounded-2xl border border-gold/30 bg-paper p-6 sm:p-8"><DropIcon aria-hidden="true" weight="duotone" size={30} className="mb-5 text-oxblood" /><h2 className="mb-5 font-display text-2xl leading-snug text-oxblood">THAMRA Nano Collagen Hair Active Da-1</h2>
+<Link href="/checkout?plan=nano-collagen-3m" className="flex min-h-14 items-center justify-center gap-3 rounded-lg border border-current px-4 py-3 text-base">შეუკვეთე 3-თვიანი კურსი</Link>
+</section><section className="flex flex-col rounded-2xl border border-gold/30 bg-paper p-6 sm:p-8"><h2 className="mb-5 font-display text-2xl leading-snug text-oxblood">THAMRA Nano Collagen Hair Active Da-1</h2>
 <p className="mb-5 text-base leading-[1.85]">1 შეფუთვა · 30 პორცია</p>
+<p className="mb-5 text-base leading-[1.85]">თმის ცვენის შემცირება და დატენიანება</p>
 
 
 <p className="mb-5 mt-auto pt-5"><strong className="text-4xl font-normal text-oxblood">90 ₾</strong> <span className="text-sm">(3 ₾ დღეში)</span></p>
-<Link href="/checkout?plan=nano-collagen" className="flex min-h-14 items-center justify-between gap-3 rounded-lg border border-current px-4 py-3 text-base">შეუკვეთე 1-თვიანი კურსი<ArrowUpRightIcon aria-hidden="true" size={20} /></Link>
+<Link href="/checkout?plan=nano-collagen" className="flex min-h-14 items-center justify-center gap-3 rounded-lg border border-current px-4 py-3 text-base">შეუკვეთე 1-თვიანი კურსი</Link>
 </section></div><VenicePrograms />
 <ul className="!my-7 space-y-5 rounded-xl border border-gold/25 bg-paper p-5 sm:p-7">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.9]">1. National Center for Biotechnology Information (NCBI / PubMed Central) · Do you have hair loss or hair shedding? (დღიური ნორმისა და თმის ცვენის განმასხვავებელი კლინიკური კრიტერიუმები).</li>
