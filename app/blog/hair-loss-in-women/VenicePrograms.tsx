@@ -10,7 +10,7 @@ export default function VenicePrograms() {
         <div className="flex flex-col rounded-2xl bg-oxblood p-6 text-cream-soft sm:p-8">
           <div className="mb-5 flex items-center gap-3 text-sm">რეკომენდებული არჩევანი</div>
           <h3 className="font-display text-2xl leading-snug">6-თვიანი სრული პროგრამა</h3>
-          <p className="mt-3 text-sm leading-relaxed">6 შეფუთვა · სრული ჰორმონალური და უჯრედული აღდგენა</p>
+          <p className="mt-3 text-sm leading-relaxed">6 შეფუთვა</p>
           <ul className="mb-8 mt-6 space-y-4 text-base leading-relaxed">
             <li className="flex gap-3"><span><strong>სრული 6-თვიანი ციკლი</strong> თმის გასასქელებლად და მოცულობის დასაბრუნებლად.</span></li>
             <li className="flex gap-3"><span><strong>სულ ≈ 125 ₾ თვეში</strong> (დაახლოებით 4,15 ₾ დღეში).</span></li>
