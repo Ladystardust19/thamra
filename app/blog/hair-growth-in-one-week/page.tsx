@@ -1,3 +1,4 @@
+import BlogConsultation from "../BlogConsultation";
 import Image from "next/image";
 import Link from "next/link";
 import { Crown, Sprout, ArrowUpRight } from "lucide-react";
@@ -77,5 +78,6 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]">2. Journal of Cosmetic Dermatology / PubMed Central · Oral Supplementation with Specific Bioactive Collagen Peptides Improves Hair Thickness and Dermal Papilla Cell Proliferation (ბიოაქტიური კოლაგენის პეპტიდების მოქმედება თმის ფოლიკულის უჯრედების გამრავლებასა და სისქეზე).</li>
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]">3. Archives of Dermatological Research · A Randomized, Double-Blind, Placebo-Controlled Study Evaluating the Efficacy of an Oral Supplement Containing Inositol-Stabilized Arginine Silicate and Magnesium Biotinate (Lustriva®) on Hair Growth and Quality (ბიოტინისა და სილიციუმის კომპლექსის კლინიკური კვლევა თმის ხარისხსა და ზრდაზე).</li>
 </ol>
+<BlogConsultation />
 </article><RelatedBlogs path={ONE_WEEK_ARTICLE} /></main>;
 }

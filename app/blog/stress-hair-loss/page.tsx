@@ -1,3 +1,4 @@
+import BlogConsultation from "../BlogConsultation";
 import Image from "next/image";
 import Link from "next/link";
 import { Plus } from "lucide-react";
@@ -52,6 +53,7 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <p>პირველ ცვლილებას, როდესაც დაბანისას ნაკლები თმა გრჩება ხელში და თავის კანის დაძაბულობა ქრება, უკვე მე-3–4 კვირას იგრძნობ.</p>
 <p>ახალ, სქელ თმას და მოცულობას, 3 თვე სჭირდება.</p>
 <CourseChoice />
-<p className="text-base leading-relaxed">გაქვს შეკითხვა და გირჩევნია ჯერ გავისაუბროთ? <Link href="https://www.facebook.com/profile.php?id=61591199567325" className="text-oxblood underline underline-offset-4">მოგვწერე პირად შეტყობინებაში</Link> და სიამოვნებით გაგიწევთ ინდივიდუალურ კონსულტაციას.</p>
+
+<BlogConsultation />
 </article><RelatedBlogs path={STRESS_ARTICLE} /></main>;
 }

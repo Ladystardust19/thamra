@@ -1,3 +1,4 @@
+import BlogConsultation from "../BlogConsultation";
 import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
@@ -124,8 +125,9 @@ export default function BleachedHairCarePage() {
           </figcaption>
         </figure>
         <CourseChoice />
-        <p>გაქვს შეკითხვა, როგორ აღადგინო შეღებვით დაზიანებული თმა? <Link href="https://www.facebook.com/profile.php?id=61591199567325" className="text-oxblood underline underline-offset-4">მოგვწერე პირად შეტყობინებაში</Link> და სიამოვნებით გაგიწევთ ინდივიდუალურ კონსულტაციას.</p>
-      </article>
+        
+      <BlogConsultation />
+</article>
       <RelatedBlogs path={path} />
     </main>
   );

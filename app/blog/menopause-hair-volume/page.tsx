@@ -1,3 +1,4 @@
+import BlogConsultation from "../BlogConsultation";
 import RelatedBlogs from "../RelatedBlogs";
 import Image from "next/image";
 import Link from "next/link";
@@ -245,7 +246,8 @@ export default function MenopauseHairVolumePage() {
           </div>
           <p className="mt-5 text-center text-sm text-read">უფასო მიწოდება მთელ საქართველოში</p>
         </section>
-      </article>
+      <BlogConsultation />
+</article>
     <RelatedBlogs path="/blog/menopause-hair-volume" />
     </main>
   );

@@ -1,3 +1,4 @@
+import BlogConsultation from "../BlogConsultation";
 import IngredientNotes from "./IngredientNotes";
 import CourseChoice from "./CourseChoice";
 import HairCycleSection from "./HairCycleSection";
@@ -84,7 +85,8 @@ export default function PostpartumHairLossPage() {
         <p>პირველ ცვლილებას, როცა დაბანისას ნაკლები თმა გრჩება ხელში, უკვე მე-3–4 კვირას შეამჩნევ.</p>
         <p>თმის სრულად შესავსებად და ძველი მოცულობის დასაბრუნებლად კი 3–6-თვიანი კურსია საჭირო.</p>
         <CourseChoice />
-      </article>
+      <BlogConsultation />
+</article>
     <RelatedBlogs path="/blog/postpartum-hair-loss" />
     </main>
   );

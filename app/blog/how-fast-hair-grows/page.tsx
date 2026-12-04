@@ -1,3 +1,4 @@
+import BlogConsultation from "../BlogConsultation";
 import Image from "next/image";
 import Link from "next/link";
 import { Crown, Sprout, ArrowUpRight } from "lucide-react";
@@ -84,5 +85,6 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]"><strong className="mb-2 block font-medium text-lg leading-relaxed">National Center for Biotechnology Information (NCBI / PubMed Central)</strong> · <em>Integrative and Mechanistic Approach to the Hair Growth Cycle and Hair Loss</em> (თმის სასიცოცხლო ციკლის ხანგრძლივობისა და მექანიზმების კვლევა, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9917549/" className="underline underline-offset-4">PMC9917549</a>).</li>
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]"><strong className="mb-2 block font-medium text-lg leading-relaxed">Journal of the American Medical Association (JAMA)</strong> · <a href="https://jamanetwork.com/journals/jama/article-abstract/2776865" className="underline underline-offset-4"><em>Diagnosis and Treatment of Nonscarring Hair Loss in Primary Care</em></a> (თმის ცვენის, ნუტრიციული დეფიციტებისა და თმის ციკლის აღდგენის კლინიკური გზამკვლევი, 2021).</li>
 </ul>
+<BlogConsultation />
 </article><RelatedBlogs path={HAIR_GROWTH_ARTICLE} /></main>;
 }

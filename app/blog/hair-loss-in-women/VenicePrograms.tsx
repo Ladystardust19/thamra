@@ -30,7 +30,7 @@ export default function VenicePrograms() {
           <Link href="/product" className="flex min-h-14 items-center justify-between gap-3 rounded-lg bg-oxblood px-4 py-4 text-base text-cream-soft hover:bg-oxblood-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">შეუკვეთე 30-დღიანი პროგრამა<ArrowUpRightIcon aria-hidden="true" className="shrink-0" size={20} /></Link>
         </div>
       </div>
-      <p className="mt-7 text-base italic leading-relaxed">გაქვს შეკითხვა, რომელი ფორმულა შეეფერება შენს მდგომარეობას? <Link href="https://www.facebook.com/profile.php?id=61591199567325" className="text-oxblood underline underline-offset-4">მოგვწერე პირად შეტყობინებაში</Link> სიტყვა და სიამოვნებით გაგიწევთ ინდივიდუალურ კონსულტაციას.</p>
+      
     </section>
   );
 }

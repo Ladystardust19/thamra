@@ -1,3 +1,4 @@
+import BlogConsultation from "../BlogConsultation";
 import FormulaDetails from "./FormulaDetails";
 import VenicePrograms from "./VenicePrograms";
 import Image from "next/image";
@@ -75,5 +76,6 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.9]">2. National Library of Medicine (NLM) · Evaluation and diagnosis of hair loss in women (ქალებში თმის ცვენის ოთხი ძირითადი მიზეზის მიმოხილვა).</li>
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.9]"><strong className="mb-2 block text-lg font-bold text-oxblood">3. Journal of Clinical and Aesthetic Dermatology · The Role of Vitamins and Minerals in Hair Loss:</strong> A Review (ნუტრიციული დეფიციტების, D3 ვიტამინისა და თუთიის გავლენა თმის ბოლქვის ფუნქციონირებაზე).</li>
 </ul>
+<BlogConsultation />
 </article><RelatedBlogs path={WOMEN_HAIR_LOSS_ARTICLE} /></main>;
 }

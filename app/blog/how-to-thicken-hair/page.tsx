@@ -1,3 +1,4 @@
+import BlogConsultation from "../BlogConsultation";
 import { DropIcon, LightningIcon, PlantIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
@@ -78,5 +79,6 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.9]"><strong className="mb-3 block text-lg font-medium text-oxblood">2. Journal of Investigative Dermatology · Aging and Hair Follicle Miniaturization:</strong> The Role of Extracellular Matrix and Collagen (თმის ფოლიკულის გარშემო არსებული კოლაგენის სტრუქტურის როლი თმის სისქის შენარჩუნებაში).</li>
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.9]"><strong className="mb-3 block text-lg font-medium text-oxblood">3. Journal of Clinical and Aesthetic Dermatology · The Role of Vitamins and Minerals in Hair Loss:</strong> A Review (D3 ვიტამინისა და თუთიის გავლენა თმის ბოლქვის აქტივაციასა და სიხშირეზე).</li>
 </ul>
+<BlogConsultation />
 </article><RelatedBlogs path={THICKER_HAIR_ARTICLE} /></main>;
 }
