@@ -93,12 +93,12 @@ export default function SiteHeader() {
                     </svg>
                   </button>
                   <div className="invisible absolute left-0 top-full pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                    <div className="w-[380px] max-w-[calc(100vw-40px)] overflow-hidden rounded-2xl border border-gold/30 bg-paper p-2 shadow-[0_18px_50px_-15px_rgba(61,51,53,0.24)]">
+                    <div className="w-[380px] max-w-[calc(100vw-40px)] overflow-hidden rounded-2xl border border-gold/40 bg-cream/90 p-2 shadow-[0_18px_50px_-15px_rgba(61,51,53,0.28),inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-2xl backdrop-saturate-150">
                       {l.children.map((c) => (
                         <a
                           key={c.href}
                           href={c.href}
-                          className="flex min-h-[76px] items-center justify-between gap-5 rounded-xl border-b border-gold/15 px-5 py-4 font-body text-[17px] font-medium normal-case leading-[1.5] tracking-normal text-ink transition-colors last:border-b-0 hover:bg-cream hover:text-oxblood focus-visible:bg-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-oxblood"
+                          className="flex min-h-[76px] items-center justify-between gap-5 rounded-xl border-b border-gold/15 px-5 py-4 font-body text-[17px] font-medium normal-case leading-[1.5] tracking-normal text-ink transition-colors last:border-b-0 hover:bg-gold/15 hover:text-oxblood focus-visible:bg-gold/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-oxblood"
                         >
                           <span className="min-w-0 break-words">{c.label}</span>
                           <ArrowUpRight aria-hidden="true" strokeWidth={1.4} className="h-5 w-5 shrink-0 text-oxblood" />                        </a>
@@ -144,7 +144,7 @@ export default function SiteHeader() {
             menuOpen
               ? "visible max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain opacity-100"
               : "invisible max-h-0 overflow-hidden opacity-0"
-          } bg-cream/98 backdrop-blur-sm border-t border-gold/10`}
+          } bg-cream/90 backdrop-blur-2xl backdrop-saturate-150 border-t border-gold/30`}
         >
           <div className="px-6 pb-6 pt-3 flex flex-col gap-1">
             {links.map((l) =>
@@ -161,7 +161,7 @@ export default function SiteHeader() {
                       key={c.href}
                       href={c.href}
                       onClick={() => setMenuOpen(false)}
-                      className="flex min-h-[68px] items-center justify-between gap-4 rounded-xl border border-gold/20 bg-paper px-4 py-4 font-body text-[17px] font-medium normal-case leading-[1.5] tracking-normal text-ink transition-colors hover:bg-cream hover:text-oxblood focus-visible:outline focus-visible:outline-2 focus-visible:outline-oxblood"
+                      className="flex min-h-[68px] items-center justify-between gap-4 rounded-xl border border-gold/25 bg-cream/50 px-4 py-4 font-body text-[17px] font-medium normal-case leading-[1.5] tracking-normal text-ink transition-colors hover:bg-cream hover:text-oxblood focus-visible:outline focus-visible:outline-2 focus-visible:outline-oxblood"
                     >
                       <span className="min-w-0 break-words">{c.label}</span>
                           <ArrowUpRight aria-hidden="true" strokeWidth={1.4} className="h-5 w-5 shrink-0 text-oxblood" />                    </a>
