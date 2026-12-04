@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import CareSystem from "./CareSystem";
 import BlogConsultation from "../BlogConsultation";
@@ -31,6 +32,7 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <section className="!my-5 rounded-xl border border-gold/20 bg-paper p-5 sm:p-6"><h3 className="mb-3 text-lg font-medium leading-relaxed text-oxblood">პრებიოტიკები და ცერამიდები თავის კანისთვის:</h3><p className="text-base leading-[1.8]">თავის კანზე ცხოვრობენ სასარგებლო ბაქტერიები (მიკრობიომი), რომლებიც იცავენ თმის ფოლიკულს. პრებიოტიკები (მაგალითად, ინულინი) კვებავს ამ სასარგებლო გარემოს, ცერამიდები კი აღადგენს კანის დამცავ ბარიერს.</p></section>
 <section className="!my-5 rounded-xl border border-gold/20 bg-paper p-5 sm:p-6"><h3 className="mb-3 text-lg font-medium leading-relaxed text-oxblood">მცენარეული კოფეინი:</h3><p className="text-base leading-[1.8]">კვლევები აჩვენებს, რომ კოფეინი აუმჯობესებს თავის კანის ზედაპირულ სისხლის მიმოქცევას და ეხმარება ძირებს ენერგიის შენარჩუნებაში.</p></section>
 <section className="!my-5 rounded-xl border border-gold/20 bg-paper p-5 sm:p-6"><h3 className="mb-3 text-lg font-medium leading-relaxed text-oxblood">ულტრა-რბილი გამწმენდი ბაზა:</h3><p className="text-base leading-[1.8]">შამპუნი უნდა ქმნიდეს მდიდარ ქაფს, მაგრამ არ უნდა აშრობდეს კანს და არ უნდა ტოვებდეს უხეშ შეგრძნებას.</p></section>
+<figure id="root-renewal-shampoo" className="!my-10 mx-auto max-w-[480px] scroll-mt-28"><Image src="/blog/shampoo/root-renewal.webp" width={1122} height={1402} alt="THAMRA Root Renewal Shampoo" unoptimized className="h-auto w-full rounded-2xl" /></figure>
 <p className="">ამ სამი პრინციპით შევქმენით THAMRA Root Renewal Shampoo,თმის ძირების განახლების შამპუნი, რომელიც სპეციალურად შეთხელებული თმისთვის მუშაობს.</p>
 <p className="">მასში გაერთიანებულია რბილი გამწმენდი სისტემა, პრებიოტიკები, ცერამიდები და მცენარეული კოფეინი, რის გამოც თმა დაბანისთანავე ხდება ჰაეროვანი, სუფთა და მოცულობითი.</p>
 <h2 id="section-3" className="!mt-14 scroll-mt-28 border-t border-gold/25 pt-8 font-display text-2xl leading-[1.4] text-oxblood sm:text-3xl [text-wrap:balance]">რატომ არის კონდიციონერი აუცილებელი (და რატომ ერიდება მას ბევრი ქალი)</h2>
