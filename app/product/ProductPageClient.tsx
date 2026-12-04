@@ -119,6 +119,7 @@ export default function ProductPageClient() {
             <h1 className="font-display text-[2rem] font-normal leading-tight text-oxblood md:text-[2.4rem]">
               THAMRA VENICE HAIR ELIXIR
             </h1>
+            <p className="mt-3 max-w-md font-display text-xl leading-relaxed text-oxblood">ქალის ჰორმონალური თმის ცვენის აღდგენა</p>
 
             <p className="mt-4 max-w-md font-body text-[15px] font-light leading-relaxed text-read">
               {DESCRIPTION}
