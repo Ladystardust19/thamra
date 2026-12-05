@@ -1,21 +1,11 @@
-import { getImageProps } from "next/image";
+import Image from "next/image";
 import styles from "./HeroCover.module.css";
 
 export default function HeroCover() {
-  // Preserve the supplied artwork with lossless WebP delivery on both layouts.
-  const common = { alt: "", fill: true, priority: true, unoptimized: true };
-  const {
-    props: { srcSet: mobile },
-  } = getImageProps({ ...common, src: "/hero-cover-latest.webp", sizes: "100vw" });
-  const { props: desktop } = getImageProps({ ...common, src: "/hero-cover-latest.webp", sizes: "100vw" });
-
   return (
     <section className={styles.hero} aria-label="Hero">
 
-      <picture>
-        <source media="(max-width: 767px)" srcSet={mobile} />
-        <img {...desktop} alt="" className={styles.heroImage} />
-      </picture>
+      <Image src="/hero-cover-latest.webp" alt="THAMRA — თმის მოვლის პროდუქტები" width={1706} height={922} priority unoptimized className={styles.heroImage} />
 
       <div className={styles.overlay} aria-hidden="true" />
 
