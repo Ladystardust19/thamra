@@ -5,6 +5,7 @@ import Link from "next/link";
 import { blogArticles } from "./blog/article-details";
 import Reveal from "@/components/Reveal";
 import HeroCover from "@/components/HeroCover";
+import NanoBenefitsTimeline from "@/components/NanoBenefitsTimeline";
 import KeyReasons from "@/components/KeyReasons";
 import Transformation from "@/components/Transformation";
 import ThamraDivider from "@/components/ThamraDivider";
@@ -359,6 +360,7 @@ export default function Home() {
       {/* COVER HERO — full-screen background image                    */}
       {/* ============================================================ */}
       <HeroCover />
+      <NanoBenefitsTimeline />
 
       {/* ============================================================ */}
       {/* SCIENTIFIC ADVISORY BOARD                                    */}
