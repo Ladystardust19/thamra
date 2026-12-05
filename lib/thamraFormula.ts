@@ -27,7 +27,7 @@ export type FormulaGroup = {
 };
 
 export const FORMULA_INTRO = {
-  heading: "14 ინგრედიენტი მენოპაუზასთან დაკავშირებული თმის ცვენის 5 მიზეზისთვის",
+  heading: "14 ინგრედიენტი ჰორმონალური თმის ცვენის 5 მიზეზისთვის",
 } as const;
 
 export const CLINICAL_BADGE = "კლინიკურად შესწავლილი";
