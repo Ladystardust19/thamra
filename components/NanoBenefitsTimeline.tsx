@@ -67,8 +67,8 @@ export default function NanoBenefitsTimeline() {
                 <Image src="/nano-collagen/closing-ritual-portrait.webp" alt="THAMRA Nano-Collagen — შენი ყოველდღიური სილამაზის რიტუალი" fill sizes="(min-width: 1024px) 540px, (min-width: 640px) 80vw, 100vw" className="object-cover" />
               </div>
               <div className="mt-4 grid grid-cols-[1.25fr_1fr] gap-4">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[20px]">
-                  <Image src="/nano-collagen/morning-drink.webp" alt="ნანო-კოლაგენის დილის სასმელი" fill quality={95} sizes="(min-width: 1024px) 290px, 55vw" className="object-cover" />
+                <div className="overflow-hidden rounded-[20px]">
+                  <Image src="/nano-collagen/morning-drink.webp" alt="ნანო-კოლაგენის დილის სასმელი" width={1122} height={1402} quality={95} sizes="(min-width: 1024px) 290px, 55vw" className="block h-auto w-full" />
                 </div>
                 <Link href="/product/nano-collagen" className="flex flex-col justify-between rounded-[20px] bg-oxblood p-5 text-cream transition-colors hover:bg-oxblood/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oxblood sm:p-6">
                   <span className="font-body text-xs leading-relaxed tracking-wide sm:text-sm">Nano-Collagen<br />Hair Active</span>
