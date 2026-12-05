@@ -253,7 +253,9 @@
     padding-top: 64px;
   }
   .heroImage {
-    object-position: center;
+    height: 100vw;
+    object-fit: cover;
+    object-position: right center;
   }
   .overlay {
     display: none;
