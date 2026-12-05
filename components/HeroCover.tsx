@@ -2,12 +2,12 @@ import { getImageProps } from "next/image";
 import styles from "./HeroCover.module.css";
 
 export default function HeroCover() {
-  // Art direction: portrait crop for phones, wide lineup for desktop
-  const common = { alt: "", fill: true, priority: true };
+  // Preserve the supplied artwork with lossless WebP delivery on both layouts.
+  const common = { alt: "", fill: true, priority: true, unoptimized: true };
   const {
     props: { srcSet: mobile },
-  } = getImageProps({ ...common, src: "/hero-cover-mobile-v3.webp", sizes: "100vw", quality: 90 });
-  const { props: desktop } = getImageProps({ ...common, src: "/hero-cover-v4.webp", sizes: "100vw", quality: 90 });
+  } = getImageProps({ ...common, src: "/hero-cover-latest.webp", sizes: "100vw" });
+  const { props: desktop } = getImageProps({ ...common, src: "/hero-cover-latest.webp", sizes: "100vw" });
 
   return (
     <section className={styles.hero} aria-label="Hero">
