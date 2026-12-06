@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, Check, ChevronDown, Clock3, GlassWater, Maximize2, Minimize2, Orbit, Sparkle, Waypoints, X } from "lucide-react";
+import { ArrowUp, Check, ChevronDown, Clock3, Maximize2, Minimize2, Sparkle, X } from "lucide-react";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -89,12 +89,6 @@ export default function NanoLanding({ prices }: { prices: Prices }) {
 }
 
 /* ============================ 1. HERO ============================ */
-const HERO_BENEFIT_ICONS = {
-  absorption: Orbit,
-  nutrition: Waypoints,
-  taste: GlassWater,
-};
-
 function Hero({
   prices,
   selected,
@@ -143,25 +137,6 @@ function Hero({
           </p>
 
           {/* 3 key benefits */}
-          <ul className="mt-7 flex flex-col gap-4">
-            {HERO.benefits.map((benefit) => {
-              const Icon = HERO_BENEFIT_ICONS[benefit.icon];
-              return (
-                <li key={benefit.icon} className="flex items-center gap-3.5">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-oxblood to-oxblood-dark text-gold ring-1 ring-inset ring-gold/30">
-                    <Icon aria-hidden size={21} strokeWidth={1.45} />
-                  </span>
-                  <span className="font-body text-[15px] leading-snug">
-                    <span className="block font-normal text-ink">{benefit.title}</span>
-                    <span className="mt-0.5 block text-[14px] font-light text-read">
-                      {benefit.text}
-                    </span>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-
           {/* Bundle selector */}
           <fieldset id="nano-bundles" className="mt-8 max-w-lg scroll-mt-4">
             <legend className="sr-only">შეძენის ვარიანტი</legend>
