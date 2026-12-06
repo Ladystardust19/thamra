@@ -133,6 +133,43 @@ function Hero({
           </p>
 
           {/* 3 key benefits */}
+          <div className="mt-7 max-w-lg border-t border-oxblood/20">
+            {[
+              {
+                title: "უპირატესობები",
+                intro: "შექმნილია იმისთვის, რომ:",
+                items: [
+                  "შეამციროს სტრესი და სტრესით გამოწვეული თმის ცვენა",
+                  "მიაწოდოს თმის ძირებს ადვილად ათვისებადი ცილები, ვიტამინები, მინერალები",
+                  "გაასქელოს თითოეული ღერი და დააბრუნოს ბუნებრივი მოცულობა",
+                ],
+              },
+              {
+                title: "აქტიური ინგრედიენტები",
+                intro: null,
+                items: [
+                  "ნანო-კოლაგენის პეპტიდები და ჰიდროლიზებული კერატინი HNS",
+                  "L-თიანინი",
+                  "დაპატენტებული ბიოტინი Lustriva®, ჰიალურონის მჟავა და ვიტამინი B5",
+                  "ლიპოსომური ვიტამინი C, ლიპოსომური ვიტამინი D3 და სუფთა თუთია",
+                ],
+              },
+            ].map(({ title, intro, items }, index) => (
+              <details key={title} open={index === 0} className="group border-b border-oxblood/20">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-body text-[16px] font-medium text-oxblood outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-oxblood [&::-webkit-details-marker]:hidden">
+                  {title}
+                  <ChevronDown aria-hidden size={18} strokeWidth={1.5} className="shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+                </summary>
+                <div className="pb-6 font-body text-[15px] leading-[1.8] text-read">
+                  {intro && <p className="mb-3">{intro}</p>}
+                  <ul className="list-disc space-y-2.5 pl-5 marker:text-oxblood/60">
+                    {items.map((item) => <li key={item} className="pl-1">{item}</li>)}
+                  </ul>
+                </div>
+              </details>
+            ))}
+          </div>
+
           {/* Bundle selector */}
           <fieldset id="nano-bundles" className="mt-8 max-w-lg scroll-mt-4">
             <legend className="sr-only">შეძენის ვარიანტი</legend>
@@ -235,42 +272,7 @@ function Hero({
               {HERO.note.text}
             </span>
           </p>
-          <div className="mt-7 max-w-lg border-t border-oxblood/20">
-            {[
-              {
-                title: "უპირატესობები",
-                intro: "შექმნილია იმისთვის, რომ:",
-                items: [
-                  "შეამციროს სტრესი და სტრესით გამოწვეული თმის ცვენა",
-                  "მიაწოდოს თმის ძირებს ადვილად ათვისებადი ცილები, ვიტამინები, მინერალები",
-                  "გაასქელოს თითოეული ღერი და დააბრუნოს ბუნებრივი მოცულობა",
-                ],
-              },
-              {
-                title: "აქტიური ინგრედიენტები",
-                intro: null,
-                items: [
-                  "ნანო-კოლაგენის პეპტიდები და ჰიდროლიზებული კერატინი HNS",
-                  "L-თიანინი",
-                  "დაპატენტებული ბიოტინი Lustriva®, ჰიალურონის მჟავა და ვიტამინი B5",
-                  "ლიპოსომური ვიტამინი C, ლიპოსომური ვიტამინი D3 და სუფთა თუთია",
-                ],
-              },
-            ].map(({ title, intro, items }, index) => (
-              <details key={title} open={index === 0} className="group border-b border-oxblood/20">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-body text-[16px] font-medium text-oxblood outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-oxblood [&::-webkit-details-marker]:hidden">
-                  {title}
-                  <ChevronDown aria-hidden size={18} strokeWidth={1.5} className="shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
-                </summary>
-                <div className="pb-6 font-body text-[15px] leading-[1.8] text-read">
-                  {intro && <p className="mb-3">{intro}</p>}
-                  <ul className="list-disc space-y-2.5 pl-5 marker:text-oxblood/60">
-                    {items.map((item) => <li key={item} className="pl-1">{item}</li>)}
-                  </ul>
-                </div>
-              </details>
-            ))}
-          </div>
+
         </div>
       </div>
     </section>
