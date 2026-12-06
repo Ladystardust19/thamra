@@ -125,10 +125,6 @@ function Hero({
 
         {/* Copy + purchase */}
         <div className="order-2 lg:order-1">
-          <p className="flex items-center gap-2.5 font-body text-[12px] uppercase tracking-[0.22em] text-gold-ink">
-            <Sparkle aria-hidden size={15} strokeWidth={1.4} className="shrink-0" />
-            {HERO.eyebrow}
-          </p>
           <h1 className="mt-3 font-display text-[2.1rem] font-normal leading-[1.08] text-oxblood md:text-[2.9rem]">
             {HERO.title}
           </h1>
