@@ -169,6 +169,9 @@ function Hero({
               {BUNDLES.map((b) => {
                 const checked = selected === b.id;
                 const price = prices[b.id] ?? null;
+                const referencePrice = b.id !== CATALOG_ID ? regular3m : null;
+                const savings = price !== null && referencePrice !== null ? referencePrice - price : 0;
+                const discount = referencePrice && savings > 0 ? Math.round(savings / referencePrice * 100) : 0;
                 return (
                   <label
                     key={b.id}
@@ -214,10 +217,17 @@ function Hero({
                       <span className="mt-1 block font-body text-[13px] font-light text-muted">
                         {b.note}
                       </span>
+                      {discount > 0 && (
+                        <span className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-body text-[13px] font-medium text-oxblood">
+                          <span className="rounded-full bg-oxblood/10 px-2 py-0.5">−{discount}%</span>
+                          <span>ზოგავ {savings.toLocaleString("ka-GE")} ₾-ს</span>
+                        </span>
+                      )}
                     </span>
                     {price !== null && (
-                      <span className="shrink-0 font-display text-[1.35rem] leading-none text-oxblood">
-                        {price} ₾
+                      <span className="flex shrink-0 flex-col items-end gap-2 text-oxblood">
+                        {discount > 0 && <del className="font-body text-[13px] text-muted">{referencePrice?.toLocaleString("ka-GE")} ₾</del>}
+                        <span className="font-display text-[1.35rem] leading-none">{price.toLocaleString("ka-GE")} ₾</span>
                       </span>
                     )}
                   </label>

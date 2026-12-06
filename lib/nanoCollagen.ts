@@ -45,7 +45,7 @@ export const BUNDLES = [
   {
     id: CATALOG_ID,
     badge: null as string | null,
-    title: "1 თვის მარაგი",
+    title: "ერთი თვის კურსი",
     servings: "30 პორცია",
     note: "იდეალურია დასაწყებად",
   },
