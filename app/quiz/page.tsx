@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
-import QuizClient from "@/components/quiz/QuizClient";
+import ConsultationQuiz from "@/components/quiz/ConsultationQuiz";
 
 export const metadata = pageMetadata(
   "/quiz",
@@ -8,5 +8,5 @@ export const metadata = pageMetadata(
 );
 
 export default function QuizPage() {
-  return <QuizClient />;
+  return <ConsultationQuiz />;
 }

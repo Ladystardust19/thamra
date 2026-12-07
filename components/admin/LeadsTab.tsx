@@ -28,6 +28,8 @@ const statusCls = (k: string | null) => STATUSES.find((s) => s.key === k)?.cls ?
 // the row as legacy (v1) — never re-score humanized labels (that produced a false
 // all-zero diagnosis before). See lib/leadDiagnosis.ts.
 function diagnose(answers: Record<string, unknown> | null): string {
+  const course = answers?.["რეკომენდებული პროგრამა"];
+  if (typeof course === "string") return course;
   return formatDiagnosis(diagnoseLead(answers));
 }
 

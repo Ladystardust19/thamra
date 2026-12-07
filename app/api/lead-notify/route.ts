@@ -58,7 +58,11 @@ export async function POST(req: NextRequest) {
   // reserved characters like ( ) - . which would otherwise drop the message.
   const lines = [
     "ახალი ლიდი — THAMRA ქვიზი",
-    statusLine,
+    record.answers?.["სასურველი დღე"] ? "უფასო კონსულტაციის მოთხოვნა" : statusLine,
+    ...["სასურველი დღე", "სასურველი საათები", "ზარის ფორმატი", "დაკავშირების პრიორიტეტი"].map((label) => {
+      const value = record.answers?.[label];
+      return typeof value === "string" ? label + ": " + value.slice(0, 120) : null;
+    }),
     "",
     `👤 ${record.name ?? ""}`,
     `📞 ${record.phone ?? ""}`,
