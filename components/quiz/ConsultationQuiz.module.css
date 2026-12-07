@@ -2,8 +2,8 @@
   min-height: 85svh;
   padding: clamp(5.5rem, 9vw, 8rem) clamp(1rem, 5vw, 4.5rem) 3.5rem;
   color: #3d282a;
-  background: radial-gradient(ellipse at 86% 12%, #fff9ef 0%, transparent 55%),
-    radial-gradient(ellipse at 8% 100%, #c8a994 0%, transparent 65%), #f0e4da;
+  background: linear-gradient(180deg, #35101538, #35101559),
+    url('/quiz-editorial-background.webp') center / cover no-repeat, #f0e4da;
 }
 
 .layout {
@@ -24,7 +24,7 @@
   padding: clamp(1.2rem, 4vw, 3.5rem);
   border: 1px solid #ffffffa6;
   border-radius: 23px;
-  background: #fffaf2b8;
+  background: #fffaf2f5;
   backdrop-filter: blur(22px);
 }
 
