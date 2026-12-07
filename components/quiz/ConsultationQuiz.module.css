@@ -2,7 +2,8 @@
   min-height: 85svh;
   padding: clamp(5.5rem, 9vw, 8rem) clamp(1rem, 5vw, 4.5rem) 3.5rem;
   color: #3d282a;
-  background: linear-gradient(145deg, #351015, #68232d);
+  background: linear-gradient(90deg, transparent 30%, #35101540),
+    url('/quiz-editorial-background.webp') center top / cover no-repeat #351015;
 }
 
 .layout {
@@ -34,17 +35,17 @@
 
 .panel progress { border-radius: 999px; overflow: hidden; }
 
-.layout::before {
-  content: "";
-  aspect-ratio: 4 / 3;
-  border-radius: 23px;
-  background: url('/quiz-editorial-background.webp') center / contain no-repeat #351015;
-}
-
 @media (min-width: 900px) {
   .layout {
-    max-width: 1200px;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
+    width: 44%;
+    margin-inline: auto 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .stage {
+    padding-top: max(5.5rem, min(57vw, 24rem));
+    background: linear-gradient(180deg, transparent 20%, #351015 85%),
+      url('/quiz-editorial-background.webp') center top / 100% auto no-repeat #351015;
   }
 }
