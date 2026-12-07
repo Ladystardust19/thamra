@@ -1,45 +1,21 @@
 .stage {
   min-height: 85svh;
   padding: clamp(5.5rem, 9vw, 8rem) clamp(1rem, 5vw, 4.5rem) 3.5rem;
-  color: #20382e;
-  background: radial-gradient(ellipse at 86% 12%, #f9f3e6 0%, transparent 55%),
-    radial-gradient(ellipse at 8% 100%, #a8bbaa 0%, transparent 65%), #dce5d8;
+  color: #3d282a;
+  background: radial-gradient(ellipse at 86% 12%, #fff9ef 0%, transparent 55%),
+    radial-gradient(ellipse at 8% 100%, #c8a994 0%, transparent 65%), #f0e4da;
 }
 
 .layout {
   display: grid;
-  max-width: 1150px;
+  max-width: 760px;
   margin-inline: auto;
   gap: 10px;
   padding: 10px;
   border: 1px solid #ffffffb3;
   border-radius: 32px;
   background: #ffffff3d;
-  box-shadow: 0 24px 72px #273c3422;
-}
-
-.visual {
-  position: relative;
-  isolation: isolate;
-  min-height: 180px;
-  overflow: hidden;
-  border-radius: 23px;
-  background: #304139;
-}
-
-.visual img { object-position: center 48%; }
-
-.wordmark {
-  position: absolute;
-  inset: auto auto 14px 14px;
-  padding: .65rem 1rem;
-  border: 1px solid #ffffff55;
-  border-radius: 999px;
-  background: #182a22aa;
-  backdrop-filter: blur(16px);
-  color: #fff;
-  letter-spacing: .23em;
-  font-size: .68rem;
+  box-shadow: 0 24px 72px #68232d22;
 }
 
 .panel {
@@ -48,24 +24,13 @@
   padding: clamp(1.2rem, 4vw, 3.5rem);
   border: 1px solid #ffffffa6;
   border-radius: 23px;
-  background: #fafcf3b8;
+  background: #fffaf2b8;
   backdrop-filter: blur(22px);
 }
 
 .panel :is(button, input, select, a):focus-visible {
-  outline: 2px solid #345649;
+  outline: 2px solid #8b2f3a;
   outline-offset: 3px;
 }
 
 .panel progress { border-radius: 999px; overflow: hidden; }
-
-@media (min-width: 900px) {
-  .layout { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); }
-  .visual { min-height: 540px; }
-}
-
-@media (max-width: 899px) {
-  .layout { max-width: 640px; }
-  .visual img { object-position: center 47%; }
-  .layout:has(progress) .visual { display: none; }
-}
