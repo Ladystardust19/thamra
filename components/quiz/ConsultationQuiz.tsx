@@ -110,7 +110,7 @@ export default function ConsultationQuiz() {
             result ? "შენი რეკომენდებული პროგრამა" : "შენი მოთხოვნა მივიღეთ")}
         </h1>
         {step < 0 && <>
-          <p className="my-6 leading-relaxed text-read">უპასუხე 7 მოკლე კითხვას, გაეცანი შენს პასუხებზე მორგებულ რეკომენდაციას და მოითხოვე უფასო ვიდეო კონსულტაცია THAMRA-ს ექსპერტთან.</p>
+          <p className="my-6 leading-relaxed text-read">უპასუხე 7 მოკლე კითხვას, გაეცანი შენს პასუხებზე მორგებულ რეკომენდაციას და გაიარე უფასო ვიდეო კონსულტაცია THAMRA-ს ექსპერტთან.</p>
           <button className={button} onClick={() => { captureAttribution(); move(0); }}>დაიწყე ქვიზი</button>
         </>}
         {q && <fieldset className="mt-5" aria-labelledby="consult-quiz-heading">
