@@ -37,11 +37,7 @@ export const PRODUCTS: Product[] = [
     duration: "ერთთვიანი პროგრამა",
     price: 90,
     productPage: "/product/nano-collagen",
-    features: [
-      "30 სთიკი — ერთი თვის სრული პროგრამა",
-      "ნანო კოლაგენი, კერატინი, ბიოტინი, ჰიალურონის მჟავა და L-თიანინი",
-      "ერთი პაკეტი დღეში — უფრო სქელი და ჯანსაღი თმისთვის",
-    ],
+    features: [],
   },
   {
     // 3-month bundle shown on the nano-collagen landing page ("most popular").
