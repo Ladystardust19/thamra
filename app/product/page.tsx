@@ -6,7 +6,7 @@ import ProductPageClient from "./ProductPageClient";
 const details = {
   path: "/product",
   name: "THAMRA VENICE HAIR ELIXIR",
-  description: "THAMRA-ს თმის მოვლის ფორმულა მენოპაუზის პერიოდისთვის. ნახე Venice Hair Elixir-ის 14 ინგრედიენტი და აირჩიე პროგრამა.",
+  description: "THAMRA-ს ფორმულა ჰორმონალური ცვლილებების პერიოდში თმის მოვლისთვის. ნახე Venice Hair Elixir-ის 14 ინგრედიენტი და აირჩიე პროგრამა.",
   image: "/venice-hair-elixir-packaging.webp",
 } as const;
 
