@@ -86,9 +86,6 @@ export default function SiteFooter() {
                   infothamra@gmail.com
                 </a>
               </li>
-              <li className="font-body text-[16px] font-light text-cream-soft/70">
-                თბილისი, ვაჟა-ფშაველას გამზირი 41
-              </li>
             </ul>
           </div>
 

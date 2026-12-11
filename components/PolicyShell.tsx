@@ -201,7 +201,6 @@ export function ContactBlock({ heading }: { heading?: string }) {
           infothamra@gmail.com
         </a>
       </p>
-      <p style={line}>მისამართი: თბილისი, ვაჟა-ფშაველას გამზირი 41</p>
     </div>
   );
 }

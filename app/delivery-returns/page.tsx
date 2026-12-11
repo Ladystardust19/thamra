@@ -67,8 +67,7 @@ export default function DeliveryReturnsPage() {
         />
       </PolicySection>
 
-      <PolicySection title="7. დაბრუნების მისამართი">
-        <P style={{ marginBottom: 20 }}>დაბრუნების მისამართია: თბილისი, ვაჟა-ფშაველას გამზირი 41.</P>
+      <PolicySection title="7. დაბრუნება და გაუქმება">
         <P style={{ marginBottom: 20 }}>
           დაბრუნებისა და გაუქმების მოთხოვნისთვის დაგვიკავშირდი:
         </P>
