@@ -54,6 +54,15 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
+    id: "nano-collagen-197",
+    name: "THAMRA NANO COLLAGEN HAIR ACTIVE DA-1 — 3 თვის კურსი",
+    duration: "3-თვიანი კურსი (90 პორცია)",
+    price: 197,
+    hidden: true,
+    productPage: "/product/nano-collagen",
+    features: [],
+  },
+  {
     id: "signature",
     name: "Thamra Signature",
     duration: "90-დღიანი პროგრამა",
