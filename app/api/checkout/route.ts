@@ -80,8 +80,8 @@ export async function POST(req: NextRequest) {
     const city = clean(c.city);
     const address = clean(c.address);
 
-    // Physical programs need a delivery address; a service (consultation) does not.
-    if (!name || !phone || (!product.service && (!city || !address))) {
+    const needsAddress = !product.service && !product.addressOnFile;
+    if (!name || !phone || (needsAddress && (!city || !address))) {
       return NextResponse.json(
         { error: "missing required fields" },
         { status: 400 }

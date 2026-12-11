@@ -12,6 +12,8 @@ export interface Product {
   // A non-physical product (e.g. a consultation): no delivery address is
   // collected at checkout, and it is not listed on the /programs page.
   service?: boolean;
+  // Delivery address was collected separately for this offer.
+  addressOnFile?: boolean;
   // Kept out of the /programs list and the checkout program dropdown. Still a
   // valid catalog entry — reachable via a direct /checkout?plan=<id> link (e.g.
   // its own dedicated product page).
@@ -58,6 +60,7 @@ export const PRODUCTS: Product[] = [
     name: "THAMRA NANO COLLAGEN HAIR ACTIVE DA-1 — 3 თვის კურსი",
     duration: "3-თვიანი კურსი (90 პორცია)",
     price: 197,
+    addressOnFile: true,
     hidden: true,
     productPage: "/product/nano-collagen",
     features: [],

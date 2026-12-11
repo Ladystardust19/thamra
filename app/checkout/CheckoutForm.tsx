@@ -49,6 +49,7 @@ export default function CheckoutForm({
 
   const product = products.find((p) => p.id === planId) ?? products[0];
   const isService = !!product.service;
+  const needsAddress = !isService && !product.addressOnFile;
   // Hidden products (reached via a direct product-page link) show a fixed title
   // instead of the program dropdown — they aren't in the dropdown's option list.
   const showFixedTitle = isService || !!product.hidden;
@@ -56,7 +57,7 @@ export default function CheckoutForm({
   const canSubmit =
     name.trim() &&
     phone.trim() &&
-    (isService || (city.trim() && address.trim())) &&
+    (!needsAddress || (city.trim() && address.trim())) &&
     terms &&
     !loading;
 
@@ -241,7 +242,7 @@ export default function CheckoutForm({
                 inputMode="email"
               />
             </div>
-            {!isService && (
+            {needsAddress && (
               <>
                 <div>
                   <label style={labelStyle}>ქალაქი *</label>
