@@ -118,7 +118,7 @@ const advisors = [
     quote:
       "Thamra-ს ფორმულის შექმნისას ჩვენი მიზანი იყო ერთ პროდუქტში გაგვეერთიანებინა ის ინგრედიენტები, რომელთა ეფექტურობაც ყველაზე უკეთ არის შესწავლილი თმის ფოლიკულის კვების, ზრდისა და სიცოცხლის ციკლის მხარდასაჭერად. თითოეული კომპონენტი შერჩეულია სამეცნიერო მტკიცებულებებსა და ერთმანეთის შემავსებელ მოქმედებაზე დაყრდნობით.",
     photo: "/andries-van-riezen.webp",
-    initial: "A",
+    portrait: { width: "179%", left: "-39%", top: "-16%" },
   },
   {
     name: "Lasha Jakeli",
@@ -127,7 +127,7 @@ const advisors = [
     quote:
       "მენოპაუზა მხოლოდ ესტროგენის დეფიციტს არ ნიშნავს. ის ასევე ხასიათდება სტრესის მატებით, ძილის გაუარესებით და ზოგადი მღელვარებით. Thamra-ს შექმნაზე მუშაობისას გავითვალითვალისწინეთ არა მხოლოდ ჰორმონული ცვლილებები, არამედ ქალის ნერვული სისტემა და სტრესი, რისი რეგულაციაც თმის სიჯანსაღის შეუცვლელი საფუძველია.",
     photo: "/lasha-jakeli-2.webp",
-    initial: "L",
+    portrait: { width: "272%", left: "-77%", top: "-94%" },
   },
   {
     name: "Maia Sidamonishvili",
@@ -136,7 +136,7 @@ const advisors = [
     quote:
       "როგორც ექიმისთვის, ჩემთვის მნიშვნელოვანი იყო შეგვექმნა პროდუქტი, რომელიც მენოპაუზის პერიოდში ქალის ერთ-ერთ ყველაზე ხშირ და ემოციურად რთულ პრობლემას მეცნიერულად გააზრებული ფორმულით უპასუხებდა. სწორედ ამ იდეიდან დაიბადა Thamra.",
     photo: "/maia-sidamonishvili-jakeli.webp",
-    initial: "მ",
+    portrait: { width: "139%", left: "-18%", top: "-6%" },
   },
   {
     name: "Tomoyuki Amano",
@@ -145,8 +145,8 @@ const advisors = [
     quote:
       "იაპონია ბიომედიცინის და ინოვაციების ერთ-ერთი მსოფლიო ლიდერია. Thamra-ს ფორმულის შექმნისას ჩემი მიზანი იყო თანამდეროვე ბიომედიცინის პრინციპებზე დაყრდნობით შეგვექმნა მრავალმხრივი ფორმულა, რომელიც თმის ჯანმრთელობას არა ერთი, არამედ რამდენიმე მნიშვნელოვანი ბიოლოგიური მექანიზმის მხარდაჭერით ეხმარება.",
     photo: "/tomoyuki-amano.webp",
-    photoPosition: "center 22%",
-    initial: "T",
+    portrait: { width: "207%", left: "-59%", top: "-29%" },
+
   },
 ];
 
@@ -365,79 +365,53 @@ export default function Home() {
       {/* ============================================================ */}
       {/* SCIENTIFIC ADVISORY BOARD                                    */}
       {/* ============================================================ */}
-      <section id="science" className="scroll-mt-24 bg-cream">
-        <div className={`${CONTAINER} py-20 md:py-[140px]`}>
-          <Reveal>
-            <span className={`${LABEL} text-gold`}>სამეცნიერო ხედვა</span>
-            <p className="mt-5 max-w-2xl font-body text-[18px] font-light leading-[1.8] text-read">
-              THAMRA შეიქმნა იქ, სადაც ქალის ჯანმრთელობა და თმის მეცნიერება ერთმანეთს ხვდება. რადგან ჩვენ თმას განცალკევებით არ ვუყურებთ. მის უკან დგას ჰორმონალური ცვლილებები, ძილი, კვება და მთელი რიგი პროცესები, რომლებიც თმის ჯანმრთელობაზე ახდენენ გავლენას.
+      <section id="science" aria-labelledby="science-title" className="scroll-mt-24 bg-cream">
+        <div className={`${CONTAINER} py-14 md:py-20`}>
+          <div>
+            <h2 id="science-title" className="font-display text-3xl leading-tight text-[#892f39] md:text-4xl">
+              სამეცნიერო ხედვა
+            </h2>
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink">
+              THAMRA შეიქმნა იქ, სადაც ქალის ჯანმრთელობა და თმის მეცნიერება ერთმანეთს ხვდება.
             </p>
-          </Reveal>
+            <p className="mt-3 max-w-3xl text-base leading-[1.8] text-read">
+              რადგან ჩვენ თმას განცალკევებით არ ვუყურებთ. მის უკან დგას ჰორმონალური ცვლილებები, ძილი, კვება და მთელი რიგი პროცესები, რომლებიც თმის ჯანმრთელობაზე ახდენენ გავლენას.
+            </p>
+          </div>
 
-          <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-4">
-            {advisors.map((a, i) => (
-              <Reveal key={a.name} delay={i * 120}>
-                <div
-                  className="flex h-full flex-col"
-                  style={{
-                    borderTop: "2px solid #C9A96E",
-                    paddingTop: 32,
-                  }}
-                >
-                  {"photo" in a && (
-                    <div style={{ marginBottom: 20 }}>
-                      <Image
-                        src={a.photo as string}
-                        alt={a.name}
-                        width={160}
-                        height={210}
-                        style={{
-                          borderRadius: 6,
-                          objectFit: "cover",
-                          objectPosition: "center top",
-                          display: "block",
-                        }}
-                      />
-                      <div style={{ width: 40, height: 1.5, backgroundColor: "#C9A96E", marginTop: 10 }} />
-                    </div>
-                  )}
-                  <span
-                    className="font-display"
-                    style={{
-                      fontSize: "clamp(2rem,3.5vw,2.75rem)",
-                      lineHeight: 0.8,
-                      color: "rgba(201,169,110,0.35)",
-                      display: "block",
-                    }}
-                    aria-hidden
-                  >
-                    &ldquo;
-                  </span>
-                  <p
-                    className="mt-4 flex-1 font-display font-light italic leading-[1.75] text-ink"
-                    style={{ fontSize: 17 }}
-                  >
-                    {a.quote}
-                  </p>
-                  <div className="mt-8 flex items-center gap-3">
-                    <div>
-                      <p
-                        className="font-body font-normal leading-tight text-ink"
-                        style={{ fontSize: 15 }}
-                      >
-                        {a.name}
-                      </p>
-                      <div style={{ width: "100%", height: 1, backgroundColor: "#C9A96E", opacity: 0.4, margin: "6px 0" }} />
-                      <p
-                        className="font-body font-light text-read"
-                        style={{ fontSize: 13 }}
-                      >
-                        {a.title} · {a.institution}
-                      </p>
-                    </div>
-                  </div>
+          <div className="mt-10 grid gap-9 md:grid-cols-2 xl:grid-cols-4 xl:gap-7">
+            {advisors.map((a) => (
+              <article key={a.name} className="border-t border-[#c9a96e] pt-6">
+                <div className="relative h-[210px] w-[160px] overflow-hidden rounded-lg">
+                  <Image
+                    src={a.photo}
+                    alt=""
+                    width={672}
+                    height={1008}
+                    className="absolute h-auto max-w-none"
+                    style={a.portrait}
+                  />
                 </div>
-              </Reveal>
+                <header className="mt-5 xl:min-h-[132px]">
+                  <h3 className="font-display text-2xl leading-tight text-ink">{a.name}</h3>
+                  <p className="mt-2 text-sm leading-snug text-[#892f39]">{a.title}</p>
+                  <p className="mt-1 text-sm leading-snug text-read">{a.institution}</p>
+                </header>
+                <blockquote className="mt-4 line-clamp-4 text-base leading-[1.75] text-ink [&:has(+details[open])]:line-clamp-none">{a.quote}</blockquote>
+                <details className="group">
+                  <summary className="cursor-pointer list-none focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
+
+                    <span className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#892f39] hover:underline">
+                      <span className="group-open:hidden">სრულად წაკითხვა</span>
+                      <span className="hidden group-open:inline">დაკეცვა</span>
+                      <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4 group-open:rotate-180">
+                        <path d="m3 6 5 5 5-5" />
+                      </svg>
+                    </span>
+                  </summary>
+
+                </details>
+              </article>
             ))}
           </div>
         </div>
