@@ -1,12 +1,17 @@
 import { pageMetadata } from "@/lib/seo";
-import ConsultationQuiz from "@/components/quiz/ConsultationQuiz";
 
 export const metadata = pageMetadata(
   "/quiz",
   "თმის ანალიზი | Thamra",
-  "უპასუხე კითხვებს შენი თმის ცვლილებების შესახებ და სურვილის შემთხვევაში მოითხოვე კონსულტაცია.",
+  "გაიარე უფასო შეფასება. სრული ანგარიში, 90-დღიანი გეგმა და ვიდეოკონსულტაცია — 90 ₾.",
 );
 
-export default function QuizPage() {
-  return <ConsultationQuiz />;
+export default function QuizPage({searchParams}: {searchParams:{payment?:string}}) {
+  const returned = searchParams.payment === "return" || searchParams.payment === "failed";
+  return (
+    <main className="bg-cream pt-20">
+      <iframe src={returned ? "/api/quiz-report?payment=" + searchParams.payment : "/api/quiz-report"}
+        title="THAMRA — თმის მდგომარეობის შეფასება" className="block h-[calc(100svh-5rem)] w-full border-0" />
+    </main>
+  );
 }

@@ -69,6 +69,7 @@ export interface BogOrderResponse {
 export async function createBogOrder(
   p: CreateOrderParams
 ): Promise<BogOrderResponse> {
+  const quiz = p.productId === "quiz-report-90";
   const body = {
     callback_url: `${p.baseUrl}/api/pay/callback`,
     external_order_id: p.externalOrderId,
@@ -84,8 +85,8 @@ export async function createBogOrder(
       ],
     },
     redirect_urls: {
-      success: `${p.baseUrl}/pay/success`,
-      fail: `${p.baseUrl}/pay/fail`,
+      success: p.baseUrl + (quiz ? "/quiz?payment=return" : "/pay/success"),
+      fail: p.baseUrl + (quiz ? "/quiz?payment=failed" : "/pay/fail"),
     },
   };
 

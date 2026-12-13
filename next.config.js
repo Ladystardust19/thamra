@@ -2,6 +2,7 @@
 const nextConfig = {
   // Image delivery: serve AVIF first (smallest), WebP fallback. Optimized
   // images are cached at the edge for a year so repeat visits are instant.
+  experimental: { outputFileTracingIncludes: { "/api/quiz-report": ["./lib/quizTemplate.html", "./lib/quizFlow.js"] } },
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 31536000,

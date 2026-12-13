@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getBogToken, createBogOrder } from "@/lib/bog";
+import { quizOffer, readQuiz, quizOrder, quizCookie, cookieOptions, sealQuiz, validAnswers } from "@/lib/quizAccess";
+import { randomUUID } from "node:crypto";
 import { getProduct } from "@/lib/products";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { isValidTemplateSlot } from "@/lib/consultation";
@@ -52,13 +54,22 @@ export async function POST(req: NextRequest) {
 
     const payload = (await req.json().catch(() => ({}))) as {
       planId?: string;
+      answers?: number[][];
       sessionId?: string;
       slot?: string;
       customer?: Customer;
     };
 
     // Price is derived from the catalog server-side — never trust a client amount.
-    const product = getProduct(clean(payload.planId));
+    const quiz = payload.planId === quizOffer.id;
+    if (quiz && (!validAnswers(payload.answers) || payload.slot || process.env.NODE_ENV !== "production" || !["thamra.ge","www.thamra.ge"].includes(host) || proto !== "https")) {
+      return NextResponse.json({error: "invalid quiz checkout"}, {status:400});
+    }
+    const previous = quiz && readQuiz(req);
+    if (previous && (await quizOrder(previous.id))?.status === "completed") {
+      return NextResponse.json({error:"existing quiz order"},{status:409});
+    }
+    const product = quiz ? quizOffer : getProduct(clean(payload.planId));
     if (!product) {
       return NextResponse.json({ error: "invalid plan" }, { status: 400 });
     }
@@ -88,13 +99,14 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const externalOrderId = `ord-${Date.now()}-${Math.random()
+    const externalOrderId = quiz ? "quiz-" + randomUUID() : `ord-${Date.now()}-${Math.random()
       .toString(36)
       .slice(2, 8)}`;
 
     const admin = getSupabaseAdmin();
 
     // Record the intended order BEFORE redirecting, so the callback can match it.
+    const ticket = quiz ? sealQuiz(externalOrderId, payload.answers!) : null;
     const { error: insertErr } = await admin.from("orders").insert({
       external_order_id: externalOrderId,
       program_id: product.id,
@@ -174,7 +186,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Save BOG's order id for reconciliation.
-    await admin
+    const { error: saveError } = await admin
       .from("orders")
       .update({ bog_order_id: order.id })
       .eq("external_order_id", externalOrderId);
@@ -182,7 +194,10 @@ export async function POST(req: NextRequest) {
     console.log(
       `[checkout] order ${externalOrderId} plan=${product.id} amount=${product.price} bog=${order.id}`
     );
-    return NextResponse.json({ redirect, externalOrderId });
+    if (quiz && (saveError || !order.id)) return NextResponse.json({error:"order unavailable"},{status:502});
+    const response = NextResponse.json({ redirect, externalOrderId });
+    if (ticket) response.cookies.set(quizCookie, ticket, cookieOptions);
+    return response;
   } catch (e) {
     console.error("checkout error:", e);
     return NextResponse.json({ error: String(e) }, { status: 500 });

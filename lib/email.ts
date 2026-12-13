@@ -50,7 +50,7 @@ function money(o: OrderEmailData): string {
 
 // A service (e.g. consultation) has no shipment — the buyer note differs.
 function isService(o: OrderEmailData): boolean {
-  return !!getProduct(o.program_id ?? "")?.service;
+  return o.program_id === "quiz-report-90" || !!getProduct(o.program_id ?? "")?.service;
 }
 
 // A compact order-detail table shared by both emails.

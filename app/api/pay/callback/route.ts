@@ -25,6 +25,7 @@ export async function POST(req: NextRequest) {
     order_id?: string;
     external_order_id?: string;
     order_status?: { key?: string; value?: string };
+    purchase_units?: {transfer_amount?: number; currency?: string};
     payment_detail?: { code?: string };
   };
   const externalOrderId = body.external_order_id;
@@ -52,6 +53,18 @@ export async function POST(req: NextRequest) {
         : "failed";
     try {
       const admin = getSupabaseAdmin();
+      if (externalOrderId.startsWith("quiz-")) {
+        const {data: expected, error: lookup} = await admin.from("orders")
+          .select("bog_order_id").eq("external_order_id", externalOrderId)
+          .eq("program_id","quiz-report-90").eq("amount",90).eq("currency","GEL").maybeSingle();
+        if (lookup || !expected?.bog_order_id) return NextResponse.json({ok:false},{status:503});
+        if (statusKey === "processing" || statusKey === "created") return NextResponse.json({ok:true});
+        const units = body.purchase_units;
+        if ((units?.transfer_amount != null && Number(units.transfer_amount) !== 90) ||
+            (units?.currency && units.currency !== "GEL") || body.order_id !== expected.bog_order_id || (status === "completed" && paymentCode !== "100")) {
+          return NextResponse.json({ok:false},{status:400});
+        }
+      }
       const { error } = await admin
         .from("orders")
         .update({
@@ -61,6 +74,7 @@ export async function POST(req: NextRequest) {
           updated_at: new Date().toISOString(),
         })
         .eq("external_order_id", externalOrderId);
+      if (error && externalOrderId.startsWith("quiz-")) return NextResponse.json({ok:false},{status:503});
       if (error) console.error("[BOG callback] order update failed:", error);
 
       // Consultation slot: confirm it on success, free it on failure. No-op for

@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THAMRA — თმის მდგომარეობის შეფასება</title>
+
+  <!-- Google Fonts: Noto Sans Georgian & Noto Serif Georgian -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Noto+Serif+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/quiz-preview.css" />
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF6F3;
+      color: #46121F;
+      font-family: 'Noto Sans Georgian', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Smooth screen entrance */
+    .fade-in {
+      animation: fadeInUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Animated score bars */
+    .score-bar-fill {
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Circular gauge stroke animation */
+    .gauge-circle {
+      transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6F3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DCC4BE;
+      border-radius: 999px;
+    }
+  body{background:radial-gradient(ellipse at 92% 0%,#ead0c6,transparent 48%),linear-gradient(120deg,#f8efe5,#fffaf6 62%,#f0e3da);background-attachment:fixed}
+#app-root{max-width:640px;padding-top:clamp(20px,4vh,48px)}
+#app-root h2{font-size:clamp(20px,4vw,25px);line-height:1.45;text-wrap:balance}
+#app-root p{font-size:15px;line-height:1.75}
+#app-root button{transition:background .2s,box-shadow .2s;overflow-wrap:anywhere}
+#app-root button:focus-visible{outline:3px solid #bb8641;outline-offset:3px}
+#app-root button:disabled{opacity:.5}
+#app-root .intro,.report-head{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#411322,#792d39 72%,#994957);color:#fff6e8;text-align:left;padding:clamp(24px,6vw,48px);box-shadow:0 20px 45px #5615231a;border-radius:28px;margin-bottom:22px}
+.intro:after,.report-head:after{content:"";position:absolute;z-index:-1;right:-110px;top:-190px;width:220px;height:460px;border-radius:50%;transform:rotate(30deg);border:1px solid #eacc9140;box-shadow:0 0 0 12px #eacc9112,0 0 0 26px #eacc9112,0 0 0 44px #eacc9112,0 0 0 66px #eacc9112}
+#app-root .intro h1,.report-head h1{color:inherit;font:500 clamp(26px,5vw,37px)/1.38 'Noto Serif Georgian',serif;text-wrap:balance;margin-bottom:16px}
+#app-root .intro p,.report-head p{color:#f7dfd6;max-width:43ch}
+#app-root .intro button,.report-head button{background:#f9e6c7;color:#511527;font-weight:600;border-radius:14px;padding:16px;width:100%}
+.report-head small{display:block;letter-spacing:.09em;color:#efcc96;margin-bottom:20px}
+.report-head button{display:flex;justify-content:space-between;gap:8px;margin-top:20px;font-size:14px}
+#app-root .report-nav{grid-template-columns:1fr 1.45fr 1fr}
+.report-nav button{padding:12px 3px;font-size:clamp(11px,2.8vw,14px)}
+.report-nav~div>div.space-y-3>div{border:0;border-top:1px solid #e6d4c6;border-radius:0;background:transparent;padding:20px 0 4px}
+.report-nav~div .space-y-3 .font-semibold{font-size:17px;color:#661e30}
+.report-nav~div .space-y-3 .font-bold{font-size:14px;background:#f3e7d7;color:#673423}
+#booking{margin-top:20px;scroll-margin-top:30px}
+#booking select{background:#fff9f1;color:#501126;min-height:48px;width:100%;font-size:16px}
+#booking button{min-height:48px}
+.hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;margin-bottom:20px}
+.hours button{border:1px solid #dcc6b8;border-radius:12px;color:#541421;background:white}
+.hours button[aria-pressed=true]{background:#641e30;color:white}
+@media(prefers-reduced-motion:reduce){.fade-in{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-burgundy/15 selection:text-burgundy-deep">
+
+  <!-- Top Sticky Header -->
+  <header id="app-header" class="sticky top-0 z-30 bg-cream/85 backdrop-blur-md border-b border-burgundy-border/70">
+    <div class="max-w-lg mx-auto px-5 py-3.5 flex items-center justify-between">
+      <button type="button" id="header-back-btn" onclick="goBack()" class="hidden items-center gap-1.5 text-sm font-medium text-burgundy-soft hover:text-burgundy-deep transition-colors p-1 -ml-1 rounded-xl">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+        <span>უკან</span>
+      </button>
+      <div id="header-spacer" class="w-12"></div>
+
+      <div class="font-serif tracking-[0.26em] text-base font-semibold text-burgundy-deep select-none">
+        THAMRA
+      </div>
+
+      <div id="header-step-label" class="w-12 text-right text-xs font-medium text-burgundy-muted"></div>
+    </div>
+
+    <!-- Thin Progress Bar -->
+    <div id="progress-track" class="hidden w-full h-1 bg-burgundy-border/60">
+      <div id="progress-fill" class="h-full bg-burgundy transition-all duration-300 ease-out" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main id="app-root" class="flex-1 w-full max-w-lg mx-auto px-5 py-6 pb-28"></main>
+
+  <!-- Sticky Bottom Action Bar (for multi-select / interstitials) -->
+  <div id="sticky-footer" class="hidden fixed bottom-0 left-0 right-0 z-30 bg-cream/90 backdrop-blur-md border-t border-burgundy-border/80">
+    <div class="max-w-lg mx-auto px-5 py-3.5">
+      <button type="button" id="sticky-cta-btn" class="w-full py-3.5 px-5 rounded-2xl bg-burgundy hover:bg-burgundy-deep disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-[15px] shadow-soft transition-all active:scale-[0.985]">
+        გაგრძელება
+      </button>
+    </div>
+  </div>
+
+  <!-- Custom Modal Overlay -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-burgundy-deep/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="modal-card" class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-burgundy-border max-h-[90vh] overflow-y-auto fade-in relative">
+      <button type="button" onclick="document.getElementById('modal-overlay').classList.add('hidden')" aria-label="დახურვა" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-blush/80 hover:bg-blush text-burgundy-deep flex items-center justify-center transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-burgundy-deep text-cream text-xs font-medium px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & CONFIGURATION
+    // =========================================================================
+    const state = {
+      screen: 'welcome', // 'welcome' | 'quiz' | 'analyzing' | 'results'
+      stepIndex: 0,
+      history: [],
+      answers: {
+        q1: [],
+        q2: null,
+        q3: null,
+        q3b: null,
+        q4: null,
+        q5: null,
+        q6: null,
+        q7: null,
+        q8: null,
+        q9: [],
+        q10: null,
+        q11: null,
+        q12: null
+      },
+      unlockedPaid: false,
+      activeResultView: 'free', // 'free' | 'paid'
+      activePaidSubTab: 'analysis', // 'analysis' | 'plan' | 'expert'
+      openFactorId: null,
+      consultationBooked: false,
+      bookedSlot: null
+    };
+
+    // Minimalist SVG Icons for Q1
+    const ICONS = {
+      fastGrowth: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H9.75m9.75 0v9.75"/></svg>`,
+      volume: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 4.5h16.5m-16.5-9h16.5"/></svg>`,
+      strong: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-4-14l4-4 4 4m-8 10l4 4 4-4"/></svg>`,
+      shine: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>`,
+      youthful: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" stroke-dasharray="2 2.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5v9M7.5 12h9"/></svg>`
+    };
+
+    // Quiz Flow Definition
+    const STEPS = [
+      {
+        id: 'q1',
+        type: 'multi',
+        maxSelect: 5,
+        title: 'რა შედეგი გსურს შენს თმაზე?',
+        subtitle: 'მონიშნე ყველა შესაბამისი',
+        options: [
+          { value: 'სწრაფი ზრდა', label: 'სწრაფი ზრდა', icon: ICONS.fastGrowth },
+          { value: 'სქელი და მოცულობითი', label: 'სქელი და მოცულობითი', icon: ICONS.volume },
+          { value: 'გრძელი და ძლიერი', label: 'გრძელი და ძლიერი', icon: ICONS.strong },
+          { value: 'ბზინვარე და ელასტიკური', label: 'ბზინვარე და ელასტიკური', icon: ICONS.shine },
+          { value: 'ახალგაზრდული თმის შენარჩუნება', label: 'ახალგაზრდული თმის შენარჩუნება', icon: ICONS.youthful }
+        ]
+      },
+      {
+        id: 'q2',
+        type: 'single',
+        title: 'რომელ ასაკობრივ ჯგუფს მიეკუთვნები?',
+        subtitle: '',
+        options: [
+          { value: '18-25', label: '18–25 წელი' },
+          { value: '26-34', label: '26–34 წელი' },
+          { value: '35-44', label: '35–44 წელი' },
+          { value: '45-54', label: '45–54 წელი' },
+          { value: '55+', label: '55+ წელი' }
+        ]
+      },
+      {
+        id: 'q3',
+        type: 'single',
+        title: 'ამჟამად ცხოვრების რა ეტაპზე ხარ?',
+        subtitle: 'ჰორმონალური ფონი პირდაპირ განსაზღვრავს თმის ზრდის ფაზას.',
+        options: [
+          { value: 'სტანდარტული რიტმი', label: 'სტანდარტული რიტმი' },
+          { value: 'ორსულობა ან მისი დაგეგმვა', label: 'ორსულობა ან მისი დაგეგმვა' },
+          { value: 'მშობიარობის შემდგომი პერიოდი', label: 'მშობიარობის შემდგომი პერიოდი ან ძუძუთი კვება' },
+          { value: 'პერიმენოპაუზა ან მენოპაუზა', label: 'პერიმენოპაუზა ან მენოპაუზა' }
+        ]
+      },
+      {
+        id: 'q3b',
+        type: 'single',
+        condition: (a) => a.q3 === 'მშობიარობის შემდგომი პერიოდი',
+        title: 'რამდენი ხანი გავიდა მშობიარობიდან?',
+        subtitle: 'ეს გვეხმარება ზუსტად განვსაზღვროთ თმის აღდგენის ფაზა.',
+        options: [
+          { value: '3 თვემდე', label: '3 თვემდე' },
+          { value: '3-6 თვე', label: '3–6 თვე' },
+          { value: '6-12 თვე', label: '6–12 თვე' },
+          { value: '1 წელზე მეტი', label: '1 წელზე მეტი' }
+        ]
+      },
+      {
+        id: 'q4',
+        type: 'single',
+        title: 'როგორია შენი სტრესის დონე ბოლო 3–6 თვეში?',
+        subtitle: 'სტრესის გავლენა თმაზე ხშირად რამდენიმე თვის დაგვიანებით ჩანს.',
+        options: [
+          { value: 'დაბალი', label: 'დაბალი, მშვიდი რიტმი მაქვს' },
+          { value: 'საშუალო', label: 'საშუალო, პერიოდული დაძაბულობით' },
+          { value: 'მაღალი', label: 'მაღალი, ხშირი ნერვიულობა და დატვირთვა' },
+          { value: 'ქრონიკული', label: 'მუდმივი გადაღლა და გამოფიტვა' }
+        ]
+      },
+      {
+        id: 'q5',
+        type: 'single',
+        title: 'როგორ გძინავს ბოლო პერიოდში?',
+        subtitle: 'თმის ძირის უჯრედების აღდგენა ღრმა ძილის ფაზაში ხდება.',
+        options: [
+          { value: 'კარგი', label: 'ღრმად და საკმარისად მძინავს' },
+          { value: 'ჩაძინება მიჭირს', label: 'ზოგჯერ მიჭირს ჩაძინება' },
+          { value: 'ღამით გამოღვიძება', label: 'ღამით ხშირად მეღვიძება' },
+          { value: 'გამოუძინებელი', label: 'ქრონიკულად გამოუძინებელი ვარ' }
+        ]
+      },
+      {
+        id: 'q6',
+        type: 'single',
+        title: 'როგორია შენი ენერგიის დონე დღის განმავლობაში?',
+        subtitle: 'ენერგიის დეფიციტი პირველ რიგში თმის ზრდის ტემპზე აისახება.',
+        options: [
+          { value: 'მაღალი', label: 'სტაბილურად მაღალი ენერგია მაქვს' },
+          { value: 'შუადღის ვარდნა', label: 'შუადღისთვის ძალა მეცლება' },
+          { value: 'დაბალი', label: 'დილიდანვე დაღლილი ვიღვიძებ' }
+        ]
+      },
+      {
+        id: 'q7',
+        type: 'single',
+        title: 'როგორია შენი კვება და ცილის მიღება?',
+        subtitle: 'თმის ღერის 85%-ზე მეტი ცილისგან შედგება.',
+        options: [
+          { value: 'დაბალანსებული', label: 'დაბალანსებული და რეგულარული' },
+          { value: 'არარეგულარული', label: 'არარეგულარული, ხშირად გამომრჩება კვება' },
+          { value: 'დიეტა', label: 'დიეტაზე ვარ ან ბოლო 6 თვეში წონაში დავიკელი' }
+        ]
+      },
+      {
+        id: 'interstitial1',
+        type: 'interstitial',
+        badge: 'იცოდი, რომ?',
+        headline: 'ორგანიზმისთვის თმა პრიორიტეტული არ არის.',
+        body: [
+          'თმის ძირს ზრდისთვის ძალიან ბევრი ენერგია და ცილა სჭირდება. როცა დაღლილი ხარ, ცუდად გძინავს, სტრესში ხარ ან ჰორმონები იცვლება, სხეული მთელ რესურსს სასიცოცხლო ორგანოებს უტოვებს.',
+          'თმას კვება პირველს უწყდება. ამ ჩუმ ცვლილებას კი სარკეში მხოლოდ თვეების შემდეგ ამჩნევ.'
+        ]
+      },
+      {
+        id: 'q8',
+        type: 'single',
+        title: 'რა ცვლილებას ამჩნევ თმაზე ყველაზე მეტად?',
+        subtitle: 'აირჩიე ის, რაც ახლა ყველაზე მეტად გაწუხებს.',
+        options: [
+          { value: 'ცვენა', label: 'თმა უფრო მეტად მცვივა დაბანისას ან დავარცხნისას' },
+          { value: 'შეთხელება', label: 'თმა თანდათან გათხელდა და მოცულობა დაკარგა' },
+          { value: 'მტვრევადობა', label: 'ღერები მშრალია და სიგრძეში ტყდება' },
+          { value: 'პრევენცია', label: 'მკვეთრი პრობლემა არ მაქვს, სისქის შენარჩუნება მსურს' }
+        ]
+      },
+      {
+        id: 'q9',
+        type: 'multi',
+        maxSelect: 5,
+        title: 'სად ამჩნევ ყველაზე დიდ ცვლილებას?',
+        subtitle: 'შეგიძლია მონიშნო რამდენიმე ზონა.',
+        options: [
+          { value: 'გაყოფის ხაზზე', label: 'გაყოფის ხაზზე' },
+          { value: 'შუბლის ხაზსა და საფეთქლებზე', label: 'შუბლის ხაზსა და საფეთქლებზე' },
+          { value: 'თხემის ზონაში', label: 'თხემის (ზედა) ზონაში' },
+          { value: 'მთელ სიგრძესა და ბოლოებზე', label: 'მთელ სიგრძესა და ბოლოებზე' },
+          { value: 'თანაბრად მთელ თავზე', label: 'თანაბრად მთელ თავზე' }
+        ]
+      },
+      {
+        id: 'q10',
+        type: 'single',
+        title: 'როგორია შენი თავის კანის მდგომარეობა?',
+        subtitle: 'თავის კანი თმის ძირის მთავარი გარემოა.',
+        options: [
+          { value: 'ნორმალური', label: 'ნორმალური და კომფორტული' },
+          { value: 'მშრალი', label: 'მშრალი და დაჭიმული' },
+          { value: 'ცხიმიანი', label: 'ცხიმიანი, მალე იბინძურება' },
+          { value: 'მგრძნობიარე', label: 'მგრძნობიარე ან გაღიზიანებული' }
+        ]
+      },
+      {
+        id: 'q11',
+        type: 'single',
+        title: 'რამდენად ხშირად იყენებ თერმულ ხელსაწყოებს ან ღებვას?',
+        subtitle: 'ფენი, უთო და ქიმიური საღებავი ღერის ზედაპირს ასუსტებს.',
+        options: [
+          { value: 'იშვიათად', label: 'თითქმის არ ვიყენებ' },
+          { value: 'ზომიერად', label: 'კვირაში 1–2-ჯერ ან პერიოდული ღებვა' },
+          { value: 'ხშირად', label: 'თითქმის ყოველდღე ან ხშირი გაღიავება' }
+        ]
+      },
+      {
+        id: 'interstitial2',
+        type: 'interstitial',
+        badge: 'იცოდი, რომ?',
+        headline: 'თმის სისქე კანის ქვეშ წყდება და არა ზედაპირზე.',
+        body: [
+          'ის თმა, რომელსაც ხელით ეხები, უკვე ჩამოყალიბებულია. ცოცხალი მხოლოდ ძირია, რომელიც კანის ქვეშ კოლაგენის რბილ ბალიშზე ზის.',
+          'როცა ეს ბალიში თხელდება, თმის ძირი ვიწროვდება. ვიწრო ძირიდან კი ყოველთვის წვრილი ღერი ამოდის. ამას ვერც ერთი ზეთი და ნიღაბი ვერ შეცვლის.'
+        ]
+      },
+      {
+        id: 'q12',
+        type: 'single',
+        title: 'რა სცადე აქამდე თმის გასაძლიერებლად?',
+        subtitle: 'შენი გამოცდილება გვეხმარება ზუსტი რეკომენდაციის მომზადებაში.',
+        options: [
+          { value: 'no_result', label: 'ვცადე შამპუნები, ზეთები ან ვიტამინები, მაგრამ შედეგი არ მქონდა' },
+          { value: 'using_now', label: 'ახლაც ვიყენებ სხვა საშუალებებს ან ნაწილობრივ მომწონს' },
+          { value: 'never_tried', label: 'ჯერ არაფერი მიცდია სერიოზულად' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. NAVIGATION & FLOW HELPERS
+    // =========================================================================
+    function getActiveSteps() {
+      return STEPS.filter(step => !step.condition || step.condition(state.answers));
+    }
+
+    function startQuiz() {
+      state.screen = 'quiz';
+      state.stepIndex = 0;
+      state.history = [];
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goBack() {
+      if (state.screen === 'quiz') {
+        if (state.stepIndex > 0) {
+          state.stepIndex--;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          state.screen = 'welcome';
+          render();
+        }
+      }
+    }
+
+    function goNext() {
+      const steps = getActiveSteps();
+      if (state.stepIndex < steps.length - 1) {
+        state.stepIndex++;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        startAnalyzing();
+      }
+    }
+
+    function selectSingle(stepId, value) {
+      state.answers[stepId] = value;
+      if (stepId === 'q3' && value !== 'მშობიარობის შემდგომი პერიოდი') {
+        state.answers.q3b = null;
+      }
+      render();
+      setTimeout(() => {
+        goNext();
+      }, 220);
+    }
+
+    function toggleMulti(stepId, value, maxSelect) {
+      const current = state.answers[stepId] || [];
+      const exists = current.includes(value);
+      if (exists) {
+        state.answers[stepId] = current.filter(v => v !== value);
+      } else {
+        if (current.length >= maxSelect) {
+          showToast(`შეგიძლია აირჩიო მაქსიმუმ ${maxSelect} ვარიანტი`);
+          return;
+        }
+        state.answers[stepId] = [...current, value];
+      }
+      render();
+    }
+
+    function restartQuiz() {
+      state.screen = 'welcome';
+      state.stepIndex = 0;
+      state.unlockedPaid = false;
+      state.activeResultView = 'free';
+      state.activePaidSubTab = 'analysis';
+      state.openFactorId = null;
+      state.consultationBooked = false;
+      state.bookedSlot = null;
+      state.answers = {
+        q1: [], q2: null, q3: null, q3b: null, q4: null, q5: null,
+        q6: null, q7: null, q8: null, q9: [], q10: null, q11: null, q12: null
+      };
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 3. ANALYZING SCREEN (4.35s Labor Illusion)
+    // =========================================================================
+    function startAnalyzing() {
+      state.screen = 'analyzing';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const bar = document.getElementById('analyze-bar');
+      const s1 = document.getElementById('analyze-step-1');
+      const s2 = document.getElementById('analyze-step-2');
+      const s3 = document.getElementById('analyze-step-3');
+
+      setTimeout(() => {
+        if (bar) bar.style.width = '36%';
+      }, 150);
+
+      setTimeout(() => {
+        markAnalyzeStepDone(s1);
+        if (bar) bar.style.width = '68%';
+      }, 1400);
+
+      setTimeout(() => {
+        markAnalyzeStepDone(s2);
+        if (bar) bar.style.width = '94%';
+      }, 2800);
+
+      setTimeout(() => {
+        markAnalyzeStepDone(s3);
+        if (bar) bar.style.width = '100%';
+      }, 3950);
+
+      setTimeout(() => {
+        state.screen = 'results';
+        state.activeResultView = 'free';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        animateResultVisuals();
+      }, 4350);
+    }
+
+    function markAnalyzeStepDone(el) {
+      if (!el) return;
+      el.classList.remove('opacity-50');
+      el.classList.add('opacity-100');
+      const icon = el.querySelector('.step-dot');
+      if (icon) {
+        icon.innerHTML = `<svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>`;
+        icon.className = 'step-dot w-5 h-5 rounded-full bg-status-green flex items-center justify-center shrink-0 transition-all';
+      }
+    }
+
+    // =========================================================================
+    // 4. SCORING & PERSONALIZATION ENGINE
+    // =========================================================================
+    function computeAnalysis() {
+      const a = state.answers;
+
+      let stressScore = 25;
+      if (a.q4 === 'საშუალო') stressScore += 25;
+      if (a.q4 === 'მაღალი') stressScore += 45;
+      if (a.q4 === 'ქრონიკული') stressScore += 60;
+      if (a.q5 === 'ჩაძინება მიჭირს') stressScore += 15;
+      if (a.q5 === 'ღამით გამოღვიძება') stressScore += 25;
+      if (a.q5 === 'გამოუძინებელი') stressScore += 30;
+      stressScore = Math.min(96, stressScore);
+
+      let energyScore = 22;
+      if (a.q6 === 'შუადღის ვარდნა') energyScore = 62;
+      if (a.q6 === 'დაბალი') energyScore = 88;
+
+      let hormoneScore = 25;
+      if (a.q3 === 'მშობიარობის შემდგომი პერიოდი') hormoneScore = 86;
+      else if (a.q3 === 'პერიმენოპაუზა ან მენოპაუზა') hormoneScore = 84;
+      else if (a.q3 === 'ორსულობა ან მისი დაგეგმვა') hormoneScore = 68;
+      else if (a.q2 === '45-54' || a.q2 === '55+') hormoneScore = 64;
+
+      let nutritionScore = 24;
+      if (a.q7 === 'არარეგულარული') nutritionScore = 64;
+      if (a.q7 === 'დიეტა') nutritionScore = 86;
+
+      let lifestyleScore = 24;
+      if (a.q10 === 'მშრალი' || a.q10 === 'მგრძნობიარე') lifestyleScore += 32;
+      if (a.q10 === 'ცხიმიანი') lifestyleScore += 22;
+      if (a.q11 === 'ზომიერად') lifestyleScore += 18;
+      if (a.q11 === 'ხშირად') lifestyleScore += 38;
+      lifestyleScore = Math.min(94, lifestyleScore);
+
+      let agingScore = 26;
+      if (a.q2 === '35-44') agingScore = 56;
+      if (a.q2 === '45-54' || a.q2 === '55+') agingScore = 78;
+      if (a.q8 === 'შეთხელება') agingScore = Math.max(agingScore, 76);
+      if (a.q8 === 'ცვენა') agingScore = Math.max(agingScore, 68);
+
+      const getStatus = (score) => {
+        if (score >= 70) return { label: 'მაღალი გავლენა', key: 'high', color: 'text-status-red', bg: 'bg-status-redBg', bar: 'bg-status-red' };
+        if (score >= 45) return { label: 'საშუალო გავლენა', key: 'mid', color: 'text-status-amber', bg: 'bg-status-amberBg', bar: 'bg-status-amber' };
+        return { label: 'სტაბილური', key: 'low', color: 'text-status-green', bg: 'bg-status-greenBg', bar: 'bg-status-green' };
+      };
+
+      const factors = [
+        {
+          id: 'stress',
+          name: 'სტრესი და ძილი',
+          score: stressScore,
+          status: getStatus(stressScore),
+          desc: stressScore >= 70
+            ? 'მაღალი სტრესი და წყვეტილი ძილი ზრდის სტრესის ჰორმონს. ამ დროს თმის ძირი ნაადრევად გადადის დასვენების ფაზაში.'
+            : stressScore >= 45
+            ? 'პერიოდული დაძაბულობა და არასრულფასოვანი ძილი ანელებს ღამის აღდგენის პროცესს.'
+            : 'სტრესისა და ძილის ბალანსი ამ ეტაპზე თმისთვის ხელსაყრელ ფონს ქმნის.'
+        },
+        {
+          id: 'energy',
+          name: 'ენერგია და შინაგანი რესურსი',
+          score: energyScore,
+          status: getStatus(energyScore),
+          desc: energyScore >= 70
+            ? 'დაბალი ენერგია მიუთითებს, რომ უჯრედული განახლებისთვის სხეულს რესურსი არ ჰყოფნის. თმის ბოლქვში გაყოფა ნელდება.'
+            : energyScore >= 45
+            ? 'დღის განმავლობაში ენერგიის ვარდნა აჩვენებს, რომ ორგანიზმს შინაგანი მხარდაჭერა სჭირდება.'
+            : 'ენერგიის დონე სტაბილურია, რაც თმის ზრდისთვის კარგი საფუძველია.'
+        },
+        {
+          id: 'hormones',
+          name: 'ჰორმონალური ფონი',
+          score: hormoneScore,
+          status: getStatus(hormoneScore),
+          desc: hormoneScore >= 70
+            ? 'ცხოვრების ამ ეტაპზე ჰორმონალური რყევები პირდაპირ მოქმედებს თმის ძირის მგრძნობელობასა და ზრდის ხანგრძლივობაზე.'
+            : hormoneScore >= 45
+            ? 'ჰორმონალური ბალანსი მოითხოვს ყურადღებას, რათა ახალი ღერები არ დაწვრილდეს.'
+            : 'ჰორმონალური ფონი ამ ეტაპზე მკვეთრ ზეწოლას არ ახდენს.'
+        },
+        {
+          id: 'nutrition',
+          name: 'კვება და ცილის მარაგი',
+          score: nutritionScore,
+          status: getStatus(nutritionScore),
+          desc: nutritionScore >= 70
+            ? 'წონის კლება ან მკაცრი დიეტა მკვეთრად ამცირებს ცილისა და მიკროელემენტების ნაკადს თმის ძირისკენ.'
+            : nutritionScore >= 45
+            ? 'არარეგულარული კვების გამო თმა ყოველდღიურად ვერ იღებს საკმარის საშენ მასალას.'
+            : 'კვების რეჟიმი დაბალანსებულია და კარგ ბაზას ქმნის.'
+        },
+        {
+          id: 'lifestyle',
+          name: 'თავის კანი და გარეგანი მოვლა',
+          score: lifestyleScore,
+          status: getStatus(lifestyleScore),
+          desc: lifestyleScore >= 70
+            ? 'გამომშრალი თავის კანი და ხშირი თერმული დამუშავება აზიანებს როგორც კანის ბარიერს, ისე ღერის სიმტკიცეს.'
+            : lifestyleScore >= 45
+            ? 'თავის კანის მდგომარეობა და მოვლის ჩვევები ზომიერ დატვირთვას ქმნის თმაზე.'
+            : 'თავის კანი და გარეგანი მოვლა კარგ ბალანსშია.'
+        },
+        {
+          id: 'aging',
+          name: 'ძირის სიმკვრივე და განახლება',
+          score: agingScore,
+          status: getStatus(agingScore),
+          desc: agingScore >= 70
+            ? 'თმის ძირის ირგვლივ საყრდენი ქსოვილი დასუსტებულია, რის გამოც ახალი ღერები უფრო ნელა და წვრილად ამოდის.'
+            : agingScore >= 45
+            ? 'ასაკობრივი ცვლილებების ფონზე კოლაგენის მარაგი თანდათან მცირდება და პროფილაქტიკური გაძლიერება საჭიროა.'
+            : 'ძირების განახლების პოტენციალი მაღალია და მარტივად შენარჩუნებადია.'
+        }
+      ];
+
+      const sortedFactors = [...factors].sort((x, y) => y.score - x.score);
+      const needsSupportCount = factors.filter(f => f.score >= 45).length;
+
+      let profile = {
+        key: 'stress_shedding',
+        title: 'სტრესით და გამოფიტვით გამოწვეული დასუსტება',
+        lossType: 'ძირიდან ცვენა და შინაგანი რესურსის კლება',
+        summary: 'შენი პასუხები აჩვენებს, რომ თმის ძირი ახლა ენერგიისა და აღდგენის დეფიციტს განიცდის. სწორი შინაგანი მხარდაჭერით ამ პროცესის შემობრუნება სრულიად შესაძლებელია.',
+        futureNoAction: {
+          d30: 'თმის ცვენა დაბანისას და დავარცხნისას კვლავ გაგრძელდება.',
+          d60: 'გაყოფის ხაზი და საფეთქლები ვიზუალურად უფრო მეტად გამოჩნდება.',
+          d90: 'ახალი ღერები უფრო ნელა და წვრილად ამოვა, რაც მოცულობას შეამცირებს.'
+        },
+        futureWithSupport: {
+          d30: 'თავის კანის მდგომარეობა დამშვიდდება და ყოველდღიური ცვენა შემცირებას დაიწყებს.',
+          d60: 'დასუსტებული ძირები გააქტიურდება და ახალი, უფრო მტკიცე ღერები გამოჩნდება.',
+          d90: 'თმა შესამჩნევად უფრო სავსე, მკვრივი და ელასტიკური გახდება.'
+        }
+      };
+
+      if (a.q3 === 'მშობიარობის შემდგომი პერიოდი') {
+        profile = {
+          key: 'postpartum',
+          title: 'მშობიარობის შემდგომი ჰორმონალური ცვლილება',
+          lossType: 'ძირიდან აქტიური ცვენა და რესურსების გამოფიტვა',
+          summary: 'მშობიარობის შემდეგ ესტროგენის მკვეთრი კლება და უძილობა თმას ერთდროულად გადაჰყავს ცვენის ფაზაში. ძირები ცოცხალია და სწორი კვებით სწრაფად აღდგება.',
+          futureNoAction: {
+            d30: 'საფეთქლებთან და დაბანისას თმის კარგვა კვლავ აქტიური დარჩება.',
+            d60: 'გადაღლილობის ფონზე ახალი ღერების ამოსვლა შენელდება.',
+            d90: 'მოცულობის აღდგენა თვეობით გაიწელება და თმა უფრო თხელი დარჩება.'
+          },
+          futureWithSupport: {
+            d30: 'აქტიური ცვენა თანდათან დასტაბილურდება და ძირი დამატებით საშენ მასალას მიიღებს.',
+            d60: 'შუბლისა და საფეთქლების ზონაში ახალი თმის ზრდა გაძლიერდება.',
+            d90: 'თმის სიმკვრივე და ჯანსაღი ბზინვარება ეტაპობრივად დაგიბრუნდება.'
+          }
+        };
+      } else if (a.q3 === 'პერიმენოპაუზა ან მენოპაუზა') {
+        profile = {
+          key: 'menopause',
+          title: 'ჰორმონალური ფონის და სისქის შემცირება',
+          lossType: 'ღერის თანდათანობითი დაწვრილება',
+          summary: 'ჰორმონალური ცვლილებების ფონზე თმის ზრდის ფაზა მოკლდება, ხოლო ძირის საყრდენი ბალიში თხელდება. აქ მთავარი მიზანი თითოეული ღერის სისქის დაბრუნებაა.',
+          futureNoAction: {
+            d30: 'თმა უფრო მშრალი და ნაკლებად მოცულობითი დარჩება.',
+            d60: 'გაყოფის ხაზი და თხემის ზონა უფრო შესამჩნევად გაფართოვდება.',
+            d90: 'ყოველი ახალი ციკლის ღერი წინაზე ოდნავ წვრილი ამოვა.'
+          },
+          futureWithSupport: {
+            d30: 'თავის კანის კომფორტი და თმის ელასტიკურობა გაუმჯობესდება.',
+            d60: 'თმის ძირები უფრო მყარ საყრდენს მიიღებს და ცვენა შემცირდება.',
+            d90: 'ღერები უფრო მკვრივი გახდება და ვარცხნილობას მოცულობა დაუბრუნდება.'
+          }
+        };
+      } else if (a.q8 === 'მტვრევადობა') {
+        profile = {
+          key: 'breakage',
+          title: 'ღერის სიმშრალე და სიგრძეში გადატეხვა',
+          lossType: 'შუაში გადატეხვა და სტრუქტურული დასუსტება',
+          summary: 'შენს შემთხვევაში თმა იზრდება, მაგრამ ბოლოებსა და სიგრძეში ტყდება. ეს ხდება მაშინ, როცა ახალი ღერი თავიდანვე სუსტი სტრუქტურით ყალიბდება და გარეგან დატვირთვას ვერ უძლებს.',
+          futureNoAction: {
+            d30: 'ბოლოების გაყოფა და სიმშრალე კვლავ შეგიშლის ხელს სიგრძის გაზრდაში.',
+            d60: 'თმის ბოლოები კიდევ უფრო შეთხელდება და მოცულობას დაკარგავს.',
+            d90: 'თმა ერთსა და იმავე სიგრძეზე გაჩერდება და ელასტიკურობას დაკარგავს.'
+          },
+          futureWithSupport: {
+            d30: 'თმის სიმშრალე შემცირდება და დავარცხნისას ნაკლები ღერი გატყდება.',
+            d60: 'ძირიდან წამოსული ახალი თმა უფრო მტკიცე და გლუვი იქნება.',
+            d90: 'შეძლებ სიგრძის შენარჩუნებას და ბზინვარების დაბრუნებას.'
+          }
+        };
+      } else if (a.q8 === 'პრევენცია') {
+        profile = {
+          key: 'prevention',
+          title: 'ახალგაზრდული თმისა და სისქის დაცვა',
+          lossType: 'პროფილაქტიკური მხარდაჭერა',
+          summary: 'ამ ეტაპზე მკვეთრი ცვენა არ გაქვს, თუმცა ყოველდღიური დატვირთვა და ასაკობრივი ცვლილებები თმის სიმკვრივეზე ჩუმად მოქმედებს. ახლა საუკეთესო დროა ძირის რესურსის შესანარჩუნებლად.',
+          futureNoAction: {
+            d30: 'გარეგნულად მკვეთრი ცვლილება ჯერ არ გამოჩნდება.',
+            d60: 'დაგროვილი გადაღლა და მცირე დეფიციტები თმის ბზინვარებას შეამცირებს.',
+            d90: 'სტრესის ან სეზონური ცვლილებისას თმა ბევრად უფრო მგრძნობიარე გახდება.'
+          },
+          futureWithSupport: {
+            d30: 'თმა შეინარჩუნებს სირბილეს, ელასტიკურობას და ჯანსაღ იერს.',
+            d60: 'ზრდის ტემპი დაჩქარდება და სეზონური ცვენის რისკი შემცირდება.',
+            d90: 'თმის სისქე და ახალგაზრდული სიმკვრივე მყარად იქნება დაცული.'
+          }
+        };
+      }
+
+      return { factors, sortedFactors, needsSupportCount, profile };
+    }
+
+    function buildBodySignals() {
+      const a = state.answers;
+      const signals = [];
+
+      if (a.q6 === 'დაბალი' || a.q6 === 'შუადღის ვარდნა') {
+        signals.push({
+          title: 'დაბალი ენერგია დღის განმავლობაში',
+          freeText: 'ენერგიის კლებისას თმის ბოლქვში უჯრედების გაყოფა ნელდება. ამის გამო ახალი ღერები უფრო ნელა, სუსტი და წვრილი ამოდის.',
+          paidIngredient: 'ვიტამინი D3 და B5 (პანთოტენის მჟავა)',
+          paidText: 'დაბალი ენერგია და შენელებული ზრდა პირდაპირ უკავშირდება D3-ისა და B5-ის მარაგებს, რომლებიც უჯრედულ ენერგიასა და ბოლქვის აქტივობას მართავს.'
+        });
+      }
+
+      if (a.q5 === 'ღამით გამოღვიძება' || a.q5 === 'გამოუძინებელი' || a.q5 === 'ჩაძინება მიჭირს') {
+        signals.push({
+          title: 'წყვეტილი ან არასაკმარისი ძილი',
+          freeText: 'ირღვევა ძილის ჰორმონის ბალანსი და იმატებს სტრესის ჰორმონი. სწორედ ღრმა ძილის ფაზაში ხდება ქსოვილების აღდგენა. წყვეტილი ძილი ამ პროცესს აჩერებს.',
+          paidIngredient: 'L-თეანინი',
+          paidText: 'L-თეანინი ეხმარება ნერვულ სისტემას დამშვიდებაში, ამცირებს სტრესის ფონს და ხელს უწყობს ღამის აღდგენის ფაზას.'
+        });
+      }
+
+      if (a.q10 === 'მშრალი' || a.q10 === 'მგრძნობიარე') {
+        signals.push({
+          title: 'თავის კანის სიმშრალე და დაჭიმულობა',
+          freeText: 'გამომშრალ და დაჭიმულ კანში მიკროცირკულაცია უარესდება. ამის გამო თმის ბოლქვს საკვები ნივთიერებების მიწოდება ეზღუდება.',
+          paidIngredient: 'ჰიალურონის მჟავა და ნანო-კოლაგენი',
+          paidText: 'ჰიალურონი და დაბალმოლეკულური ნანო-კოლაგენი აღადგენს კანის ღრმა დატენიანებას და აუმჯობესებს თმის ძირის გარემოს.'
+        });
+      }
+
+      if (a.q4 === 'მაღალი' || a.q4 === 'ქრონიკული') {
+        signals.push({
+          title: 'მაღალი სტრესის ფონი',
+          freeText: 'ხანგრძლივი დაძაბულობა ავიწროებს თავის კანის წვრილ სისხლძარღვებს. თმის ძირები ნაადრევად წყვეტს ზრდას და ცვენის ფაზაში გადადის.',
+          paidIngredient: 'L-თეანინი და B ჯგუფის მხარდაჭერა',
+          paidText: 'სტრესით გამოწვეული სპაზმის შესამცირებლად აუცილებელია ნერვული სისტემის დამშვიდება და ბოლქვის მიკროკვების გაძლიერება.'
+        });
+      }
+
+      if (a.q7 === 'დიეტა' || a.q7 === 'არარეგულარული') {
+        signals.push({
+          title: 'ცილისა და კვების დეფიციტი',
+          freeText: 'როცა კვება არარეგულარულია ან კალორიები მკვეთრად იკლებს, თმის ღერის ასაშენებლად საჭირო მასალა აღარ რჩება. ღერები თხელდება და ადვილად ტყდება.',
+          paidIngredient: 'ნანო-კოლაგენი, კერატინი და თუთია',
+          paidText: 'კოლაგენის პეპტიდები, ბიოაქტიური კერატინი და თუთია პირდაპირ ავსებს თმის ღერის მთავარ საშენ სტრუქტურას.'
+        });
+      }
+
+      if (signals.length === 0) {
+        signals.push({
+          title: 'ყოველდღიური დატვირთვა და სიმკვრივის დაცვა',
+          freeText: 'მაშინაც კი, როცა მკვეთრი ჩივილი არ გაქვს, გარემო ფაქტორები და ასაკობრივი ცვლილებები თმის ძირის რესურსს ნელ-ნელა ამცირებს.',
+          paidIngredient: 'ნანო-კოლაგენი, კერატინი და ბიოტინი',
+          paidText: 'ეს კომბინაცია ინარჩუნებს ძირის სიმკვრივეს და იცავს თმას ნაადრევი დათხელებისგან.'
+        });
+      }
+
+      return signals.slice(0, 3);
+    }
+
+    function buildQuickTips() {
+      const a = state.answers;
+      const tips = [];
+
+      if (a.q5 === 'ღამით გამოღვიძება' || a.q5 === 'გამოუძინებელი' || a.q4 === 'მაღალი' || a.q4 === 'ქრონიკული') {
+        tips.push({
+          title: 'დაძინებამდე 45 წუთით ადრე ეკრანების გამორთვა',
+          desc: 'ეს მარტივი ნაბიჯი ამცირებს საღამოს სტრესის ჰორმონს და ეხმარება ორგანიზმს ღრმა აღდგენის ფაზაში გადასვლაში.'
+        });
+      }
+
+      if (a.q7 === 'დიეტა' || a.q7 === 'არარეგულარული') {
+        tips.push({
+          title: 'ცილით დაწყებული საუზმე ყოველ დილით',
+          desc: 'დილით 20–25 გრამი ცილის მიღება ასტაბილურებს ენერგიას და თმის ძირს აძლევს სიგნალს, რომ რესურსი საკმარისია.'
+        });
+      } else {
+        tips.push({
+          title: 'თავის კანის 3-წუთიანი რბილი მასაჟი დაბანამდე',
+          desc: 'თითების ბალიშებით ნაზი წრიული მოძრაობა აუმჯობესებს სისხლის მიმოქცევას და ათბობს თავის კანს.'
+        });
+      }
+
+      if (a.q11 === 'ხშირად' || a.q8 === 'მტვრევადობა') {
+        tips.push({
+          title: 'სველი თმის ფრთხილი გამშრალება',
+          desc: 'სველი თმა ყველაზე ადვილად ტყდება. პირსახოცით ხახუნის ნაცვლად ნაზად შეიმშრალე და თერმოდაცვა გამოიყენე.'
+        });
+      } else {
+        tips.push({
+          title: 'თბილი და არა ცხელი წყლით დაბანა',
+          desc: 'ზედმეტად ცხელი წყალი აშრობს თავის კანს და ასუსტებს ბუნებრივ დამცავ ბარიერს.'
+        });
+      }
+
+      return tips.slice(0, 3);
+    }
+
+    function buildExperienceBlock(analysis) {
+      const exp = state.answers.q12;
+      if (exp === 'no_result') {
+        return {
+          title: 'რატომ არ მოგცა შედეგი წინა საშუალებებმა',
+          text: `შენი პასუხების მიხედვით მთავარი მიზეზი შინაგან ფაქტორებშია (${analysis.sortedFactors[0].name.toLowerCase()}). გარეგანი შამპუნები და ზეთები მხოლოდ ზედაპირზე მოქმედებს. ჩვეულებრივი დანამატების დიდი მოლეკულები კი ხშირად სრულად ვერ აღწევს თმის ბოლქვამდე. სწორედ ამიტომ გჭირდება მაღალი ათვისების, ნანო-ფორმულის კომპლექსური მხარდაჭერა.`
+        };
+      }
+      if (exp === 'using_now') {
+        return {
+          title: 'რით განსხვავდება THAMRA DA-1 იმისგან, რასაც ახლა იყენებ',
+          text: 'უმეტესობა სტანდარტული საშუალებებისა მხოლოდ ერთ მიმართულებაზე მუშაობს. THAMRA Nano-Collagen Hair Active DA-1 აერთიანებს დაბალმოლეკულურ ნანო-კოლაგენს, კერატინს, ჰიალურონს, L-თეანინს და მთავარ ვიტამინებს ერთ ყოველდღიურ დოზაში, რათა ერთდროულად დაუჭიროს მხარი როგორც ძირის საყრდენს, ისე ზრდის ციკლს.'
+        };
+      }
+      return {
+        title: 'რატომ ჯობს სწორი ნაბიჯით დაწყება ახლავე',
+        text: 'თმის ცვლილება ყოველთვის რამდენიმე თვით ადრე იწყება, ვიდრე სარკეში გამოჩნდება. როცა თავიდანვე სწორ, კომპლექსურ შინაგან მხარდაჭერას ირჩევ, თავიდან იცილებ თვეობით ექსპერიმენტებს და ძირებს დროულად უბრუნებ საჭირო რესურსს.'
+      };
+    }
+
+    // =========================================================================
+    // 5. RENDERING ENGINE
+    // =========================================================================
+    function render() {
+      const root = document.getElementById('app-root');
+      const backBtn = document.getElementById('header-back-btn');
+      const spacer = document.getElementById('header-spacer');
+      const stepLabel = document.getElementById('header-step-label');
+      const progressTrack = document.getElementById('progress-track');
+      const progressFill = document.getElementById('progress-fill');
+      const stickyFooter = document.getElementById('sticky-footer');
+      const stickyBtn = document.getElementById('sticky-cta-btn');
+
+      stickyFooter.classList.add('hidden');
+
+      if (state.screen === 'welcome') {
+        backBtn.classList.add('hidden');
+        backBtn.classList.remove('flex');
+        spacer.classList.remove('hidden');
+        stepLabel.textContent = '';
+        progressTrack.classList.add('hidden');
+        root.innerHTML = renderWelcome();
+        return;
+      }
+
+      if (state.screen === 'quiz') {
+        const steps = getActiveSteps();
+        const step = steps[state.stepIndex];
+        const pct = Math.round(((state.stepIndex + 1) / steps.length) * 100);
+
+        backBtn.classList.remove('hidden');
+        backBtn.classList.add('flex');
+        spacer.classList.add('hidden');
+        stepLabel.textContent = `${state.stepIndex + 1} / ${steps.length}`;
+        progressTrack.classList.remove('hidden');
+        progressFill.style.width = `${pct}%`;
+
+        root.innerHTML = renderQuizStep(step);
+
+        if (step.type === 'multi') {
+          const selectedCount = (state.answers[step.id] || []).length;
+          stickyFooter.classList.remove('hidden');
+          stickyBtn.disabled = selectedCount === 0;
+          stickyBtn.textContent = selectedCount > 0 ? `გაგრძელება (${selectedCount})` : 'აირჩიე მინიმუმ 1 ვარიანტი';
+          stickyBtn.onclick = goNext;
+        } else if (step.type === 'interstitial') {
+          stickyFooter.classList.remove('hidden');
+          stickyBtn.disabled = false;
+          stickyBtn.textContent = 'გაგრძელება';
+          stickyBtn.onclick = goNext;
+        }
+        return;
+      }
+
+      if (state.screen === 'analyzing') {
+        backBtn.classList.add('hidden');
+        backBtn.classList.remove('flex');
+        spacer.classList.remove('hidden');
+        stepLabel.textContent = '';
+        progressTrack.classList.add('hidden');
+        root.innerHTML = renderAnalyzing();
+        return;
+      }
+
+      if (state.screen === 'results') {
+        backBtn.classList.add('hidden');
+        backBtn.classList.remove('flex');
+        spacer.classList.remove('hidden');
+        stepLabel.textContent = '';
+        progressTrack.classList.add('hidden');
+        root.innerHTML = renderResultsContainer(); if(document.getElementById("booking")) loadBooking();
+        return;
+      }
+    }
+
+    function renderWelcome() {
+      return `
+        <div class="fade-in pt-4 pb-8">
+          <div class="intro bg-white rounded-3xl p-7 sm:p-8 shadow-soft border border-burgundy-border/80 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blush text-burgundy text-xs font-medium mb-6">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>დაახლოებით 2 წუთი</span>
+            </div>
+
+            <h1 class="font-serif text-[26px] sm:text-[30px] font-semibold text-burgundy-deep leading-snug mb-4">
+              გაიგე, რა სჭირდება შენს თმას სინამდვილეში
+            </h1>
+
+            <p class="text-[14px] text-burgundy-soft leading-relaxed mb-7">
+              შეაფასე 6 მთავარი შინაგანი და გარეგანი ფაქტორი, რომლებიც თმის სისქეზე, ზრდის ტემპსა და ცვენაზე მოქმედებს. მიიღე პერსონალური შეფასება.
+            </p>
+
+            <button type="button" onclick="startQuiz()" class="w-full py-4 px-6 rounded-2xl bg-burgundy hover:bg-burgundy-deep text-white font-semibold text-[15px] shadow-soft transition-all active:scale-[0.985]">
+              დაიწყე შეფასება
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuizStep(step) {
+      if (step.type === 'interstitial') {
+        return `
+          <div class="fade-in pt-4">
+            <div class="bg-burgundy text-cream rounded-3xl p-7 sm:p-8 shadow-soft border border-roseaccent/25">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 text-cta-gold text-xs font-semibold tracking-wide mb-5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+                </svg>
+                <span>${step.badge}</span>
+              </div>
+
+              <h2 class="font-serif text-2xl font-semibold text-white leading-snug mb-4">
+                ${step.headline}
+              </h2>
+
+              <div class="space-y-3.5 text-[14px] text-cream/90 leading-relaxed">
+                ${step.body.map(p => `<p>${p}</p>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const isMulti = step.type === 'multi';
+      const selected = state.answers[step.id];
+
+      return `
+        <div class="fade-in pt-1">
+          <h2 class="font-serif text-[22px] sm:text-2xl font-semibold text-burgundy-deep leading-snug mb-2">
+            ${step.title}
+          </h2>
+          <p class="text-[13px] text-burgundy-soft leading-relaxed mb-6">
+            ${step.subtitle}
+          </p>
+
+          <div class="space-y-3">
+            ${step.options.map(opt => {
+              const isSelected = isMulti
+                ? (selected || []).includes(opt.value)
+                : selected === opt.value;
+
+              const clickAttr = isMulti
+                ? `toggleMulti('${step.id}', '${opt.value}', ${step.maxSelect || 5})`
+                : `selectSingle('${step.id}', '${opt.value}')`;
+
+              return `
+                <button type="button" onclick="${clickAttr}" class="w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between gap-3.5 active:scale-[0.99] ${
+                  isSelected
+                    ? 'bg-blush/85 border-burgundy shadow-card'
+                    : 'bg-white border-burgundy-border/80 hover:border-burgundy/40 hover:bg-white'
+                }">
+                  <div class="flex items-center gap-3.5">
+                    ${opt.icon ? `
+                      <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                        isSelected ? 'bg-burgundy text-white' : 'bg-cream text-burgundy'
+                      }">
+                        ${opt.icon}
+                      </div>
+                    ` : ''}
+                    <span class="text-[14px] font-medium leading-snug ${isSelected ? 'text-burgundy-deep font-semibold' : 'text-burgundy-deep'}">
+                      ${opt.label}
+                    </span>
+                  </div>
+
+                  <div class="w-5 h-5 rounded-${isMulti ? 'md' : 'full'} border-2 flex items-center justify-center shrink-0 transition-all ${
+                    isSelected ? 'border-burgundy bg-burgundy' : 'border-burgundy-border'
+                  }">
+                    ${isSelected ? `<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>` : ''}
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAnalyzing() {
+      return `
+        <div class="fade-in pt-12 text-center">
+          <div class="bg-white rounded-3xl p-8 shadow-soft border border-burgundy-border/80">
+            <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-blush flex items-center justify-center text-burgundy">
+              <svg class="w-7 h-7 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                <path class="opacity-85" fill="currentColor" d="M4 12a8 8 0 018-8v3.5A4.5 4.5 0 007.5 12H4z"></path>
+              </svg>
+            </div>
+
+            <h2 class="font-serif text-xl font-semibold text-burgundy-deep mb-2">
+              ვაანალიზებთ შენს პასუხებს
+            </h2>
+            <p class="text-xs text-burgundy-soft mb-6">
+              ვამზადებთ შენს პერსონალურ შეფასებას...
+            </p>
+
+            <div class="w-full h-2 bg-blush rounded-full overflow-hidden mb-6">
+              <div id="analyze-bar" class="h-full bg-burgundy rounded-full transition-all duration-1000 ease-out" style="width: 8%"></div>
+            </div>
+
+            <div class="space-y-3 text-left max-w-xs mx-auto">
+              <div id="analyze-step-1" class="flex items-center gap-3 opacity-50 transition-opacity duration-300">
+                <div class="step-dot w-5 h-5 rounded-full border-2 border-burgundy-border shrink-0"></div>
+                <span class="text-[13px] font-medium text-burgundy-deep">6 მთავარი ფაქტორის შეფასება</span>
+              </div>
+              <div id="analyze-step-2" class="flex items-center gap-3 opacity-50 transition-opacity duration-300">
+                <div class="step-dot w-5 h-5 rounded-full border-2 border-burgundy-border shrink-0"></div>
+                <span class="text-[13px] font-medium text-burgundy-deep">სხეულის სიგნალების დაკავშირება</span>
+              </div>
+              <div id="analyze-step-3" class="flex items-center gap-3 opacity-50 transition-opacity duration-300">
+                <div class="step-dot w-5 h-5 rounded-full border-2 border-burgundy-border shrink-0"></div>
+                <span class="text-[13px] font-medium text-burgundy-deep">პერსონალური რეკომენდაციების მომზადება</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderResultsContainer() {
+      const analysis = computeAnalysis();
+      const unlockedSwitcher = state.unlockedPaid ? `
+        <section class="report-head">
+          <small>THAMRA &nbsp; / &nbsp; პირადი ანგარიში</small>
+          <h1>შენი თმის შეფასება</h1>
+          <p>ვიდეოკონსულტაცია შედის გადახდილ თანხაში.</p>
+          <button onclick="state.activeResultView='paid';setPaidSubTab('expert');document.getElementById('booking')?.parentElement.scrollIntoView({block:'start'})">აირჩიე შეხვედრის დრო <span>↗</span></button>
+        </section>
+        <div class="bg-blush/80 p-1.5 rounded-2xl grid grid-cols-2 gap-1.5 mb-5 border border-burgundy-border/70">
+          <button type="button" onclick="switchResultView('free')" class="py-2.5 px-3 rounded-xl text-xs font-semibold transition-all ${
+            state.activeResultView === 'free' ? 'bg-white text-burgundy-deep shadow-sm' : 'text-burgundy-soft hover:text-burgundy-deep'
+          }">შეჯამება</button>
+          <button type="button" onclick="switchResultView('paid')" class="py-2.5 px-3 rounded-xl text-xs font-semibold transition-all ${
+            state.activeResultView === 'paid' ? 'bg-burgundy text-white shadow-sm' : 'text-burgundy-soft hover:text-burgundy-deep'
+          }">სრული ანგარიში</button>
+        </div>
+      ` : '';
+
+      return `
+        <div class="fade-in">
+          ${unlockedSwitcher}
+          ${state.activeResultView === 'paid' && state.unlockedPaid
+            ? renderPaidReport(analysis)
+            : renderFreeReport(analysis)}
+        </div>
+      `;
+    }
+
+    function toggleFactor(id) {
+      state.openFactorId = state.openFactorId === id ? null : id;
+      render();
+      document.querySelectorAll('.score-bar-fill').forEach(el => {
+        el.style.width = el.dataset.target + '%';
+      });
+      const gauge = document.getElementById('hero-gauge-circle');
+      if (gauge) gauge.style.strokeDashoffset = gauge.dataset.target;
+    }
+
+    function animateResultVisuals() {
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          document.querySelectorAll('.score-bar-fill').forEach(el => {
+            el.style.width = el.dataset.target + '%';
+          });
+          const gauge = document.getElementById('hero-gauge-circle');
+          if (gauge) {
+            gauge.style.strokeDashoffset = gauge.dataset.target;
+          }
+        }, 120);
+      });
+    }
+
+    // =========================================================================
+    // 6. FREE REPORT (HOOK -> PROOF -> VALUE -> 90 ₾ CTA -> LOOP)
+    // =========================================================================
+    function renderFreeReport(analysis) {
+      const { sortedFactors, needsSupportCount, profile } = analysis;
+      const signals = buildBodySignals();
+      const quickTips = buildQuickTips();
+      const isPregnant = state.answers.q3 === 'ორსულობა ან მისი დაგეგმვა';
+      const isPostpartum = state.answers.q3 === 'მშობიარობის შემდგომი პერიოდი';
+
+      const circumference = 213.6;
+      const ratio = Math.max(0.16, needsSupportCount / 6);
+      const targetOffset = (circumference * (1 - ratio)).toFixed(1);
+
+      const factorFitMap = {
+        stress: 'სტრესისა და ძილის რეჟიმის გავლენა',
+        energy: 'შინაგანი ბალანსი და ენერგიის დონე',
+        hormones: 'ჰორმონალური ფონის გავლენა თმაზე',
+        nutrition: 'ცილისა და შინაგანი მარაგების შევსების საჭიროება',
+        lifestyle: 'თავის კანისა და ყოველდღიური მოვლის გავლენა',
+        aging: 'თმის ძირის სიმკვრივის შენარჩუნების საჭიროება'
+      };
+      const goalFitMap = {
+        'სწრაფი ზრდა': 'თმის ზრდის ტემპის დაჩქარების საჭიროება',
+        'სქელი და მოცულობითი': 'თმის სისქისა და მოცულობის დაბრუნების საჭიროება',
+        'გრძელი და ძლიერი': 'თმის სიმტკიცისა და სიგრძის შენარჩუნების საჭიროება',
+        'ბზინვარე და ელასტიკური': 'თმის ბზინვარებისა და ელასტიკურობის აღდგენა',
+        'ახალგაზრდული თმის შენარჩუნება': 'ახალგაზრდული თმისა და სიმკვრივის დაცვა'
+      };
+
+      const fitReasons = [];
+      sortedFactors.slice(0, 2).forEach(f => {
+        if (factorFitMap[f.id]) fitReasons.push(factorFitMap[f.id]);
+      });
+      if (state.answers.q1 && state.answers.q1[0] && goalFitMap[state.answers.q1[0]]) {
+        fitReasons.push(goalFitMap[state.answers.q1[0]]);
+      }
+      if (fitReasons.length === 0) {
+        fitReasons.push(
+          'სტრესისა და ძილის რეჟიმის გავლენა',
+          'შინაგანი ბალანსი და ენერგიის დონე',
+          'თმის ზრდის ტემპის დაჩქარების საჭიროება'
+        );
+      }
+
+      return `
+        <div class="space-y-6">
+          <!-- 1. ABOVE THE FOLD (THE HOOK) -->
+          <div class="bg-white rounded-3xl p-6 shadow-soft border border-burgundy-border/80">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+                <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="34" fill="none" stroke="#F4EAE6" stroke-width="7"></circle>
+                  <circle id="hero-gauge-circle" class="gauge-circle" cx="40" cy="40" r="34" fill="none" stroke="#5A1828" stroke-width="7" stroke-linecap="round"
+                    stroke-dasharray="${circumference}" stroke-dashoffset="${circumference}" data-target="${targetOffset}"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="font-serif text-lg font-bold text-burgundy-deep leading-none">${needsSupportCount}/6</span>
+                  <span class="text-[9px] text-burgundy-muted mt-0.5">ფაქტორი</span>
+                </div>
+              </div>
+
+              <div class="flex-1">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-burgundy-muted mb-1">შენი თმის შეფასება</div>
+                <h1 class="font-serif text-lg sm:text-xl font-semibold text-burgundy-deep leading-snug">
+                  ${profile.title}
+                </h1>
+              </div>
+            </div>
+
+            <p class="text-[13.5px] text-burgundy-soft leading-relaxed mb-4">
+              ${profile.summary}
+            </p>
+
+            <div class="bg-cream rounded-2xl p-3.5 border border-burgundy-border/60 flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-burgundy mt-1.5 shrink-0"></span>
+              <div class="text-xs text-burgundy-deep leading-relaxed">
+                <span class="font-semibold">ცვლილების რეალური ტიპი:</span> ${profile.lossType}.
+              </div>
+            </div>
+
+            ${isPregnant ? `
+              <div class="mt-3 bg-status-amberBg rounded-2xl p-3.5 border border-status-amber/20 text-xs text-burgundy-deep leading-relaxed">
+                <span class="font-semibold">მნიშვნელოვანია ორსულობისას:</span> ნებისმიერი დანამატის დაწყებამდე აუცილებელია შენს ექიმთან შეთანხმება.
+              </div>
+            ` : ''}
+
+            ${isPostpartum ? `
+              <div class="mt-3 bg-status-greenBg rounded-2xl p-3.5 border border-status-green/20 text-xs text-burgundy-deep leading-relaxed">
+                <span class="font-semibold">ძუძუთი კვების პერიოდი:</span> მშობიარობის შემდგომი ცვენა დროებითია. სწორი შინაგანი მხარდაჭერა უსაფრთხოდ აჩქარებს აღდგენას.
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- 2. THE VISUAL BREAKDOWN (6 FACTORS PROOF) -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-burgundy-border/80">
+            <div class="flex items-center justify-between mb-1">
+              <h2 class="font-serif text-lg font-semibold text-burgundy-deep">6 მთავარი ფაქტორი</h2>
+              <span class="text-[11px] text-burgundy-muted">დააჭირე დეტალებისთვის</span>
+            </div>
+            <p class="text-xs text-burgundy-soft mb-5">
+              თითოეული ზოლი აჩვენებს, რამდენად მოქმედებს ეს ფაქტორი შენს თმაზე ახლა.
+            </p>
+
+            <div class="space-y-3">
+              ${sortedFactors.map(f => {
+                const isOpen = state.openFactorId === f.id;
+                return `
+                  <div class="rounded-2xl border transition-all ${isOpen ? 'border-burgundy/40 bg-cream/60' : 'border-burgundy-border/60 bg-cream/30'}">
+                    <button type="button" onclick="toggleFactor('${f.id}')" class="w-full p-3.5 text-left">
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-[13.5px] font-semibold text-burgundy-deep">${f.name}</span>
+                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${f.status.bg} ${f.status.color}">
+                          ${f.status.label}
+                        </span>
+                      </div>
+                      <div class="w-full h-2 bg-blush rounded-full overflow-hidden">
+                        <div class="score-bar-fill h-full rounded-full ${f.status.bar}" style="width: 0%" data-target="${f.score}"></div>
+                      </div>
+                    </button>
+                    ${isOpen ? `
+                      <div class="px-3.5 pb-3.5 pt-0.5 text-xs text-burgundy-soft leading-relaxed border-t border-burgundy-border/40">
+                        ${f.desc}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- 3. BODY SIGNALS DECODING -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-burgundy-border/80">
+            <h2 class="font-serif text-lg font-semibold text-burgundy-deep mb-2">
+              რას გეუბნება შენი სხეულის სიგნალები
+            </h2>
+            <p class="text-xs text-burgundy-soft leading-relaxed mb-4">
+              ეს ნიშნები პირდაპირ კავშირშია თმის მდგომარეობასთან. ისინი აჩვენებს, სად იკარგება ორგანიზმის შინაგანი რესურსი.
+            </p>
+            <div class="space-y-3">
+              ${signals.map(s => `
+                <div class="bg-cream rounded-2xl p-4 border border-burgundy-border/60">
+                  <div class="text-[13.5px] font-semibold text-burgundy-deep mb-1">${s.title}</div>
+                  <p class="text-xs text-burgundy-soft leading-relaxed">${s.freeText}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 4. ACTIONABLE INSIGHTS (VALUE FIRST) -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-burgundy-border/80">
+            <h2 class="font-serif text-lg font-semibold text-burgundy-deep mb-1.5">
+              3 მარტივი ნაბიჯი ხვალიდანვე
+            </h2>
+            <p class="text-xs text-burgundy-soft mb-4">
+              ეს ჩვევები დაგეხმარება შეაჩერო თმის დამატებითი დაზიანება.
+            </p>
+            <div class="space-y-3">
+              ${quickTips.map((t, idx) => `
+                <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream/70 border border-burgundy-border/50">
+                  <div class="w-6 h-6 rounded-full bg-blush text-burgundy font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    ${idx + 1}
+                  </div>
+                  <div>
+                    <div class="text-[13.5px] font-semibold text-burgundy-deep mb-0.5">${t.title}</div>
+                    <p class="text-xs text-burgundy-soft leading-relaxed">${t.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 5. 90-DAY VISUAL TIMELINE (FUTURE TENSE) -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-burgundy-border/80">
+            <h2 class="font-serif text-lg font-semibold text-burgundy-deep mb-4">
+              რა მოხდება მომდევნო 90 დღეში
+            </h2>
+
+            <div class="space-y-4">
+              <div class="rounded-2xl p-4 bg-status-redBg/60 border border-status-red/15">
+                <div class="text-xs font-bold text-status-red mb-2.5">თუ არაფერს შეცვლი</div>
+                <div class="space-y-2 text-xs text-burgundy-deep leading-relaxed">
+                  <div><span class="font-semibold">30 დღე:</span> ${profile.futureNoAction.d30}</div>
+                  <div><span class="font-semibold">60 დღე:</span> ${profile.futureNoAction.d60}</div>
+                  <div><span class="font-semibold">90 დღე:</span> ${profile.futureNoAction.d90}</div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl p-4 bg-status-greenBg/75 border border-status-green/20">
+                <div class="text-xs font-bold text-status-green mb-2.5">სწორი შინაგანი მხარდაჭერით</div>
+                <div class="space-y-2 text-xs text-burgundy-deep leading-relaxed">
+                  <div><span class="font-semibold">30 დღე:</span> ${profile.futureWithSupport.d30}</div>
+                  <div><span class="font-semibold">60 დღე:</span> ${profile.futureWithSupport.d60}</div>
+                  <div><span class="font-semibold">90 დღე:</span> ${profile.futureWithSupport.d90}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+${state.unlockedPaid ? "" : `
+          <!-- 6. THE TAILORED SOLUTION (90 ₾ OFFER) -->
+          <div id="paywall-section" class="pt-1">
+            <div class="bg-burgundy text-cream rounded-3xl p-6 shadow-soft border border-roseaccent/30">
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-cta-gold mb-2">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+                <span>შენზე მორგებული შემდეგი ნაბიჯი</span>
+              </div>
+
+              <h2 class="font-serif text-xl font-semibold text-white leading-snug mb-3">
+                პერსონალური კონსულტაცია და თმის აღდგენის 90-დღიანი გეგმა
+              </h2>
+              <p class="text-[13px] text-cream/90 leading-relaxed mb-2.5">
+                მხოლოდ ყოველდღიური ჩვევების შეცვლა თმას დამატებითი ზიანისგან იცავს, თუმცა უკვე შესუსტებულ ძირებს მიზანმიმართული გაძლიერება სჭირდება.
+              </p>
+              <p class="text-[13px] text-cream/85 leading-relaxed mb-5">
+                იმისთვის, რომ არ დაკარგო დრო და თანხა შემთხვევით საშუალებებზე, თამრას თმის სპეციალისტი განიხილავს შენს პასუხებს და შეგიდგენს ზუსტ სამოქმედო გეგმას.
+              </p>
+
+              <div class="bg-white/10 rounded-2xl p-4 border border-white/15 mb-5">
+                <div class="text-xs font-bold text-cta-gold mb-2.5">რატომ შეირჩა ეს პროგრამა შენთვის:</div>
+                <ul class="space-y-1.5 text-[13px] text-white/95">
+                  ${fitReasons.map(reason => `
+                    <li class="flex items-start gap-2">
+                      <span class="text-cta-gold font-bold mt-0.5">•</span>
+                      <span>${reason}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+
+              <div class="text-xs font-bold uppercase tracking-wider text-cream/80 mb-3">
+                რას მიიღებ 90 ₾ პროგრამაში:
+              </div>
+
+              <div class="space-y-3 mb-6">
+                <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+                  <div class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-cta-gold text-burgundy-deep text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                    <div class="flex-1">
+                      <div class="text-sm font-semibold text-white">ქვიზის პასუხების დეტალური ანალიზი</div>
+                      <p class="text-xs text-cream/85 mt-1 leading-relaxed">
+                        ნახავ, რომელი ფაქტორები გამოიკვეთა შენს პასუხებში და რა საკითხები ღირს ექსპერტთან განხილვად.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+                  <div class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-cta-gold text-burgundy-deep text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                    <div class="flex-1">
+                      <div class="text-sm font-semibold text-white">შენი ორგანიზმის საჭიროებების რუკა და 90-დღიანი გეგმა</div>
+                      <p class="text-xs text-cream/85 mt-1 leading-relaxed">
+                        შენი პასუხების მიხედვით ზუსტად გეცოდინება, რა ტიპის შინაგანი მხარდაჭერა სჭირდება თმას და რა ნაბიჯები უნდა გადადგა მომდევნო 3 თვის განმავლობაში.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-white/15 rounded-2xl p-4 border border-white/20">
+                  <div class="flex items-start gap-3 mb-2.5">
+                    <span class="w-6 h-6 rounded-full bg-cta-gold text-burgundy-deep text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                    <div class="text-sm font-semibold text-white leading-snug">ვიდეოკონსულტაცია THAMRA-ს თმის ექსპერტთან</div>
+                  </div>
+                  <ul class="space-y-1.5 text-xs text-cream/90 leading-relaxed pl-9">
+                    <li class="flex items-start gap-2"><span class="text-cta-gold font-bold">•</span><span>თმის სიმკვრივისა და შენ მიერ შემჩნეული ცვლილებების განხილვა</span></li>
+                    <li class="flex items-start gap-2"><span class="text-cta-gold font-bold">•</span><span>თმის მდგომარეობაზე მოქმედი 6 მთავარი ფაქტორის შეჯამება</span></li>
+                    <li class="flex items-start gap-2"><span class="text-cta-gold font-bold">•</span><span>შენი ამჟამინდელი მოვლის საშუალებებისა და რუტინის გადახედვა</span></li>
+                    <li class="flex items-start gap-2"><span class="text-cta-gold font-bold">•</span><span>შენს თმაზე მორგებული 90-დღიანი აღდგენის პროგრამის შერჩევა</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <button type="button" onclick="openPaymentModal()" class="w-full py-4 px-5 rounded-2xl bg-cta-gold hover:bg-cta-goldHover text-burgundy-deep font-bold text-[15px] shadow-ctagold transition-all active:scale-[0.985]">
+                დაჯავშნე კონსულტაცია და მიიღე გეგმა (90 ₾)
+              </button>
+            </div>
+          </div>
+`}
+        </div>
+      `;
+    }
+    // =========================================================================
+    function openModal(html) {
+      document.getElementById('modal-content').innerHTML = html;
+      document.getElementById('modal-overlay').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+    function openPaymentModal() {
+      openModal(`
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-burgundy-deep mb-1.5 pr-6">პერსონალური კონსულტაცია და 90-დღიანი გეგმა</h3>
+          <p class="text-xs text-burgundy-soft mb-5 leading-relaxed">
+            მიიღებ სრულ ანგარიშს და 90-დღიან გეგმას. გადახდის შემდეგ თავად აირჩევ ვიდეოკონსულტაციის დროს THAMRA-ს თმის ექსპერტთან.
+          </p>
+
+          <div class="bg-cream rounded-2xl p-4 border border-burgundy-border/70 flex items-center justify-between mb-5">
+            <span class="text-sm font-medium text-burgundy-deep">სრული პროგრამა</span>
+            <span class="font-serif text-xl font-bold text-burgundy">90 ₾</span>
+          </div>
+
+          <div class="space-y-3 mb-5">
+            <div>
+              <label class="block text-xs font-medium text-burgundy-soft mb-1">სახელი და გვარი</label>
+              <input required autocomplete="name" id="pay-name" type="text" placeholder="მაგ: ნინო ბერიძე" class="w-full px-4 py-3 rounded-xl border border-burgundy-border text-sm text-burgundy-deep focus:outline-none focus:border-burgundy" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-burgundy-soft mb-1">ტელეფონის ნომერი</label>
+              <input required autocomplete="tel" id="pay-phone" type="tel" placeholder="5XX XX XX XX" class="w-full px-4 py-3 rounded-xl border border-burgundy-border text-sm text-burgundy-deep focus:outline-none focus:border-burgundy" />
+            </div>
+          </div>
+
+          <p class="text-xs mb-4">ანგარიშის გასახსნელად გამოიყენე იგივე ბრაუზერი და შეინარჩუნე მისი ქუქიები. პასუხები დაშიფრულად ინახება ამ ბრაუზერში 90 დღით.</p><p role="alert" id="pay-error"></p><button type="button" id="pay-submit" onclick="startPayment(this)" class="w-full py-3.5 rounded-2xl bg-burgundy hover:bg-burgundy-deep text-white font-semibold text-sm shadow-soft transition-all">
+            გადახდა და გახსნა (90 ₾)
+          </button>
+        </div>
+      `);
+    }
+    /* PAID_START */
+    function renderPaidReport(analysis) {
+      const signals = buildBodySignals();
+      const expBlock = buildExperienceBlock(analysis);
+      const subTab = state.activePaidSubTab;
+
+      return `
+        <div class="space-y-5">
+          <div class="report-nav grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl border border-burgundy-border/80 shadow-sm">
+            <button type="button" onclick="setPaidSubTab('analysis')" class="py-2 px-2 rounded-xl text-xs font-semibold transition-all ${
+              subTab === 'analysis' ? 'bg-burgundy text-white' : 'text-burgundy-soft hover:bg-blush/50'
+            }">ანალიზი</button>
+            <button type="button" onclick="setPaidSubTab('plan')" class="py-2 px-2 rounded-xl text-xs font-semibold transition-all ${
+              subTab === 'plan' ? 'bg-burgundy text-white' : 'text-burgundy-soft hover:bg-blush/50'
+            }">90-დღიანი გეგმა</button>
+            <button type="button" onclick="setPaidSubTab('expert')" class="py-2 px-2 rounded-xl text-xs font-semibold transition-all ${
+              subTab === 'expert' ? 'bg-burgundy text-white' : 'text-burgundy-soft hover:bg-blush/50'
+            }">დაჯავშნა</button>
+          </div>
+
+          ${subTab === 'analysis' ? `
+            <div class="bg-white rounded-3xl p-6 shadow-card border border-burgundy-border/80">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-burgundy-muted mb-1">შენი ორგანიზმის საჭიროებების რუკა</div>
+              <h2 class="font-serif text-lg font-semibold text-burgundy-deep mb-4">
+                რომელი ინგრედიენტები განიხილო სპეციალისტთან
+              </h2>
+              <p class="text-xs mb-4">ქვიზი არ ადგენს დიაგნოზს ან კვებით დეფიციტს.</p><div class="space-y-3">
+                ${signals.map(s => `
+                  <div class="bg-cream rounded-2xl p-4 border border-burgundy-border/60">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <span class="text-xs font-semibold text-burgundy-soft">${s.title}</span>
+                    </div>
+                    <div class="inline-block text-xs font-bold text-burgundy bg-blush px-2.5 py-1 rounded-lg mb-2">
+                      ${s.paidIngredient}
+                    </div>
+                    <p class="text-xs text-burgundy-deep leading-relaxed">${s.paidText}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+          ` : ''}
+
+          ${subTab === 'plan' ? `
+            <div class="bg-white rounded-3xl p-6 shadow-card border border-burgundy-border/80">
+              <h2 class="font-serif text-lg font-semibold text-burgundy-deep mb-2">${expBlock.title}</h2>
+              <p class="text-[13px] text-burgundy-soft leading-relaxed">${expBlock.text}</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-card border border-burgundy-border/80">
+              <h2 class="font-serif text-lg font-semibold text-burgundy-deep mb-3">3-წუთიანი სახლის შემოწმება</h2>
+              <div class="space-y-3 text-xs text-burgundy-deep leading-relaxed">
+                <div class="p-3.5 rounded-2xl bg-cream border border-burgundy-border/60">
+                  <div class="font-semibold mb-1">1. ჩამოვარდნილი ღერის წვერი</div>
+                  <p class="text-burgundy-soft">თუ ღერს ბოლოში პატარა თეთრი წერტილი აქვს, თმა ძირიდან წამოვიდა. თუ თეთრი წერტილი არ აქვს, ღერი სიგრძეში გატყდა.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-cream border border-burgundy-border/60">
+                  <div class="font-semibold mb-1">2. კეფის და თხემის შედარება</div>
+                  <p class="text-burgundy-soft">შეადარე კეფაზე და თხემზე აღებული ღერების სისქე თითებს შორის. განსხვავება აჩვენებს, ხდება თუ არა ღერის დაწვრილება.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-cream border border-burgundy-border/60">
+                  <div class="font-semibold mb-1">3. თავის კანის მოძრაობა</div>
+                  <p class="text-burgundy-soft">თითებით ფრთხილად ამოძრავე თავის კანი. დაჭიმული კანი ხშირად მიუთითებს დაქვეითებულ მიკროცირკულაციაზე.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-card border border-burgundy-border/80">
+              <h2 class="font-serif text-lg font-semibold text-burgundy-deep mb-3">რა უნდა შეცვალო ხვალვე</h2>
+              <ul class="space-y-2.5 text-xs text-burgundy-deep leading-relaxed">
+                <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>დილით ყოველდღე ერთსა და იმავე დროს მიიღე შინაგანი მხარდაჭერა ცილიან საუზმესთან ერთად.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>შეამცირე ცხელი ფენის პირდაპირი შეხება ძირებთან და გააკეთე 3-წუთიანი მასაჟი დაბანამდე.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>გამოიყენე ძილის სტაბილური რეჟიმი, რომ ღამის აღდგენის ციკლი არ შეწყდეს.</span></li>
+              </ul>
+            </div>
+          ` : ''}
+
+          ${subTab === 'expert' ? `
+            <div class="bg-white rounded-3xl p-6 shadow-card border border-burgundy-border/80">
+              <h2 class="font-serif text-lg font-semibold text-burgundy-deep mb-2">
+                ვიდეოკონსულტაცია THAMRA-ს თმის ექსპერტთან
+              </h2>
+              <p class="text-sm mb-4">აირჩიე თარიღი და საათი თბილისის დროით. შეხვედრა 45 წუთს გრძელდება. სპეციალისტი მითითებულ ნომერზე დაგიკავშირდება ვიდეოზარის შესათანხმებლად.</p>
+              <div id="booking" aria-live="polite"></div>
+            </div>
+            <div class="bg-burgundy text-cream rounded-3xl p-6 shadow-soft border border-roseaccent/30">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-cta-gold mb-1.5">შინაგანი მხარდაჭერის ფორმულა</div>
+              <h2 class="font-serif text-xl font-semibold text-white mb-2">
+                THAMRA Nano-Collagen Hair Active DA-1
+              </h2>
+              <p class="text-xs text-cream/90 leading-relaxed mb-4">
+                დაბალმოლეკულური ნანო-კოლაგენი აღწევს კანის ქვეშ არსებულ თმის ძირის საყრდენ ბალიშამდე. კერატინი, ჰიალურონი, D3, B5, ბიოტინი, თუთია და L-თეანინი ერთდროულად აძლიერებს ზრდის ციკლს.
+              </p>
+
+              <div class="grid grid-cols-2 gap-2.5 mb-5">
+                <div class="bg-white/10 rounded-2xl p-3.5 border border-white/10">
+                  <div class="font-serif text-lg font-bold text-cta-gold">1 თვეში</div>
+                  <div class="text-[11px] text-cream/90 mt-0.5 leading-snug">საშუალოდ 500 ღერით ნაკლები ცვენა</div>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-3.5 border border-white/10">
+                  <div class="font-serif text-lg font-bold text-cta-gold">3 თვეში</div>
+                  <div class="text-[11px] text-cream/90 mt-0.5 leading-snug">დაახლოებით 3,000 ღერით უფრო სავსე თმა</div>
+                </div>
+              </div>
+
+              <a target="_top" href="/product/nano-collagen" class="block text-center bg-cta-gold text-burgundy-deep rounded-2xl py-3">შეუკვეთე THAMRA DA-1</a>
+            </div>
+
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function setPaidSubTab(tab) {
+      state.activePaidSubTab = tab;
+      render();
+      document.querySelector('.report-nav')?.scrollIntoView();
+    }
+    /* PAID_END */
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    /* QUIZ_FLOW */
+  </script></body></html>
