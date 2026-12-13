@@ -32,7 +32,7 @@ export async function GET(req:NextRequest) {
       if (!paid && order.status !== "failed" && returned === "return")
         return notice("ველოდებით ბანკის დასტურს. ხელახლა ნუ გადაიხდი.",true);
     } catch {return notice("გადახდის შემოწმება ვერ მოხერხდა. ხელახლა ნუ გადაიხდი.");}
-  } else if(returned && !demo) return notice("გახსენით ანგარიში იმავე ბრაუზერში, საიდანაც გადახდა დაიწყეთ.");
+  } else if(returned && !demo) return notice("შეფასება გახსენი იმავე ბრაუზერში, საიდანაც გადახდა დაიწყე.");
   let html = readFileSync(join(process.cwd(),"lib/quizTemplate.html"),"utf8");
   const flow = readFileSync(join(process.cwd(),"lib/quizFlow.js"),"utf8");
   if(!paid) {
@@ -42,7 +42,7 @@ export async function GET(req:NextRequest) {
     if(html.includes("function renderPaidReport")) throw Error("Unexpected report template");
   }
   if(dev) html=html.replace("გადახდა და გახსნა (90 ₾)","სატესტო გახსნა · თანხა არ ჩამოიჭრება");
-  if(ticket && !paid) html=html.replace('<main id="app-root"', '<p class="p-3 text-center">გადახდა არ დადასტურდა. სრული ანგარიში დახურულია.</p><main id="app-root"');
+  if(ticket && !paid) html=html.replace('<main id="app-root"', '<p class="p-3 text-center">გადახდა არ დადასტურდა. ღრმა შეფასება ჯერ არ არის ხელმისაწვდომი.</p><main id="app-root"');
   const access = {paid,dev,demo,sample:dev && req.nextUrl.searchParams.get("sample")==="free",answers:ticket?.answers};
-  return new Response(html.replace("/* QUIZ_FLOW */",()=>flow.replace("/* ACCESS */",JSON.stringify(access))),{headers});
+  return new Response(html.replace("/* QUIZ_FLOW */",()=>flow.replace("/* ACCESS */ null",JSON.stringify(access))),{headers});
 }

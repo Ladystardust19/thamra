@@ -1052,16 +1052,16 @@
         <section class="report-head">
           <small>THAMRA</small>
           <h1>შენი თმის შეფასება</h1>
-          <p>ვიდეოკონსულტაცია შედის გადახდილ თანხაში.</p>
+          <p>შენი შედეგები THAMRA-ს თმის ექსპერტთან ვიდეოზარით განიხილე.</p>
           <button onclick="state.activeResultView='paid';setPaidSubTab('expert');document.getElementById('booking')?.parentElement.scrollIntoView({block:'start'})">აირჩიე შეხვედრის დრო <span>↗</span></button>
         </section>
         <div class="bg-blush/80 p-1.5 rounded-2xl grid grid-cols-2 gap-1.5 mb-5 border border-burgundy-border/70">
           <button type="button" onclick="switchResultView('free')" class="py-2.5 px-3 rounded-xl text-xs font-semibold transition-all ${
             state.activeResultView === 'free' ? 'bg-white text-burgundy-deep shadow-sm' : 'text-burgundy-soft hover:text-burgundy-deep'
-          }">შეჯამება</button>
+          }">პირველადი შეფასება</button>
           <button type="button" onclick="switchResultView('paid')" class="py-2.5 px-3 rounded-xl text-xs font-semibold transition-all ${
             state.activeResultView === 'paid' ? 'bg-burgundy text-white shadow-sm' : 'text-burgundy-soft hover:text-burgundy-deep'
-          }">სრული ანგარიში</button>
+          }">ღრმა შეფასება</button>
         </div>
       ` : '';
 
@@ -1340,7 +1340,7 @@ ${state.unlockedPaid ? "" : `
                   <div class="flex items-start gap-3">
                     <span class="w-6 h-6 rounded-full bg-cta-gold text-burgundy-deep text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
                     <div class="flex-1">
-                      <div class="text-sm font-semibold text-white">ქვიზის პასუხების დეტალური ანალიზი</div>
+                      <div class="text-sm font-semibold text-white">შენი პასუხების დეტალური განხილვა</div>
                       <p class="text-xs text-cream/85 mt-1 leading-relaxed">
                         ნახავ, რომელი ფაქტორები გამოიკვეთა შენს პასუხებში და რა საკითხები ღირს ექსპერტთან განხილვად.</p>
                     </div>
@@ -1396,7 +1396,7 @@ ${state.unlockedPaid ? "" : `
         <div>
           <h3 class="font-serif text-xl font-semibold text-burgundy-deep mb-1.5 pr-6">პერსონალური კონსულტაცია და 90-დღიანი გეგმა</h3>
           <p class="text-xs text-burgundy-soft mb-5 leading-relaxed">
-            მიიღებ სრულ ანგარიშს და 90-დღიან გეგმას. გადახდის შემდეგ თავად აირჩევ ვიდეოკონსულტაციის დროს THAMRA-ს თმის ექსპერტთან.
+            მიიღებ ღრმა შეფასებას და 90-დღიან გეგმას. გადახდის შემდეგ თავად აირჩევ ვიდეოკონსულტაციის დროს THAMRA-ს თმის ექსპერტთან.
           </p>
 
           <div class="bg-cream rounded-2xl p-4 border border-burgundy-border/70 flex items-center justify-between mb-5">
@@ -1415,7 +1415,7 @@ ${state.unlockedPaid ? "" : `
             </div>
           </div>
 
-          <p class="text-xs mb-4">ანგარიშის გასახსნელად გამოიყენე იგივე ბრაუზერი და შეინარჩუნე მისი ქუქიები. პასუხები დაშიფრულად ინახება ამ ბრაუზერში 90 დღით.</p><p role="alert" id="pay-error"></p><button type="button" id="pay-submit" onclick="startPayment(this)" class="w-full py-3.5 rounded-2xl bg-burgundy hover:bg-burgundy-deep text-white font-semibold text-sm shadow-soft transition-all">
+          <p class="text-xs mb-4">შეფასების სანახავად გამოიყენე იგივე ბრაუზერი და შეინარჩუნე მისი ქუქიები. პასუხები დაშიფრულად ინახება ამ ბრაუზერში 90 დღით.</p><p role="alert" id="pay-error"></p><button type="button" id="pay-submit" onclick="startPayment(this)" class="w-full py-3.5 rounded-2xl bg-burgundy hover:bg-burgundy-deep text-white font-semibold text-sm shadow-soft transition-all">
             გადახდა და გახსნა (90 ₾)
           </button>
         </div>
@@ -1432,7 +1432,7 @@ ${state.unlockedPaid ? "" : `
           <div class="report-nav grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl border border-burgundy-border/80 shadow-sm">
             <button type="button" onclick="setPaidSubTab('analysis')" class="py-2 px-2 rounded-xl text-xs font-semibold transition-all ${
               subTab === 'analysis' ? 'bg-burgundy text-white' : 'text-burgundy-soft hover:bg-blush/50'
-            }">ანალიზი</button>
+            }">საჭიროებები</button>
             <button type="button" onclick="setPaidSubTab('plan')" class="py-2 px-2 rounded-xl text-xs font-semibold transition-all ${
               subTab === 'plan' ? 'bg-burgundy text-white' : 'text-burgundy-soft hover:bg-blush/50'
             }">90-დღიანი გეგმა</button>

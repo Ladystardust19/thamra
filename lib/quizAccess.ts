@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 import { getSupabaseAdmin } from "./supabaseAdmin";
 
 export const quizOffer = {
-  id: "quiz-report-90", name: "THAMRA — სრული ანგარიში და ვიდეოკონსულტაცია",
+  id: "quiz-report-90", name: "THAMRA — ღრმა შეფასება და ვიდეოკონსულტაცია",
   price: 90, service: true, addressOnFile: false,
 };
 export const quizCookie = "thamra-quiz-v1";

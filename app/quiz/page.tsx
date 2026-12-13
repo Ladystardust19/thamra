@@ -2,8 +2,8 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "/quiz",
-  "თმის ანალიზი | Thamra",
-  "გაიარე უფასო შეფასება. სრული ანგარიში, 90-დღიანი გეგმა და ვიდეოკონსულტაცია — 90 ₾.",
+  "თმის შეფასება | Thamra",
+  "გაიარე უფასო შეფასება. ღრმა შეფასება, 90-დღიანი გეგმა და ვიდეოკონსულტაცია — 90 ₾.",
 );
 
 export default function QuizPage({searchParams}: {searchParams:{payment?:string}}) {
