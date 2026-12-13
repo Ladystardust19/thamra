@@ -1,3 +1,4 @@
+import { nanoPrices } from "../nanoPrices";
 import BlogMeta from "../BlogMeta";
 import BlogConsultation from "../BlogConsultation";
 import Image from "next/image";
@@ -58,12 +59,12 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 </ol>
 <div id="courses" className="!my-12 grid scroll-mt-28 gap-5 md:grid-cols-2"><section className="flex flex-col rounded-2xl bg-oxblood p-6 text-cream-soft sm:p-8"><h2 className="mb-6 flex items-center gap-3 font-display text-2xl">სრული 3-თვიანი კურსი</h2>
 <p className="mb-5 text-base leading-[1.85]">3 შეფუთვა · 90 პორცია</p>
-<p className="mb-5 text-base leading-[1.85]">ახალი, სქელი თმის ამოსვლას 12 კვირა სჭირდება. 3-თვიანი კურსით თმას ბოლომდე აღადგენ, ძველ მოცულობას დაიბრუნებ და ზოგავ 67,5 ₾-ს (-25%).</p>
+<p className="mb-5 text-base leading-[1.85]">ახალი, სქელი თმის ამოსვლას 12 კვირა სჭირდება. 3-თვიანი კურსით თმას ბოლომდე აღადგენ, ძველ მოცულობას დაიბრუნებ და ზოგავ {nanoPrices.saving} ₾-ს (-{nanoPrices.discount}%).</p>
 <ol className="!my-7 space-y-5 ">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]">სრული 12 კვირა თმის გასასქელებლად და სიგრძის გასაზრდელად.</li>
-<li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]">სულ 2,25 ₾ დღეში.</li>
+<li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]">სულ {nanoPrices.courseDay} ₾ დღეში.</li>
 </ol>
-<p className="mb-5 text-base leading-[1.85]"><del className="mr-3 text-lg opacity-70">270 ₾</del> 202,5 ₾</p>
+<p className="mb-5 text-base leading-[1.85]"><del className="mr-3 text-lg opacity-70">{nanoPrices.regular} ₾</del> {nanoPrices.course} ₾</p>
 <Link href="/checkout?plan=nano-collagen-3m" className="mt-auto flex min-h-14 items-center justify-center gap-3 rounded-lg border border-current px-4 py-3 text-base">შეუკვეთე 3-თვიანი კურსი</Link>
 </section><section className="flex flex-col rounded-2xl border border-gold/30 bg-paper p-6 sm:p-8">
 <p className="mb-5 text-base leading-[1.85]">1 შეფუთვა · 30 პორცია</p>
@@ -71,7 +72,7 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <ol className="!my-7 space-y-5 ">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]">30 დღე თმის ძირების გასაძლიერებლად.</li>
 </ol>
-<p className="mb-5 text-base leading-[1.85]">90 ₾ (3 ₾ დღეში)</p>
+<p className="mb-5 text-base leading-[1.85]">{nanoPrices.month} ₾ (≈ {nanoPrices.day} ₾ დღეში)</p>
 <Link href="/checkout?plan=nano-collagen" className="mt-auto flex min-h-14 items-center justify-center gap-3 rounded-lg border border-current px-4 py-3 text-base">შეუკვეთე 1-თვიანი კურსი</Link>
 </section></div>
 <div id="sources" className="scroll-mt-28" />

@@ -1,3 +1,4 @@
+import { nanoPrices } from "../nanoPrices";
 import BlogMeta from "../BlogMeta";
 import BlogConsultation from "../BlogConsultation";
 import Image from "next/image";
@@ -65,12 +66,12 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <div className="!my-8 grid gap-5 md:grid-cols-2"><section className="flex flex-col rounded-2xl bg-oxblood p-6 text-cream-soft sm:p-8"><div className="mb-5 flex items-center gap-3"><h3 className="text-sm">რეკომენდებული არჩევანი</h3></div>
 <p className="mb-5 text-base leading-[1.85]"><strong className="font-semibold">სრული 3-თვიანი კურსი</strong></p>
 <p className="mb-5 text-base leading-[1.85]">3 შეფუთვა · 90 პორცია</p>
-<p className="mb-5 text-base leading-[1.85]">ახალი, სქელი თმის ამოსვლას 12 კვირა სჭირდება. 3-თვიანი კურსით თმას ბოლომდე აღადგენ, ძველ მოცულობას დაიბრუნებ და <strong className="font-semibold">ზოგავ 67,5 ₾-ს (-25%)</strong>.</p>
+<p className="mb-5 text-base leading-[1.85]">ახალი, სქელი თმის ამოსვლას 12 კვირა სჭირდება. 3-თვიანი კურსით თმას ბოლომდე აღადგენ, ძველ მოცულობას დაიბრუნებ და <strong className="font-semibold">ზოგავ {nanoPrices.saving} ₾-ს (-{nanoPrices.discount}%)</strong>.</p>
 <ul className="!my-7 space-y-5 ">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]"><strong className="mb-2 block font-medium text-lg leading-relaxed">სრული 12 კვირა</strong> თმის გასასქელებლად და სიგრძის გასაზრდელად.</li>
-<li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]"><strong className="mb-2 block font-medium text-lg leading-relaxed">სულ 2,25 ₾ დღეში.</strong></li>
+<li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]"><strong className="mb-2 block font-medium text-lg leading-relaxed">სულ {nanoPrices.courseDay} ₾ დღეში.</strong></li>
 </ul>
-<p className="mb-5 text-base leading-[1.85]"><del className="mr-2 text-lg opacity-70">270 ₾</del> <strong className="font-normal text-4xl">202,5 ₾</strong></p>
+<p className="mb-5 text-base leading-[1.85]"><del className="mr-2 text-lg opacity-70">{nanoPrices.regular} ₾</del> <strong className="font-normal text-4xl">{nanoPrices.course} ₾</strong></p>
 <Link href="/checkout?plan=nano-collagen-3m" className="mt-auto flex min-h-14 items-center justify-center gap-3 rounded-lg border border-current px-4 py-3 text-base"><strong className="font-semibold">შეუკვეთე 3-თვიანი კურსი</strong></Link>
 </section><section className="flex flex-col rounded-2xl border border-gold/30 bg-paper p-6 sm:p-8"><h3 className="mb-5 flex items-center gap-3 font-display text-2xl text-oxblood">1-თვიანი საწყისი კურსი</h3>
 <p className="mb-5 text-base leading-[1.85]">1 შეფუთვა · 30 პორცია</p>
@@ -78,7 +79,7 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <ul className="!my-7 space-y-5 ">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]"><strong className="mb-2 block font-medium text-lg leading-relaxed">30 დღე</strong> თმის ძირების გასაძლიერებლად.</li>
 </ul>
-<p className="mb-5 text-base leading-[1.85]"><strong className="font-normal text-4xl">90 ₾</strong> <em>(3 ₾ დღეში)</em></p>
+<p className="mb-5 text-base leading-[1.85]"><strong className="font-normal text-4xl">{nanoPrices.month} ₾</strong> <em>(≈ {nanoPrices.day} ₾ დღეში)</em></p>
 <Link href="/checkout?plan=nano-collagen" className="mt-auto flex min-h-14 items-center justify-center gap-3 rounded-lg border border-current px-4 py-3 text-base"><strong className="font-semibold">შეუკვეთე 1-თვიანი კურსი</strong></Link>
 </section></div>
 <h2 id="section-7" className="!mt-14 scroll-mt-28 border-t border-gold/25 pt-8 font-display text-2xl leading-[1.4] text-oxblood sm:text-3xl">გამოყენებული სამეცნიერო წყაროები:</h2>

@@ -2,7 +2,7 @@
 // Georgian copy is supplied verbatim by the brand — do not rewrite.
 //
 // Prices come from lib/products.ts (getProduct). The 1-month bundle maps to the
-// existing "nano-collagen" catalog entry (90 ₾). The 3-month bundle maps to the
+// existing "nano-collagen" catalog entry. The 3-month bundle maps to the
 // hidden "nano-collagen-3m" entry — its price is a PLACEHOLDER pending the brand's
 // confirmed discounted price; update it in lib/products.ts before launch.
 

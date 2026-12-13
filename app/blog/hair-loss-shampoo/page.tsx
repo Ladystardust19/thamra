@@ -1,3 +1,4 @@
+import { nanoPrices } from "../nanoPrices";
 import BlogMeta from "../BlogMeta";
 import Image from "next/image";
 import Link from "next/link";
@@ -68,16 +69,16 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <p className="mb-5 text-base leading-[1.75]">THAMRA Nano Collagen Hair Active Da-1 (სრული 3-თვიანი კურსი)</p>
 <p className="mb-5 text-base leading-[1.75]">3 შეფუთვა · 90 პორცია</p>
 <p className="mb-5 text-base leading-[1.75]">სრული, 3 თვიანი კურსი თმის აღდგენის.</p>
-<p className="mb-5 text-sm font-medium">ზოგავ 67,5 ₾-ს (-25%).</p>
-<p className="mb-5 text-base leading-[1.75]">სულ 2,25 ₾ დღეში.</p>
-<p className="mb-5 mt-3 text-3xl leading-relaxed"><del className="mr-3 text-lg opacity-70">270 ₾</del> 202,5 ₾</p>
+<p className="mb-5 text-sm font-medium">ზოგავ {nanoPrices.saving} ₾-ს (-{nanoPrices.discount}%).</p>
+<p className="mb-5 text-base leading-[1.75]">სულ {nanoPrices.courseDay} ₾ დღეში.</p>
+<p className="mb-5 mt-3 text-3xl leading-relaxed"><del className="mr-3 text-lg opacity-70">{nanoPrices.regular} ₾</del> {nanoPrices.course} ₾</p>
 <Link href="/checkout?plan=nano-collagen-3m" className="mt-auto flex min-h-14 items-center justify-center rounded-lg border border-current px-4 py-3 text-center text-base font-medium">შეუკვეთე 3-თვიანი კურსი</Link>
 </section><section className="flex flex-col rounded-2xl border border-gold/30 bg-paper p-6 sm:p-8"><h3 className="mb-4 font-display text-2xl text-oxblood">1-თვიანი საწყისი კურსი</h3>
 <p className="mb-5 text-base leading-[1.75]">THAMRA Nano Collagen Hair Active Da-1</p>
 <p className="mb-5 text-base leading-[1.75]">1 შეფუთვა · 30 პორცია</p>
 <p className="mb-5 text-base leading-[1.75]">პირველი ნაბიჯისთვის, როცა გინდა ცვენის შემცირება, თმის დარბილება და ბუნებრივი ბზინვარების დაბრუნება.</p>
 <p className="mb-5 text-base leading-[1.75]">30 დღე თმის ძირების გასაძლიერებლად.</p>
-<p className="mb-5 mt-3 text-3xl leading-relaxed">90 ₾ (3 ₾ დღეში)</p>
+<p className="mb-5 mt-3 text-3xl leading-relaxed">{nanoPrices.month} ₾ (≈ {nanoPrices.day} ₾ დღეში)</p>
 <Link href="/checkout?plan=nano-collagen" className="mt-auto flex min-h-14 items-center justify-center rounded-lg border border-current px-4 py-3 text-center text-base font-medium">შეუკვეთე 1-თვიანი კურსი</Link>
 </section></div>
 <h2 id="section-7" className="!mt-14 scroll-mt-28 border-t border-gold/25 pt-8 font-display text-2xl leading-[1.4] text-oxblood sm:text-3xl [text-wrap:balance]">გამოყენებული სამეცნიერო წყაროები:</h2>
