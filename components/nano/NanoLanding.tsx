@@ -414,22 +414,22 @@ function Ingredients() {
               key={ingredient.name}
               className="grid grid-cols-[4.75rem_minmax(0,1fr)] items-center gap-3 rounded-[1.45rem] border border-hairline bg-gradient-to-br from-paper to-cream/80 p-3.5 sm:gap-4 sm:p-4 xl:grid-cols-[5.5rem_minmax(0,1fr)]"
             >
-              <div aria-hidden className="grid aspect-square place-items-center rounded-full border border-gold/30 bg-paper/80">
-                {ingredient.image ? (
-                  <Image
-                    src={ingredient.image}
-                    alt=""
-                    width={512}
-                    height={512}
-                    sizes="(min-width: 1280px) 86px, 74px"
-                    className="h-auto w-full"
-                  />
-                ) : (
-                  <span className="grid h-[88%] w-[88%] place-items-center rounded-full border border-gold/40 bg-gradient-to-br from-cream via-paper to-gold/30 font-display text-3xl text-gold-ink">
-                    {ingredient.symbol}
-                  </span>
-                )}
-              </div>
+              <a
+                href={ingredient.image}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`გახსენი ფოტო სრული ზომით — ${ingredient.name}`}
+                className="block overflow-hidden rounded-2xl border border-gold/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oxblood"
+              >
+                <Image
+                  src={ingredient.image.replace("-clean.webp", "-card.webp")}
+                  alt=""
+                  width={320}
+                  height={400}
+                  unoptimized
+                  className="h-auto w-full"
+                />
+              </a>
               <div>
                 <h3 className="font-body text-[15px] font-medium leading-snug text-ink">
                   {ingredient.name}

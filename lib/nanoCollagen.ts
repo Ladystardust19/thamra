@@ -108,48 +108,47 @@ export const INGREDIENTS = {
   chooseBundle: "შეარჩიე შენი კურსი",
   items: [
     {
-      image: "/nano-collagen/formula/nano-collagen.webp",
+      image: "/blog/nano-ingredients/nano-collagen-clean.webp",
       name: "ნანო-კოლაგენი",
       text: "ანიჭებს თმის ღერს სიმკვრივეს, ახალი თმის ზრდის აქტივატორი",
     },
     {
-      image: "/nano-collagen/formula/hydrolyzed-keratin.webp",
+      image: "/blog/nano-ingredients/keratin-clean.webp",
       name: "ჰიდროლიზებული კერატინი",
       text: "ავსებს და აღადგენს თმის ბუნებრივ სტრუქტურას, ხდის მას გლუვს.",
     },
     {
-      image: "/nano-collagen/formula/biotin.webp",
+      image: "/blog/nano-ingredients/biotin-clean.webp",
       name: "D-ბიოტინი",
       text: "ეხმარება თმას ჯანსაღ ზრდაში და ანიჭებს ბუნებრივ ბზინვარებას.",
     },
     {
-      image: null,
-      symbol: "Zn",
+      image: "/blog/nano-ingredients/zinc-clean.webp",
       name: "თუთია (Zinc Picolinate)",
       text: "ამაგრებს თმის ძირებს და იცავს თმას გარემო ფაქტორებისგან.",
     },
     {
-      image: "/nano-collagen/formula/l-theanine.webp",
+      image: "/blog/nano-ingredients/l-theanine-clean.webp",
       name: "L-თიანინი",
       text: "გეხმარება სიმშვიდის შენარჩუნებაში და იცავს თმას სტრესისგან გამოწვეული ცვენისგან.",
     },
     {
-      image: "/nano-collagen/formula/vitamin-c.webp",
+      image: "/blog/nano-ingredients/vitamin-c-clean.webp",
       name: "ვიტამინი C",
       text: "ეხმარება ორგანიზმს ნანო-კოლაგენის სრულად ათვისებაში და მატებს თმას სიცოცხლეს.",
     },
     {
-      image: "/nano-collagen/formula/vitamin-d3.webp",
+      image: "/blog/nano-ingredients/vitamin-d3-clean.webp",
       name: "ვიტამინი D3",
       text: "კვებავს თმის ბოლქვებს, აძლიერებს თმის ძირებს და ხელს უწყობს ახალი თმის ზრდას.",
     },
     {
-      image: "/nano-collagen/formula/hyaluronic-acid.webp",
+      image: "/blog/nano-ingredients/hyaluronic-acid-clean.webp",
       name: "ჰიალურონის მჟავა",
       text: "ღრმად ატენიანებს თავის კანსა და თმის ღერს, აქრობს სიმშრალეს.",
     },
     {
-      image: "/nano-collagen/formula/vitamin-b5.webp",
+      image: "/blog/nano-ingredients/vitamin-b5-clean.webp",
       name: "ვიტამინი B5",
       text: "თმას ხდის უფრო რბილს, დამყოლს და მატებს ბუნებრივ მოცულობას.",
     },
