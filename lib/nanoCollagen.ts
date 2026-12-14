@@ -101,7 +101,7 @@ export const COMPARE = {
 
 // --------------------------------------------- 2. What's in each spoonful
 export const INGREDIENTS = {
-  title: ["თმის აღმდგენი", "9-ელემენტიანი", "კოდი"] as const,
+  title: ["თმის აღმდგენი", "9 შერჩეული", "ნუტრიენტი"] as const,
   subhead:
     "9 აქტიური კომპონენტი, რომლებიც ერთმანეთს აძლიერებენ — თითოეული მათგანი პასუხისმგებელია თმის სიმტკიცეზე, სიხშირესა და ბზინვარებაზე.",
   overview: "/nano-collagen/formula/formula-berry-powder.webp",
