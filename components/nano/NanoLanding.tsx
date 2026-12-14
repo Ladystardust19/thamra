@@ -372,21 +372,24 @@ function ComparisonMark({ included, featured }: { included: boolean; featured: b
 
 /* ==================== 2. ACTIVE INGREDIENTS ==================== */
 function Ingredients() {
-  const [titleStart, titleNumber, titleEnd] = INGREDIENTS.title;
+  const [titleStart, titleFocus, titleEnd] = INGREDIENTS.title;
 
   return (
     <section aria-labelledby="active-ingredients-heading" className="bg-paper px-5 py-20 md:px-8 md:py-28">
-      <div id="active-ingredients" className="mx-auto max-w-6xl scroll-mt-4">
+      <div id="active-ingredients" className="mx-auto max-w-6xl scroll-mt-24">
         <div className="grid items-center gap-5 overflow-hidden rounded-[2rem] border border-gold/20 bg-gradient-to-br from-burgundy-soft to-burgundy px-5 py-7 text-center sm:gap-8 sm:px-10 sm:py-9 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12 lg:px-16 lg:py-11 lg:text-left">
-          <div>
-            <h2
-              id="active-ingredients-heading"
-              className="text-balance font-display text-[1.7rem] font-normal leading-[1.15] text-cream-soft sm:text-[2.65rem] lg:text-[3.15rem]"
-            >
-              {titleStart} <span className="whitespace-nowrap">{titleNumber}</span>{" "}
-              {titleEnd}
+          <div className="min-w-0 [container-type:inline-size]">
+            <h2 id="active-ingredients-heading" className="font-display font-normal leading-[1.32] text-cream-soft">
+              <span className="mb-2 flex items-center justify-center gap-3 font-body text-[clamp(1rem,3.8cqw,1.375rem)] leading-relaxed text-[#efd4a1] lg:justify-start">
+                <span aria-hidden className="h-px w-8 bg-gold/70" />
+                {titleStart}
+                <span aria-hidden className="h-px w-8 bg-gold/70 lg:hidden" />
+              </span>{" "}
+              <span className="block text-balance text-[clamp(1.25rem,7.25cqw,2.875rem)]">
+                {titleFocus} {titleEnd}
+              </span>
             </h2>
-            <p className="mx-auto mt-5 max-w-xl font-body text-[15px] leading-relaxed text-cream-soft/85 lg:mx-0">
+            <p className="mx-auto mt-4 max-w-[34rem] text-pretty font-body text-[15px] leading-[1.8] text-cream-soft/90 sm:text-base lg:mx-0 lg:mt-5">
               {INGREDIENTS.subhead}
             </p>
           </div>

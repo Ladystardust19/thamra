@@ -45,14 +45,14 @@ export const BUNDLES = [
   {
     id: CATALOG_ID,
     badge: null as string | null,
-    title: "ერთი თვის კურსი",
+    title: "ერთი თვე",
     servings: "30 პორცია",
     note: "იდეალურია დასაწყებად",
   },
   {
     id: BUNDLE_3M_ID,
     badge: "ყველაზე პოპულარული" as string | null,
-    title: "3 თვის სრული კურსი",
+    title: "3 თვე",
     servings: "90 პორცია",
     note: "მაქსიმალური შედეგისთვის + სპეციალური ფასდაკლება",
   },
@@ -105,7 +105,7 @@ export const INGREDIENTS = {
   subhead:
     "9 აქტიური კომპონენტი, რომლებიც ერთმანეთს აძლიერებენ — თითოეული მათგანი პასუხისმგებელია თმის სიმტკიცეზე, სიხშირესა და ბზინვარებაზე.",
   overview: "/nano-collagen/formula/formula-berry-powder.webp",
-  chooseBundle: "შეარჩიე შენი კურსი",
+  chooseBundle: "აირჩიე ხანგრძლივობა",
   items: [
     {
       image: "/blog/nano-ingredients/nano-collagen-clean.webp",
