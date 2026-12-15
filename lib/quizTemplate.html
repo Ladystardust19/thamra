@@ -92,6 +92,19 @@
 .hours button{border:1px solid #dcc6b8;border-radius:12px;color:#541421;background:white}
 .hours button[aria-pressed=true]{background:#641e30;color:white}
 @media(prefers-reduced-motion:reduce){.fade-in{animation:none}html{scroll-behavior:auto}}
+
+.consult-offer{margin-top:32px;color:#fff3ec;font-size:15px;line-height:1.75}
+.consult-offer h2{color:#ffe3b5;font-weight:500;margin-bottom:16px}
+.consult-offer ol{counter-reset:benefit}
+.consult-offer ol>li{counter-increment:benefit;position:relative;border-top:1px solid #ffdfb238;padding:22px 0 22px 44px}
+.consult-offer ol>li::before{content:counter(benefit,decimal-leading-zero);color:#f3ce92;font:500 21px/1.25 Georgia,serif;position:absolute;left:0}
+.consult-offer h3{font-size:17px;line-height:1.55;font-weight:600;color:white;margin-bottom:8px;text-wrap:balance}
+.consult-offer ul{list-style:disc;padding-left:18px}
+.consult-offer ul li{margin-top:9px}
+.consult-offer li::marker{color:#f3ce92}
+.consult-price{border-top:1px solid #ffdfb238;text-align:center;padding:18px 0}
+.consult-price strong{font-size:24px;color:#ffe3b5;white-space:nowrap}
+@media(max-width:480px){.consult-offer ol>li{padding-left:0}.consult-offer ol>li::before{position:static;display:block;margin-bottom:8px}}
 </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-burgundy/15 selection:text-burgundy-deep">
@@ -1351,50 +1364,36 @@ ${state.unlockedPaid ? "" : `
                 </ul>
               </div>
 
-              <div class="text-xs font-bold uppercase tracking-wider text-cream/80 mb-3">
-                რას მიიღებ 90 ₾ პროგრამაში:
-              </div>
-
-              <div class="space-y-3 mb-6">
-                <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
-                  <div class="flex items-start gap-3">
-                    <span class="w-6 h-6 rounded-full bg-cta-gold text-burgundy-deep text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-                    <div class="flex-1">
-                      <div class="text-sm font-semibold text-white">შენი პასუხების დეტალური განხილვა</div>
-                      <p class="text-xs text-cream/85 mt-1 leading-relaxed">
-                        ნახავ, რომელი ფაქტორები გამოიკვეთა შენს პასუხებში და რა საკითხები ღირს ექსპერტთან განხილვად.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
-                  <div class="flex items-start gap-3">
-                    <span class="w-6 h-6 rounded-full bg-cta-gold text-burgundy-deep text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-                    <div class="flex-1">
-                      <div class="text-sm font-semibold text-white">შენი ორგანიზმის საჭიროებების რუკა და 90-დღიანი გეგმა</div>
-                      <p class="text-xs text-cream/85 mt-1 leading-relaxed">
-                        შენი პასუხების მიხედვით ზუსტად გეცოდინება, რა ტიპის შინაგანი მხარდაჭერა სჭირდება თმას და რა ნაბიჯები უნდა გადადგა მომდევნო 3 თვის განმავლობაში.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="bg-white/15 rounded-2xl p-4 border border-white/20">
-                  <div class="flex items-start gap-3 mb-2.5">
-                    <span class="w-6 h-6 rounded-full bg-cta-gold text-burgundy-deep text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-                    <div class="text-sm font-semibold text-white leading-snug">ვიდეოკონსულტაცია THAMRA-ს თმის ექსპერტთან</div>
-                  </div>
-                  <ul class="space-y-1.5 text-xs text-cream/90 leading-relaxed pl-9">
-                    <li class="flex items-start gap-2"><span class="text-cta-gold font-bold">•</span><span>თმის სიმკვრივისა და შენ მიერ შემჩნეული ცვლილებების განხილვა</span></li>
-                    <li class="flex items-start gap-2"><span class="text-cta-gold font-bold">•</span><span>თმის მდგომარეობაზე მოქმედი 6 მთავარი ფაქტორის შეჯამება</span></li>
-                    <li class="flex items-start gap-2"><span class="text-cta-gold font-bold">•</span><span>შენი ამჟამინდელი მოვლის საშუალებებისა და რუტინის გადახედვა</span></li>
-                    <li class="flex items-start gap-2"><span class="text-cta-gold font-bold">•</span><span>შენს თმაზე მორგებული 90-დღიანი აღდგენის პროგრამის შერჩევა</span></li>
-                  </ul>
-                </div>
-              </div>
-
+              <section class="consult-offer" aria-labelledby="consult-heading">
+                <h2 id="consult-heading" class="font-serif">რას მოიცავს კონსულტაცია?</h2>
+                <ol>
+                  <li>
+                    <h3>თმის ცვენის მიზეზების სიღრმისეული შეფასება</h3>
+                    <p>თამრას თმის ექსპერტი შენთან ერთად განიხილავს, რა შეიძლება იწვევდეს თმის ცვენასა და გათხელებას, რატომ ვერ მიიღე სასურველი შედეგი აქამდე და საიდან უნდა დაიწყო აღდგენა.</p>
+                  </li>
+                  <li>
+                    <h3>შენი თმის საჭიროებების ინდივიდუალური რუკა</h3>
+                    <p>გაიგებ, რა როლი აქვს შენს შემთხვევაში კვებას, სტრესს, ძილს, ჰორმონალურ ცვლილებებსა და ყოველდღიურ მოვლას. რა მიმართულებით სჭირდება შენს თმას მხარდაჭერა და რაზე აღარ ღირს დროისა და თანხის დახარჯვა.</p>
+                  </li>
+                  <li>
+                    <h3>45-წუთიანი ვიდეოკონსულტაცია THAMRA-ს თმის ექსპერტთან</h3>
+                    <p>ინდივიდუალური შეხვედრის დროს:</p>
+                    <ul>
+                      <li>განიხილავთ თმის სიმკვრივესა და შენ მიერ შემჩნეულ ცვლილებებს.</li>
+                      <li>შეაფასებთ აქამდე გამოყენებულ საშუალებებსა და მათ შედეგებს.</li>
+                      <li>გადახედავთ შენს ყოველდღიურ მოვლის რუტინას.</li>
+                      <li>მიიღებ პასუხებს შენთვის მნიშვნელოვან კითხვებზე.</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <h3>შენზე მორგებული თმის აღდგენის 90-დღიანი პროტოკოლი</h3>
+                    <p>მიიღებ ეტაპობრივ გეგმას მომდევნო სამი თვისთვის — როგორ მოუარო თმას, რა შეცვალო ყოველდღიურ ცხოვრებაში და როგორ დააკვირდე საკუთარ პროგრესს.</p>
+                  </li>
+                </ol>
+                <p class="consult-price"><strong>90 ₾</strong> · ერთჯერადი გადახდა</p>
+              </section>
               <button type="button" onclick="openPaymentModal()" class="w-full py-4 px-5 rounded-2xl bg-cta-gold hover:bg-cta-goldHover text-burgundy-deep font-bold text-[15px] shadow-ctagold transition-all active:scale-[0.985]">
-                დაჯავშნე კონსულტაცია და მიიღე გეგმა (90 ₾)
+                მიიღე შენი პერსონალური პროტოკოლი და დაჯავშნე კონსულტაცია →
               </button>
             </div>
           </div>
