@@ -13,20 +13,14 @@ export async function POST(req: NextRequest) {
   if (email.length > 254 || !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email) ||
       !/^5[0-9]{8}$/.test(phone)) return fail(400);
 
-  const submittedAt = new Date().toISOString();
-  const optedIn = body.newsletter === true;
   try {
     const { error } = await getSupabaseAdmin().from("quiz_leads").insert({
       name: "თმის ტესტი · ზარი არ მოუთხოვია",
       phone: "+995" + phone,
       email,
-      answers: {
-        source: "free-quiz-contact",
-        newsletterOptIn: optedIn,
-        ...(optedIn ? { newsletterOptInAt: submittedAt, newsletterConsentText: "მსურს ელფოსტით მივიღო THAMRA-ს რჩევები და შეთავაზებები." } : {}),
-      },
+      answers: { source: "free-quiz-contact" },
       session_id: crypto.randomUUID(),
-      submitted_at: submittedAt,
+      submitted_at: new Date().toISOString(),
     });
     if (error) return fail(503);
     return NextResponse.json({ ok: true });
