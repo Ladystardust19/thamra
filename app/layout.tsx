@@ -49,6 +49,12 @@ const fontVars = `${cormorant.variable} ${jost.variable} ${notoSerifGeorgian.var
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  icons: {
+    icon: [
+      { url: "/favicon.png", type: "image/png", sizes: "96x96" },
+      { url: "/favicon.webp", type: "image/webp", sizes: "192x192" },
+    ],
+  },
   title: "თამრა (THAMRA) — ქალის თმის უჯრედული აღდგენა",
 };
 
