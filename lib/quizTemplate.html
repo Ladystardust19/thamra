@@ -397,6 +397,7 @@
     }
 
     function startQuiz() {
+      try { sessionStorage.removeItem('thamra-report-code'); } catch { /* Private mode */ }
       state.screen = 'quiz';
       state.stepIndex = 0;
       state.history = [];
@@ -588,10 +589,10 @@
           score: stressScore,
           status: getStatus(stressScore),
           desc: stressScore >= 70
-            ? 'მაღალი სტრესი და წყვეტილი ძილი ზრდის სტრესის ჰორმონს. ამ დროს თმის ძირი ნაადრევად გადადის დასვენების ფაზაში.'
+            ? 'მაღალი სტრესი და წყვეტილი ძილი თმის ძირებს ნაადრევად გიძინებს — ამის გამო ცვენა გიძლიერდება და ახალი თმა აღარ გეზრდება.'
             : stressScore >= 45
-            ? 'პერიოდული დაძაბულობა და არასრულფასოვანი ძილი ანელებს ღამის აღდგენის პროცესს.'
-            : 'სტრესისა და ძილის ბალანსი ამ ეტაპზე თმისთვის ხელსაყრელ ფონს ქმნის.'
+            ? 'პერიოდული დაძაბულობა და არასაკმარისი ძილი გინელებს თმის ღამის აღდგენას და ზრდას.'
+            : 'სტრესისა და ძილის ბალანსი ახლა თმის ზრდაში ხელს გიწყობს.'
         },
         {
           id: 'energy',
@@ -599,10 +600,10 @@
           score: energyScore,
           status: getStatus(energyScore),
           desc: energyScore >= 70
-            ? 'დაბალი ენერგია მიუთითებს, რომ უჯრედული განახლებისთვის სხეულს რესურსი არ ჰყოფნის. თმის ბოლქვში გაყოფა ნელდება.'
+            ? 'დაბალი ენერგია აჩვენებს, რომ ორგანიზმს ძალა არ გყოფნის — ამ დროს სხეული თმის ზრდას გიჩერებს და მთელ მარაგს სხვა ორგანოებს ახმარს.'
             : energyScore >= 45
-            ? 'დღის განმავლობაში ენერგიის ვარდნა აჩვენებს, რომ ორგანიზმს შინაგანი მხარდაჭერა სჭირდება.'
-            : 'ენერგიის დონე სტაბილურია, რაც თმის ზრდისთვის კარგი საფუძველია.'
+            ? 'დღის განმავლობაში ენერგიის ვარდნა მიუთითებს, რომ თმის გასაძლიერებლად ორგანიზმს შინაგანი შევსება გჭირდება.'
+            : 'ენერგიის დონე სტაბილური გაქვს, რაც თმის ზრდისთვის კარგ საფუძველს გიქმნის.'
         },
         {
           id: 'hormones',
@@ -610,10 +611,10 @@
           score: hormoneScore,
           status: getStatus(hormoneScore),
           desc: hormoneScore >= 70
-            ? 'ცხოვრების ამ ეტაპზე ჰორმონალური რყევები პირდაპირ მოქმედებს თმის ძირის მგრძნობელობასა და ზრდის ხანგრძლივობაზე.'
+            ? 'ცხოვრების ამ ეტაპზე ჰორმონალური ცვლილებები პირდაპირ გიწვევს თმის ცვენას და ხელს გიშლის ახალი, სქელი ღერების ამოსვლაში.'
             : hormoneScore >= 45
-            ? 'ჰორმონალური ბალანსი მოითხოვს ყურადღებას, რათა ახალი ღერები არ დაწვრილდეს.'
-            : 'ჰორმონალური ფონი ამ ეტაპზე მკვეთრ ზეწოლას არ ახდენს.'
+            ? 'ჰორმონალურ ბალანსს ყურადღება სჭირდება, რომ თმა არ გაგითხელდეს და ახალი ღერები არ დაგიწვრილდეს.'
+            : 'ჰორმონალური ფონი ამ ეტაპზე თმაზე ხელს არ გიშლის.'
         },
         {
           id: 'nutrition',
@@ -621,10 +622,10 @@
           score: nutritionScore,
           status: getStatus(nutritionScore),
           desc: nutritionScore >= 70
-            ? 'წონის კლება ან მკაცრი დიეტა მკვეთრად ამცირებს ცილისა და მიკროელემენტების ნაკადს თმის ძირისკენ.'
+            ? 'წონის კლება ან მკაცრი დიეტა შენს თმას ართმევს მთავარ საშენ მასალას (ცილასა და ვიტამინებს), რის გამოც თმა გითხელდება და გცვივა.'
             : nutritionScore >= 45
-            ? 'არარეგულარული კვების გამო თმა ყოველდღიურად ვერ იღებს საკმარის საშენ მასალას.'
-            : 'კვების რეჟიმი დაბალანსებულია და კარგ ბაზას ქმნის.'
+            ? 'არარეგულარული კვების გამო თმა ყოველდღიურად ვერ იღებს საკმარის საკვებს, ამიტომ ღერები გისუსტდება და გემტვრევა.'
+            : 'კვების რეჟიმი დაბალანსებული გაქვს რაც თმას კარგად კვებავს.'
         },
         {
           id: 'lifestyle',
@@ -632,12 +633,12 @@
           score: lifestyleScore,
           status: getStatus(lifestyleScore),
           desc: lifestyleScore >= 70 && a.q10 === 'მგრძნობიარე'
-            ? 'თავის კანის მგრძნობელობა და გაღიზიანება'
+            ? 'თავის კანი გაღიზიანებული და მგრძნობიარე გაქვს, რაც გისუსტებს თმის ძირებს და გიჩქარებს ცვენას.'
             : lifestyleScore >= 70
-            ? 'გამომშრალი თავის კანი და ხშირი თერმული დამუშავება აზიანებს როგორც კანის ბარიერს, ისე ღერის სიმტკიცეს.'
+            ? 'გამომშრალი თავის კანი და ხშირი ფენი თუ უთო გიზიანებს კანის დამცავ ფენას, რის გამოც ღერი გიშრება, შუაზე გიტყდება და გცვივა.'
             : lifestyleScore >= 45
-            ? 'თავის კანის მდგომარეობა და მოვლის ჩვევები ზომიერ დატვირთვას ქმნის თმაზე.'
-            : 'თავის კანი და გარეგანი მოვლა კარგ ბალანსშია.'
+            ? 'თავის კანის მდგომარეობა და მოვლის ჩვევები ზედმეტად გიტვირთავს თმას და ხელს უშლის მის სიჯანსაღეს.'
+            : 'თავის კანი და გარეგანი მოვლა კარგ ბალანსში გაქვს.'
         },
         {
           id: 'aging',
@@ -645,10 +646,10 @@
           score: agingScore,
           status: getStatus(agingScore),
           desc: agingScore >= 70
-            ? 'თმის ძირის ირგვლივ საყრდენი ქსოვილი დასუსტებულია, რის გამოც ახალი ღერები უფრო ნელა და წვრილად ამოდის.'
+            ? 'თმის ძირებს ძალა და სიმტკიცე აკლია, რის გამოც თმა ადვილად გცვივა, ახალი ღერები კი უფრო ნელა და წვრილად ამოგდის.'
             : agingScore >= 45
-            ? 'ასაკობრივი ცვლილებების ფონზე კოლაგენის მარაგი თანდათან მცირდება და პროფილაქტიკური გაძლიერება საჭიროა.'
-            : 'ძირების განახლების პოტენციალი მაღალია და მარტივად შენარჩუნებადია.'
+            ? 'ასაკთან ერთად ორგანიზმში კოლაგენი და მისი ათვისებადობა გიმცირდება. ამიტომ თმას დამატებითი გაძლიერება სჭირდება, ისეთი ფორმით, რომელსაც ორგანიზმი მართლა აითვისებს და თმა აღარ გაგითხელდება.'
+            : 'ახალი თმის ამოსვლის და განახლების ძალა კარგი გაქვს.'
         }
       ];
 
@@ -746,25 +747,62 @@
       return { factors, sortedFactors, needsSupportCount, profile };
     }
 
-    function signalCopy(id, tip) {
-      const answer = state.answers[id];
-      const label = STEPS.find(step => step.id === id).options.find(option => option.value === answer).label;
-      const lead = {
-        'ღამით გამოღვიძება': 'შენ აღნიშნე, რომ ძილი ხშირად გიწყდება.',
-        'მშრალი': 'შენ აღნიშნე, რომ თავის კანი გეჭიმება ან გიშრება.',
-        'არარეგულარული': 'შენ აღნიშნე, რომ კვება ხშირად არარეგულარულია.'
-      }[answer] || 'შენ აღნიშნე, რომ... „' + label + '“';
-      return { lead, tip };
+    function buildBodySignals(a) {
+      const cards = [];
+      function add(text) {
+        const end = text.indexOf('. ') + 1;
+        cards.push({ lead: text.slice(0, end), tip: text.slice(end + 1) });
+      }
+
+      if (a.q3 === 'მშობიარობის შემდგომი პერიოდი' && a.q3b !== '1 წელზე მეტი') {
+        add('შენ აღნიშნე, რომ ახლახან იმშობიარე. მშობიარობის შემდეგ ორგანიზმში ჰორმონები მკვეთრად იცვლება და თმა ერთბაშად იწყებს ცვენას. ამ დროს თმის ძირებს სწრაფი შინაგანი შევსება სჭირდება, რომ თმა არ გათხელდეს და ახალი ღერები დროულად ამოვიდეს.');
+      }
+      if (a.q3 === 'პერიმენოპაუზა ან მენოპაუზა' || (['45-54', '55+'].includes(a.q2) && a.q3 === 'არცერთი ჩამოთვლილი')) {
+        add('შენ აღნიშნე, რომ ახლა ორგანიზმში ჰორმონალური გარდაქმნის ეტაპი გაქვს. ამ პერიოდში თმის ღერი ბუნებრივად თხელდება, კარგავს სიმკვრივეს და უფრო ნელა იზრდება. ჩვეულებრივი შამპუნები ამას ვერ ცვლის, რადგან თმას შიგნიდან სჭირდება გაძლიერება.');
+      }
+      if (['მაღალი', 'ქრონიკული'].includes(a.q4)) {
+        add('შენ აღნიშნე, რომ ბოლო თვეებში მაღალი სტრესი გქონდა. ძლიერი სტრესი თმის ძირებს „ძილის რეჟიმში“ აგდებს და ზუსტად 2–3 თვის შემდეგ იწყება ძლიერი ცვენა. სანამ ძირებს სწორად არ გამოვაღვიძებთ, ცვენა თავისით არ გაჩერდება.');
+      }
+      if (['ღამით გამოღვიძება', 'გამოუძინებელი'].includes(a.q5)) {
+        add('შენ აღნიშნე, რომ ბოლო პერიოდში ძილი გიწყდება ან არ გყოფნის. სწორედ ღრმა ძილის დროს იზრდება და ძლიერდება თმა. როცა ძილი ირღვევა, ახალი თმის ამოსვლა ნელდება და ღერები სუსტდება.');
+      }
+      if (['დაბალი', 'შუადღის ვარდნა'].includes(a.q6)) {
+        add('შენ აღნიშნე, რომ დღის განმავლობაში ენერგია გეცლება. როცა სხეულს ძალა აკლია, ის მთელ მარაგს სხვა ორგანოებს ახმარს, თმას კი საკვები აღარ რჩება. ამის გამო თმა თხელდება და ცვენა ძლიერდება.');
+      }
+      if (a.q7 === 'არარეგულარული') {
+        add('შენ აღნიშნე, რომ კვება არარეგულარულია ან ცილას ნაკლებად იღებ. თმის ღერი თითქმის მთლიანად ცილისგან შედგება. როცა ორგანიზმს ცილა აკლია, თმას ასაშენებელი მასალა აღარ აქვს — ღერები თხელდება და ადვილად ტყდება.');
+      }
+      if (a.q10 === 'მშრალი') {
+        add('შენ აღნიშნე, რომ თავის კანი გიშრება და გეჭიმება. გამომშრალ და დაჭიმულ კანში სისხლი კარგად ვეღარ მოძრაობს, ამიტომ თმის ძირამდე საკვები ნივთიერებები ვეღარ მიდის. შედეგად თმა სუსტდება და ცვივა.');
+      }
+      if (a.q10 === 'ცხიმიანი') {
+        add('შენ აღნიშნე, რომ თავის კანი სწრაფად გიცხიმიანდება ან გექერცლება. როცა თავის კანის ბალანსი დარღვეულია, თმის ძირები იხშობა და სუნთქვა უჭირს. ამის გამო თმა სწრაფად კარგავს მოცულობას და ახალი ღერები სუსტი ამოდის.');
+      }
+      if (a.q11 === 'ხშირად') {
+        add('შენ აღნიშნე, რომ თმას ხშირად იღებავ ან ცხელი ხელსაწყოებით ისწორებ. მაღალი ტემპერატურა და საღებავი თმის გარე ფენას აზიანებს, ღერი შრება, შუაზე ტყდება და თმა სიგრძეში ვეღარ იზრდება.');
+      }
+      if (a.q8 === 'ცვენა') {
+        add('შენ აღნიშნე, რომ თმა ჩვეულებრივზე მეტად გცვივა. ეს ნიშნავს, რომ თმის ძირები ვეღარ იჭერენ ღერს და ვადაზე ადრე უშვებენ. სწორი შინაგანი მხარდაჭერის გარეშე ცვენა შეიძლება თვეობით გაგრძელდეს.');
+      }
+      if (a.q8 === 'შეთხელება' || (a.q8 !== 'პრევენცია' && a.q9?.some(zone => ['გაყოფის ხაზზე', 'შუბლის ხაზსა და საფეთქლებზე'].includes(zone)))) {
+        add('შენ აღნიშნე, რომ თმა გაგითხელდა და მოცულობა დაკარგა. როცა თმის ძირებს საკვები აკლია, ახალი ღერები უფრო წვრილი და სუსტი ამოდის, რის გამოც თმა ვიზუალურად მეჩხერი ჩანს.');
+      }
+      if (a.q8 === 'მტვრევადობა') {
+        add('შენ აღნიშნე, რომ თმა გემტვრევა და გამომშრალია. როცა თმას შიგნიდან სიმტკიცე აკლია, ის ბოლოებში და შუა ნაწილში ტყდება, ამიტომ რამდენიც არ უნდა გაიზარდოს, სიგრძე მაინც არ ემატება.');
+      }
+      if (a.q12 === 'no_result' && a.methods?.some(method => method === 'topical' || method === 'supplements')) {
+        add('შენ აღნიშნე, რომ უკვე სცადე სხვადასხვა საშუალება, მაგრამ სასურველი შედეგი ვერ მიიღე. ეს იმიტომ ხდება, რომ ერთი შამპუნი ან ზოგადი ვიტამინი ვერ ფარავს ერთდროულად რამდენიმე მიზეზს. სწორედ ამიტომ გჭირდება ზუსტი, შენზე მორგებული თანმიმდევრობა.');
+      }
+      return cards;
     }
 
-    function buildBodySignals() {
+    function buildPaidIngredients() {
       const a = state.answers;
       const signals = [];
 
       if (a.q6 === 'დაბალი' || a.q6 === 'შუადღის ვარდნა') {
         signals.push({
           title: 'დაბალი ენერგია დღის განმავლობაში',
-          freeText: signalCopy('q6', 'ენერგიის კლებისას თმის ბოლქვში უჯრედების გაყოფა ნელდება. ამის გამო ახალი ღერები უფრო ნელა, სუსტი და წვრილი ამოდის.'),
           paidIngredient: 'ვიტამინი D3 და B5 (პანთოტენის მჟავა)',
           paidText: 'დაბალი ენერგია და შენელებული ზრდა პირდაპირ უკავშირდება D3-ისა და B5-ის მარაგებს, რომლებიც უჯრედულ ენერგიასა და ბოლქვის აქტივობას მართავს.'
         });
@@ -773,7 +811,6 @@
       if (a.q5 === 'ღამით გამოღვიძება' || a.q5 === 'გამოუძინებელი' || a.q5 === 'ჩაძინება მიჭირს') {
         signals.push({
           title: 'წყვეტილი ან არასაკმარისი ძილი',
-          freeText: signalCopy('q5', 'ირღვევა ძილის ჰორმონის ბალანსი და იმატებს სტრესის ჰორმონი. სწორედ ღრმა ძილის ფაზაში ხდება ქსოვილების აღდგენა. წყვეტილი ძილი ამ პროცესს აჩერებს.'),
           paidIngredient: 'L-თეანინი',
           paidText: 'L-თეანინი ეხმარება ნერვულ სისტემას დამშვიდებაში, ამცირებს სტრესის ფონს და ხელს უწყობს ღამის აღდგენის ფაზას.'
         });
@@ -782,12 +819,10 @@
       if (a.q10 === 'მგრძნობიარე') {
         signals.push({
           title: 'თავის კანის მგრძნობელობა და გაღიზიანება',
-          freeText: signalCopy('q10', 'თავის კანის მგრძნობელობა და გაღიზიანება'),
         });
       } else if (a.q10 === 'მშრალი') {
         signals.push({
           title: 'თავის კანის სიმშრალე და დაჭიმულობა',
-          freeText: signalCopy('q10', 'დაჭიმულ კანში სისხლი კარგად ვეღარ მოძრაობს და თმის ძირამდე საკვები ვეღარ მიდის.'),
           paidIngredient: 'ჰიალურონის მჟავა და ნანო-კოლაგენი',
           paidText: 'ჰიალურონი და დაბალმოლეკულური ნანო-კოლაგენი აღადგენს კანის ღრმა დატენიანებას და აუმჯობესებს თმის ძირის გარემოს.'
         });
@@ -796,7 +831,6 @@
       if (a.q4 === 'მაღალი' || a.q4 === 'ქრონიკული') {
         signals.push({
           title: 'მაღალი სტრესის ფონი',
-          freeText: signalCopy('q4', 'ხანგრძლივი დაძაბულობა ავიწროებს თავის კანის წვრილ სისხლძარღვებს. თმის ძირები ნაადრევად წყვეტს ზრდას და ცვენის ფაზაში გადადის.'),
           paidIngredient: 'L-თეანინი და B ჯგუფის მხარდაჭერა',
           paidText: 'სტრესით გამოწვეული სპაზმის შესამცირებლად აუცილებელია ნერვული სისტემის დამშვიდება და ბოლქვის მიკროკვების გაძლიერება.'
         });
@@ -805,7 +839,6 @@
       if (a.q7 === 'დიეტა' || a.q7 === 'არარეგულარული') {
         signals.push({
           title: 'ცილისა და კვების დეფიციტი',
-          freeText: signalCopy('q7', 'როცა კვება არარეგულარულია ან კალორიები მკვეთრად იკლებს, თმის ღერის ასაშენებლად საჭირო მასალა აღარ რჩება. ღერები თხელდება და ადვილად ტყდება.'),
           paidIngredient: 'ნანო-კოლაგენი, კერატინი და თუთია',
           paidText: 'კოლაგენის პეპტიდები, ბიოაქტიური კერატინი და თუთია პირდაპირ ავსებს თმის ღერის მთავარ საშენ სტრუქტურას.'
         });
@@ -814,7 +847,6 @@
       if (signals.length === 0 && a.q7 === 'დაბალანსებული') {
         signals.push({
           title: 'ყოველდღიური დატვირთვა და სიმკვრივის დაცვა',
-          freeText: signalCopy('q7', 'მაშინაც კი, როცა მკვეთრი ჩივილი არ გაქვს, გარემო ფაქტორები და ასაკობრივი ცვლილებები თმის ძირის რესურსს ნელ-ნელა ამცირებს.'),
           paidIngredient: 'ნანო-კოლაგენი, კერატინი და ბიოტინი',
           paidText: 'ეს კომბინაცია ინარჩუნებს ძირის სიმკვრივეს და იცავს თმას ნაადრევი დათხელებისგან.'
         });
@@ -823,13 +855,31 @@
       return signals.slice(0, 3);
     }
 
+    // Next/font CSS is scoped to the parent page. Reuse only its font faces in the iframe.
+    if (parent !== window && document.referrer !== 'about:blank') {
+      try {
+        const parentRoot = parent.document.documentElement;
+        const fontStyle = document.createElement('style');
+        for (const sheet of parent.document.styleSheets) {
+          if (!sheet.href || new URL(sheet.href).origin === location.origin) {
+            fontStyle.textContent += Array.from(sheet.cssRules).filter(rule => rule.type === CSSRule.FONT_FACE_RULE).map(rule => rule.cssText).join('\n');
+          }
+        }
+        document.head.append(fontStyle);
+        for (const key of ['--font-ge-serif','--font-ge-sans','--font-jost','--font-cormorant']) {
+          const value = parent.getComputedStyle(parentRoot).getPropertyValue(key);
+          if(value) document.documentElement.style.setProperty(key,value);
+        }
+      } catch { /* Standalone reports use the local Georgian fonts. */ }
+    }
     const bookingLabel = 'დაჯავშნე კონსულტაცია – 90 ₾';
     const footer = document.getElementById('sticky-footer');
     const resultsRoot = document.getElementById('app-root');
     function syncDock() {
       if (!document.body.classList.contains('free-results')) return;
       const main = document.getElementById('main-booking');
-      const visible = main && main.getBoundingClientRect().top <= resultsRoot.getBoundingClientRect().bottom;
+      const visible = main && (main.getBoundingClientRect().bottom >= resultsRoot.getBoundingClientRect().top ||
+        document.getElementById('quiz-payment').getBoundingClientRect().top <= resultsRoot.getBoundingClientRect().bottom);
       footer.classList.toggle('concealed', visible);
     }
     resultsRoot.addEventListener('scroll', syncDock, { passive:true });
@@ -845,35 +895,6 @@
       syncDock();
     }
 
-    function buildExperienceBlock(analysis) {
-      const exp = state.answers.q12;
-      if (exp === 'no_result') {
-        return {
-          title: 'რატომ არ მოგცა შედეგი წინა საშუალებებმა',
-          text: `შენი პასუხების მიხედვით მთავარი მიზეზი შინაგან ფაქტორებშია (${analysis.sortedFactors[0].name.toLowerCase()}). გარეგანი შამპუნები და ზეთები მხოლოდ ზედაპირზე მოქმედებს. ჩვეულებრივი დანამატების დიდი მოლეკულები კი ხშირად სრულად ვერ აღწევს თმის ბოლქვამდე. სწორედ ამიტომ გჭირდება მაღალი ათვისების, ნანო-ფორმულის კომპლექსური მხარდაჭერა.`
-        };
-      }
-      if (exp === 'temporary') {
-        return {
-          title: STEPS.find(step => step.id === 'q12').title,
-          text: STEPS.find(step => step.id === 'q12').options.find(option => option.value === exp).label
-        };
-      }
-      if (exp === 'using_now') {
-        return {
-          title: 'რით განსხვავდება THAMRA DA-1 იმისგან, რასაც ახლა იყენებ',
-          text: 'უმეტესობა სტანდარტული საშუალებებისა მხოლოდ ერთ მიმართულებაზე მუშაობს. THAMRA Nano-Collagen Hair Active DA-1 აერთიანებს დაბალმოლეკულურ ნანო-კოლაგენს, კერატინს, ჰიალურონს, L-თეანინს და მთავარ ვიტამინებს ერთ ყოველდღიურ დოზაში, რათა ერთდროულად დაუჭიროს მხარი როგორც ძირის საყრდენს, ისე ზრდის ციკლს.'
-        };
-      }
-      return {
-        title: 'რატომ ჯობს სწორი ნაბიჯით დაწყება ახლავე',
-        text: 'თმის ცვლილება ყოველთვის რამდენიმე თვით ადრე იწყება, ვიდრე სარკეში გამოჩნდება. როცა თავიდანვე სწორ, კომპლექსურ შინაგან მხარდაჭერას ირჩევ, თავიდან იცილებ თვეობით ექსპერიმენტებს და ძირებს დროულად უბრუნებ საჭირო რესურსს.'
-      };
-    }
-
-    // =========================================================================
-    // 5. RENDERING ENGINE
-    // =========================================================================
     function render() {
       const root = document.getElementById('app-root');
       const backBtn = document.getElementById('header-back-btn');
@@ -1105,115 +1126,196 @@
       `;
     }
 
-    function renderResultsContainer() {
-      const analysis = computeAnalysis();
-      const reportHeader = state.unlockedPaid ? `
-        <section class="report-head">
-          <small>THAMRA</small>
-          <h2>შენი თმის შეფასება</h2>
-          <p>45-წუთიანი ვიდეოკონსულტაცია THAMRA-ს თმის ექსპერტთან</p>
-          <button onclick="document.getElementById('consult-time').focus()">აირჩიე შეხვედრის დრო <span>↓</span></button>
-        </section>
-      ` : '';
-
-      return `
-        <div class="fade-in">
-          ${reportHeader}
-          <section id="initial">${renderFreeReport(analysis)}</section>
-          ${state.unlockedPaid ? renderPaidReport(analysis) : renderPayment()}
-        </div>
-      `;
+    // Keep the six existing scores intact. This display index is descriptive only.
+    function editorialProfile({factors, sortedFactors}, a) {
+      const score = Object.fromEntries(factors.map(f => [f.id, f.score]));
+      const index = 100 - Math.round(factors.reduce((sum,f) => sum + f.score, 0) / factors.length);
+      const pregnancy = a.q3 === 'ორსულობა ან მისი დაგეგმვა';
+      const postpartum = a.q3 === 'მშობიარობის შემდგომი პერიოდი';
+      const menopause = a.q3 === 'პერიმენოპაუზა ან მენოპაუზა';
+      const changes = {
+        'ცვენა': 'დაბანისას ან დავარცხნისას ჩვეულებრივზე მეტ თმას ამჩნევ.',
+        'შეთხელება': 'თმა თანდათან გაგითხელდა და ვარცხნილობას ძველი მოცულობა აკლია.',
+        'მტვრევადობა': 'შენს თმას განსაკუთრებით სიგრძეზე ეტყობა სიმშრალე და ღერები ადვილად ტყდება.',
+        'პრევენცია': 'შენი მთავარი სურვილია, თმას დღევანდელი სისქე და მოცულობა შეუნარჩუნო.'
+      };
+      const headings = {
+        stress:'სტრესი და თმის ზრდის რიტმი', energy:'ენერგია და თმის განახლება',
+        hormones:'თმა ჰორმონალური ცვლილებების პერიოდში', nutrition:'კვება და თმის ზრდა',
+        lifestyle:'თავის კანის კომფორტი და თმის სიმტკიცე', aging:'თმის სისქე და მოცულობა'
+      };
+      const primary = sortedFactors[0].id;
+      const title = postpartum ? 'თმის განახლება მშობიარობის შემდეგ' : pregnancy ? 'თმის მოვლა ცხოვრების ახალ ეტაპზე'
+        : score.hormones >= 70 && score.stress >= 70 ? 'ჰორმონალური ცვლილებები და სტრესი'
+        : a.q8 === 'პრევენცია' ? 'თმის სიმკვრივის შენარჩუნება'
+        : a.q8 === 'მტვრევადობა' ? 'თმის სიმტკიცე და სიგრძის შენარჩუნება' : headings[primary];
+      const context = score.stress >= 45 && score.hormones >= 70
+        ? 'ჰორმონულმა ცვლილებებმა და ხანგრძლივმა სტრესმა შეიძლება ერთად შეცვალოს თმის ფოლიკულის ზრდისა და მოსვენების რიტმი.'
+        : a.q8 === 'მტვრევადობა' ? 'როცა ღერი სიგრძეზე ტყდება, თმის ძირიდან ზრდა შეიძლება ჩვეულებრივ გრძელდებოდეს.'
+        : score.stress >= 45 || score.energy >= 45 ? 'თმის ძირის ზრდის ციკლის უკეთ გასაგებად შენს ძილს, სტრესსა და დღის განმავლობაში ენერგიის ცვლილებებს ერთად განვიხილავთ.'
+        : 'შენი თმის ზრდის რიტმის გასაგებად მნიშვნელოვანია, როგორ იცვლება ღერის სისქე და თავის კანის მდგომარეობა დროთა განმავლობაში.';
+      const slug = pregnancy || postpartum ? null : menopause ? 'venice'
+        : (primary === 'energy' || (primary === 'aging' && ['35-44','45-54','55+'].includes(a.q2))) ? 'hair-cell-nad' : 'nano-collagen';
+      return { index, title, summary: changes[a.q8] + ' ' + context,
+        product: access.editorial.products.find(f => f.slug === slug),
+      };
+    }
+    function reportId() {
+      // A display reference only. Never use the code to authorize report access.
+      const generated = crypto.randomUUID().slice(0,8).toUpperCase();
+      try {
+        const code = sessionStorage.getItem('thamra-report-code') || generated;
+        const safe = /^[A-F0-9]{8}$/.test(code) ? code : generated;
+        sessionStorage.setItem('thamra-report-code',safe);
+        return safe;
+      } catch { return generated; }
+    }
+    function photo({src,srcSet,sizes}, alt, style='') {
+      return `<img src="${src}" srcset="${srcSet}" sizes="${sizes}" alt="${alt}" style="${style}" loading="lazy" decoding="async">`;
     }
 
-    function animateResultVisuals() {
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          document.querySelectorAll('.score-bar-fill').forEach(el => {
-            el.style.width = el.dataset.target + '%';
-          });
-          const gauge = document.getElementById('hero-gauge-circle');
-          if (gauge) {
-            gauge.style.strokeDashoffset = gauge.dataset.target;
-          }
-        }, 120);
-      });
-    }
-
-    // =========================================================================
-    // 6. FREE REPORT (HOOK -> PROOF -> VALUE -> 90 ₾ CTA -> LOOP)
-    // =========================================================================
-    function renderFreeReport(analysis) {
-      const { factors, needsSupportCount: count, profile } = analysis;
+    function renderReading(analysis, signals, number) {
+      const {profile, needsSupportCount: count} = analysis;
       const answers = state.answers;
-      const total = STEPS.filter(step => step.options && (!step.condition || step.condition(answers)) && answers[step.id]?.length).length;
-      const standard = profile.key === 'stress_shedding' && answers.q8 === 'ცვენა';
-      const order = ['lifestyle','hormones','aging','stress','nutrition','energy'];
-      const signals = buildBodySignals();
       const conclusion = count > 1
         ? `მთავარი დასკვნა: რადგან შენს შემთხვევაში ერთდროულად ${count} ფაქტორი მოქმედებს, უბრალოდ ახალი შამპუნის ან შემთხვევითი ვიტამინის ყიდვა შედეგს ვერ მოგცემს. ჯერ ზუსტი თანმიმდევრობა უნდა დავალაგოთ.`
         : '';
-      const timeline = (periods) => [30,60,90].map(day => `
-        <div><strong>${day} დღე</strong><p>${periods['d'+day]}</p></div>`).join('');
+
       return `
-        <section class="sheet mirror">
-          <span class="assessment">${count}/6 ფაქტორი — პირველადი შეფასება</span>
-          <h1><span id="report-name"></span>${standard ? 'შენი თმის ძირები ახლა გადაღლილია და „დაზოგვის რეჟიმზეა“ გადასული' : profile.title}</h1>
-          <p>${standard ? `შენი ${total} პასუხი აჩვენებს, რომ თმის ძირებს ახლა ენერგია და საკვები ნივთიერებები აკლია. კარგი ამბავი ის არის, რომ ძირები ცოცხალია და სწორი შინაგანი მხარდაჭერით ამ პროცესის შემობრუნება სრულიად შესაძლებელია.` : profile.summary}</p>
-          <div class="insight"><strong>რა ხდება ახლა:</strong> ${standard ? 'ძირიდან ცვენა და შინაგანი მარაგის შემცირება' : profile.lossType}.</div>
-        </section>
-        <section class="sheet">
-          <h2>შენი თმის 6 მთავარი ფაქტორი</h2><p>თითოეული ზოლი აჩვენებს, რა მოქმედებს შენს თმაზე ყველაზე მეტად ახლა.</p>
-          ${order.map(id => {
-            const f = factors.find(item => item.id === id);
-            return `<details class="factor ${f.status.key}" ${state.openFactorId === id ? 'open' : ''}>
-              <summary><span class="factor-line"><strong class="min-w-0">${id === 'hormones' ? 'ჰორმონალური ბალანსი' : f.name}</strong>
-              <span class="impact whitespace-nowrap shrink-0">${f.status.label}</span></span>
-              <span class="track"><span class="score-bar-fill" data-target="${f.score}" style="width:${f.score}%"></span></span></summary>
-              <p>${f.desc}</p></details>`;
-          }).join('')}
-        </section>
-        <section class="sheet">
-          <h2>რატომ გიჭირს ახლა თმის შენარჩუნება</h2><p>ეს ნიშნები პირდაპირ შენი პასუხებიდან ჩანს და გვაჩვენებს, სად იკარგება ორგანიზმის ძალა.</p>
-          ${signals.map(s => `<div class="signal"><strong>${s.freeText.lead}</strong><p>${s.freeText.tip}</p></div>`).join('')}
+        ${signals.length || answers.q8 === 'პრევენცია' ? `
+        <section class="chapter folio-grid observations">
+          <div class="side"><div class="eyebrow">${number()}</div>
+            ${signals.length ? `<h2>რატომ გიჭირს ახლა თმის შენარჩუნება</h2><p>ეს ნიშნები პირდაპირ შენი პასუხებიდან ჩანს და გვაჩვენებს, სად იკარგება ორგანიზმის ძალა.</p>` : '<h2>შენი თმის შეფასება</h2>'}
+          </div>
+          <div class="reading">
+            ${signals.map((s,i)=>`<details class="signal" ${i===0?'open':''}><summary>${s.lead}</summary><p>${s.tip}</p></details>`).join('')}
           ${answers.q8 === 'პრევენცია' ? '<p id="factor-takeaway" class="insight">შენი თმა ახლა კარგ მდგომარეობაშია. მიზანია, ასე შეინარჩუნო.</p>' : conclusion ? `<p id="factor-takeaway" class="insight"><strong>მთავარი დასკვნა:</strong> ${conclusion.split(': ')[1]}</p>` : ''}
-        </section>
-        <section class="sheet">
-          <h2>3 მარტივი ჩვევა, რომელიც ხვალიდანვე შეგიძლია დაიწყო</h2><p>ეს ნაბიჯები დაგეხმარება, შეაჩერო თმის დამატებითი დაზიანება.</p>
-          <ol class="habits"><li><strong>ცილით დაწყებული საუზმე ყოველ დილით</strong><p>დილით 20–25 გრამი ცილის მიღება (მაგალითად, კვერცხი ან ხაჭო) თმის ძირს აძლევს სიგნალს, რომ ორგანიზმს საკმარისი ძალა აქვს.</p></li>
+          </div>
+        </section>` : ''}
+        <section class="chapter folio-grid routines">
+          <div class="side"><div class="eyebrow">${number()}</div>
+            <h2>3 მარტივი ჩვევა, რომელიც ხვალიდანვე შეგიძლია დაიწყო</h2>
+            <p>ეს ნაბიჯები დაგეხმარება, შეაჩერო თმის დამატებითი დაზიანება.</p>
+          </div>
+          <div class="reading"><ol class="habits"><li><strong>ცილით დაწყებული საუზმე ყოველ დილით</strong><p>დილით 20–25 გრამი ცილის მიღება (მაგალითად, კვერცხი ან ხაჭო) თმის ძირს აძლევს სიგნალს, რომ ორგანიზმს საკმარისი ძალა აქვს.</p></li>
 <li><strong>თბილი და არა ცხელი წყლით დაბანა</strong><p>ზედმეტად ცხელი წყალი აშრობს თავის კანს და ასუსტებს მის ბუნებრივ დამცავ ფენას.</p></li>
 <li><strong>დაძინებამდე 45 წუთით ადრე ეკრანების გამორთვა</strong><p>ეს მარტივი ნაბიჯი ამშვიდებს ნერვულ სისტემას და ეხმარება სხეულს ღრმა აღდგენის ფაზაში გადასვლაში.</p></li></ol>
-          <p class="insight"><strong>გაითვალისწინე:</strong> ეს 3 ჩვევა შეაჩერებს ახალ დაზიანებას, თუმცა უკვე დასუსტებულ ძირებს მიზანმიმართული, შინაგანი გაძლიერება სჭირდება.</p>
+          <p class="insight"><strong>გაითვალისწინე:</strong> ეს 3 ჩვევა შეაჩერებს ახალ დაზიანებას, თუმცა უკვე დასუსტებულ ძირებს მიზანმიმართული, შინაგანი გაძლიერება სჭირდება.</p></div>
         </section>
-        <section class="sheet">
+        <section class="chapter comparison">
+          <div class="eyebrow">${number()}</div>
           <h2>როგორ შეიცვლება შენი თმა მომდევნო 90 დღეში</h2>
-          <div class="comparison">
-            <article><h3>თუ არაფერს შეცვლი</h3>${timeline(profile.futureNoAction)}</article>
-            <article><h3>სწორი, მიზანმიმართული მხარდაჭერით</h3>${timeline(profile.futureWithSupport)}</article>
+          ${[30,60,90].map(day=>`<article>
+            <h3>${day} დღე</h3>
+            <div><strong>თუ არაფერს შეცვლი</strong><p>${profile.futureNoAction['d'+day]}</p></div>
+            <div><strong>სწორი, მიზანმიმართული მხარდაჭერით</strong><p>${profile.futureWithSupport['d'+day]}</p></div>
+          </article>`).join('')}
+        </section>`;
+    }
+
+    function renderProtocol(product, profile, number) {
+      const slug = product?.slug;
+      const groups = {
+        'nano-collagen': [
+          ['ღერის სტრუქტურა','ნანო-კოლაგენის პეპტიდები · კერატინი HNS'],
+          ['კვება','D-ბიოტინი Lustriva® · ლიპოსომური ვიტამინი D3 · თუთიის პიკოლინატი'],
+          ['ყოველდღიური მოვლა','L-თეანინი · ვიტამინები B5 და C · ჰიალურონის მჟავა']
+        ],
+        'venice': [['მცენარეული კომპონენტები','ჯუჯა პალმა · მაკა · ზაფრანას ექსტრაქტი'],['დამატებითი კომპონენტები','ზღვის პეპტიდები · ვიტამინი C · L-თეანინი · ჰიალურონი']],
+        'hair-cell-nad': [['უჯრედული ენერგია','NAD+ · ვიტამინი D3'],['ღერის სტრუქტურა','ნანო-კოლაგენი · ჰიდროლიზებული კერატინი · ბიოტინი · თუთია · ჰიალურონის მჟავა'],['უჯრედული დაცვა','L-თეანინი · ვიტამინები C და B5']]
+      };
+      const stages = [
+        'ჩაინიშნე, როგორია თმა დაბანისა და დავარცხნისას. კონსულტაციაზე ერთად შევარჩევთ, რას მიაქციო ყურადღება პირველ კვირაში.',
+        'შეადარე დღევანდელი მდგომარეობა პირველ კვირას. რა შეიცვალა თავის კანზე, ღერის სიმტკიცესა და ყოველდღიურ ცვენაში?',
+        'პირველ ჩანაწერებს დაუბრუნდი. თმის სისქისა და მოცულობის ცვლილების მიხედვით სპეციალისტთან ერთად შეაფასე შემდეგი ნაბიჯი.'
+      ];
+      return `<section class="chapter folio-grid" id="protocol">
+        <div class="side"><div class="eyebrow">${number()}</div><h2>შენი თმის მოვლის<br>90-დღიანი გეგმა</h2>
+        ${product ? `<figure class="formula-photo ${slug==='hair-cell-nad'?'nad':''}">${photo(product.image, product.name)}</figure>` : ''}</div>
+        <div class="reading">
+          ${product ? `<small>კონსულტაციაზე განსახილველი ფორმულა</small>
+            <h3 class="formula-name">${product.name}</h3>
+            <p>${slug==='venice'?'შენ ჰორმონალური ცვლილებების პერიოდი მონიშნე. კონსულტაციაზე განვიხილავთ, როგორ შეიცვალა ამ პერიოდში თმის სისქე და მოცულობა.':slug==='hair-cell-nad'?'შენს შეფასებაში ყურადღებას ვაქცევთ თმის განახლებას და იმას, როგორ იცვლება ღერის სიმტკიცე და ელასტიკურობა.':'შენს ყოველდღიურ ჩვევებსა და თმის მდგომარეობას ერთად განვიხილავთ, რათა გავიგოთ, რამდენად შეესაბამება ეს ფორმულა შენს საჭიროებებს.'}</p>
+            <details class="ingredients"><summary>როგორ ავსებენ ინგრედიენტები ერთმანეთს</summary>
+            ${groups[slug].map(([name,list])=>`<div><strong>${name}</strong><p>${list}</p></div>`).join('')}</details>`
+            : `<h3>მოვლის შერჩევა ექიმთან ერთად</h3><p>${profile.key==='postpartum'?'მშობიარობის შემდეგ, განსაკუთრებით ძუძუთი კვების პერიოდში, ნებისმიერი დანამატის მიღება ექიმთან შეათანხმე.':'მნიშვნელოვანია ორსულობისას: ნებისმიერი დანამატის დაწყებამდე აუცილებელია შენს ექიმთან შეთანხმება.'}</p>`}
+          ${slug==='nano-collagen' ? '<p class="expectations">ქვემოთ მოცემულია THAMRA-ს მიერ აღწერილი მოლოდინები. ინდივიდუალური შედეგი და ვადები შეიძლება განსხვავდებოდეს.</p>' : ''}
+          <ol class="milestones">${['7 დღე','4 კვირა','3 თვე'].map((label,i)=>`<li><strong>${label}</strong><div>
+            ${slug==='nano-collagen' ? `<p>${access.editorial.nanoTimeline[i].join(' ')}</p>` : ''}
+            <p>${stages[i]}</p>
+          </div></li>`).join('')}</ol>
+          ${state.unlockedPaid ? renderPaidReport() : ''}
+        </div>
+      </section>`;
+    }
+
+    function renderResultsContainer() {
+      const analysis=computeAnalysis();
+      let section = 2;
+      const number = () => String(++section).padStart(2,'0');
+      const signals = buildBodySignals(state.answers);
+      const {index,title,summary,product}=editorialProfile(analysis,state.answers);
+      const paid=state.unlockedPaid;
+      return `<div id="initial">
+        <div class="folio-grid introduction">
+          <section class="side verdict">
+            <div class="eyebrow">01 <span>პერსონალური დიაგნოსტიკა · კოდი #${reportId()}</span></div>
+            <h1><span id="report-name"></span>${title}</h1>
+            <p>${summary}</p>
+            <div class="index"><small>ფოლიკულის გამძლეობის ინდექსი</small>
+            <div class="measure"><b>${index}<i> / 100</i></b><span>${index<=30?'მიზნობრივი მოვლა':index<=55?'ყურადღება სჭირდება':'შენარჩუნება'}</span></div>
+            <div class="ruler"><span style="width:${index}%"></span></div>
+            <details><summary>როგორ ითვლება ინდექსი?</summary><p>100-ს ვაკლებთ ექვსი ფაქტორის ქულების დამრგვალებულ საშუალოს. ეს შენი პასუხების პირობითი შეფასებაა და სამედიცინო დიაგნოზს არ ადგენს.</p></details></div>
+            ${paid?'':'<button id="main-booking" class="action" onclick="scrollToPayment()">'+bookingLabel+' <span aria-hidden="true">↓</span></button>'}
+          </section>
+          <section class="reading causes">
+            <div class="eyebrow">02</div>
+            <h2>შენი თმის 6 მთავარი ფაქტორი</h2>
+            <p>თითოეული ზოლი აჩვენებს, რა მოქმედებს შენს თმაზე ყველაზე მეტად ახლა.</p>
+            ${analysis.sortedFactors.map((f,i)=>`<details class="factor" ${i===0?'open':''}>
+              <summary><span class="factor-head">
+                <strong>${f.id==='hormones'?'ჰორმონალური ბალანსი':f.name}</strong>
+                <span class="impact">${f.status.label}</span>
+                <span class="scale"><span style="width:${f.score}%"></span></span>
+              </span></summary>
+              <p>${f.desc}</p>
+            </details>`).join('')}
+          </section>
+        </div>
+        ${renderReading(analysis,signals,number)}
+        <section class="chapter science">
+          <div class="eyebrow">${number()}</div>
+          <div class="science-content">
+            ${access.editorial.advisors.map(a=>`<div class="portrait">${photo(a.image,a.name,`width:${a.portrait.width};left:${a.portrait.left};top:${a.portrait.top}`)}</div>`).join("")}
+            <p class="reading"><strong>მეცნიერული მიდგომა:</strong> ჩვენი შეფასების სისტემა და თმის აღდგენის 90-დღიანი გეგმა ეფუძნება თამრას მთავარი მრჩევლის და თანადამფუძნებლის, ქალის თმის აღმდგენი ფორმულების ექსპერტის, ანდრიეს ვან რიეზენის მრავალწლიან სამეცნიერო პრაქტიკას.</p>
           </div>
         </section>
-        ${answers.q3 === 'ორსულობა ან მისი დაგეგმვა' ? '<p class="insight"><strong>მნიშვნელოვანია ორსულობისას:</strong> ნებისმიერი დანამატის დაწყებამდე აუცილებელია შენს ექიმთან შეთანხმება.</p>' : ''}
-        ${answers.q3 === 'მშობიარობის შემდგომი პერიოდი' ? '<p class="insight"><span class="font-semibold">ძუძუთი კვების პერიოდი:</span> მშობიარობის შემდგომი ცვენა დროებითია. სწორი შინაგანი მხარდაჭერა უსაფრთხოდ აჩქარებს აღდგენას.</p>' : ''}
-        ${state.unlockedPaid ? '' : `
-          <section class="sheet" id="paywall-section">
-            <small>შენზე მორგებული შემდეგი ნაბიჯი</small><h2>პერსონალური ვიდეო კონსულტაცია და 90-დღიანი სამოქმედო გეგმა</h2>
-            <p>იმისთვის, რომ აღარ დაკარგო დრო და ასობით ლარი საშუალებებზე, რომლებიც შენს თმას არ უხდება, პირადი თმის კონსულტანტი განიხილავს შენს ${total} პასუხს და შეგიდგენს ზუსტ, ნაბიჯ-ნაბიჯ გეგმას.</p>
-            <h3>რას გავაკეთებთ 45-წუთიან ვიდეო შეხვედრაზე:</h3>
-            <ul class="agenda"><li><strong>კამერით ვნახავთ შენს თმას და თავის კანს:</strong> ერთად შევაფასებთ თმის სიმკვრივესა და იმ ცვლილებებს, რაც გაწუხებს.</li>
-<li><strong>გადავხედავთ შენს ახლანდელ მოვლას:</strong> ვნახავთ, რა შამპუნებს, ზეთებს ან ვიტამინებს იყენებ ახლა, რომ ზუსტად იცოდე, რა მუშაობს და რა გიშლის ხელს.</li>
-<li><strong>გავარკვევთ ცვენის მთავარ მიზეზს:</strong> მარტივად აგიხსნით, რა როლი აქვს შენს შემთხვევაში კვებას, ძილს, სტრესსა და ჰორმონალურ ბალანსს.</li>
-<li><strong>მიიღებ 90-დღიან პირად გეგმას:</strong> გექნება ზუსტი ინსტრუქცია მომდევნო 3 თვისთვის — როგორ მოუარო თმას გარედან და რა სჭირდება შენს ძირებს შიგნიდან.</li></ul>
-            <div class="anchor"><strong>რატომ ღირს კონსულტაცია 90 ₾?</strong><p>ერთი შემთხვევით შერჩეული შამპუნი ან აფთიაქის ვიტამინი 150–250 ლარი ჯდება და ხშირად შედეგს არ იძლევა. 45-წუთიანი პირადი შეხვედრა გიზოგავს ზედმეტ ხარჯებსა და თვეების ლოდინს.</p></div>
-            <p class="insight"><strong>100% რისკის გარეშე:</strong> თუ კონსულტაციის შემდეგ გადაწყვეტ შენზე მორგებული თმის აღდგენის პროგრამის დაწყებას, გადახდილი 90 ლარი სრულად გამოაკლდება შენი პირველი შეკვეთის თანხას.</p>
-            <button id="main-booking" type="button" onclick="scrollToPayment()">${bookingLabel}</button>
-          </section>
-          <section class="sheet">
-            <div class="metrics"><div><b>500+</b>გაანალიზებული თმის პროფილი</div><div><b>93%</b>ქალების აღნიშნავს ცვენის შემცირებას პირველ 6 კვირაში</div><div><b>45 წთ</b>პირადი ვიდეო განხილვა</div></div>
-            <p class="anchor"><strong>მეცნიერული მიდგომა:</strong> ჩვენი შეფასების სისტემა და თმის აღდგენის 90-დღიანი გეგმა ეფუძნება თამრას მთავარი მრჩევლის და თანადამფუძნებლის, ქალის თმის აღმდგენი ფორმულების ექსპერტის, ანდრიეს ვან რიეზენის მრავალწლიან სამეცნიერო პრაქტიკას.</p>
-            <div class="reviews"><figure class="review"><figcaption><b>ნ</b><div><strong>ნინო, 34 წ.</strong><small>დადასტურებული კონსულტაცია</small></div></figcaption><blockquote>„წლები ვყიდულობდი ძვირადღირებულ შამპუნებს და აფთიაქის ვიტამინებს, მაგრამ შედეგი არ მქონდა. 45-წუთიანმა შეხვედრამ ზუსტად დამანახა, რა აკლდა ჩემს თმას შიგნიდან. მე-5 კვირას ცვენა თითქმის გაჩერდა.“</blockquote></figure>
-<figure class="review"><figcaption><b>მ</b><div><strong>მარიამი, 29 წ.</strong><small>დადასტურებული კონსულტაცია</small></div></figcaption><blockquote>„ძალიან მომეწონა, რომ თავს არაფერს მახვევდნენ. ჩემი 16 პასუხი დეტალურად გამიშიფრეს, ამიხსნეს რა შეცდომებს ვუშვებდი და მკაფიო, ნაბიჯ-ნაბიჯ გეგმა მომცეს.“</blockquote></figure></div>
-          </section>
-        `}
-      `;
+        ${renderProtocol(product,analysis.profile,number)}
+        <section class="chapter folio-grid invitation" id="quiz-payment" tabindex="-1" aria-labelledby="payment-title">
+          <div class="side"><div class="eyebrow">${number()}</div><h2 id="payment-title">პირადი ვიდეოკონსულტაცია</h2>
+          <p>ვიდეოშეხვედრაზე THAMRA-ს თმის სპეციალისტთან ერთად განიხილავ შენს პასუხებს, ყოველდღიურ მოვლასა და თმის ცვლილებებს. გეგმის დაწყებამდე ერთად შეარჩევთ შენთვის შესაფერის პირველ ნაბიჯს.</p>
+          <div class="terms">45 წუთი · ${paid?'გადახდილია':'90 ₾'}</div>
+          ${product?`<a target="_top" href="${product.href}">გაეცანი ფორმულას და შეუკვეთე ↗</a>`:''}</div>
+          <div class="reading calendar"><h3>აირჩიე შეხვედრის დრო</h3><small>თბილისის დრო</small>
+          <div id="booking" aria-live="polite"></div>
+          ${paid?'':`<p id="availability" aria-live="polite"></p>
+          <label for="pay-name">სახელი და გვარი</label><input required autocomplete="name" id="pay-name" type="text">
+          <label for="pay-phone">ტელეფონის ნომერი / WhatsApp</label><input required autocomplete="tel" id="pay-phone" type="tel">
+          <p role="alert" id="pay-error"></p><button type="button" class="action" id="pay-submit" disabled onclick="startPayment(this)">დაჯავშნე 45-წუთიანი ვიდეო კონსულტაცია — 90 ₾</button>`}
+          </div>
+        </section>
+      </div>`;
+    }
+    function animateResultVisuals() {
+      const observer = new IntersectionObserver(entries => {
+        for (const {target,isIntersecting} of entries) {
+          if (isIntersecting) {
+            target.classList.add('in-view');
+            observer.unobserve(target);
+          }
+        }
+      });
+      resultsRoot.querySelectorAll('.chapter').forEach(section => observer.observe(section));
     }
 
     function updateReportName(name) {
@@ -1227,125 +1329,23 @@
       payment.scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
     }
 
-    function renderPayment() {
-      return `
-        <section id="quiz-payment" class="sheet" tabindex="-1" aria-labelledby="payment-title">
-          <h2 id="payment-title">აირჩიე შეხვედრის დრო</h2>
-          <p>თბილისის დრო · 45 წუთი</p>
-          <div id="booking" aria-live="polite"></div>
-          <div class="space-y-3 mb-5">
-            <div>
-              <label for="pay-name" class="block text-xs font-medium text-burgundy-soft mb-1">სახელი და გვარი</label>
-              <input required autocomplete="name" id="pay-name" type="text" placeholder="მაგ: ნინო ბერიძე" class="w-full px-4 py-3 rounded-xl border border-burgundy-border text-sm text-burgundy-deep focus:outline-none focus:border-burgundy" />
-            </div>
-            <div>
-              <label for="pay-phone" class="block text-xs font-medium text-burgundy-soft mb-1">ტელეფონის ნომერი / WhatsApp</label>
-              <input required autocomplete="tel" id="pay-phone" type="tel" placeholder="5XX XX XX XX" class="w-full px-4 py-3 rounded-xl border border-burgundy-border text-sm text-burgundy-deep focus:outline-none focus:border-burgundy" />
-            </div>
-          </div>
-
-          <p role="alert" id="pay-error"></p><button type="button" id="pay-submit" disabled onclick="startPayment(this)" class="w-full py-3.5 rounded-2xl bg-burgundy hover:bg-burgundy-deep text-white font-semibold text-sm shadow-soft transition-all">
-            დაჯავშნე 45-წუთიანი ვიდეო კონსულტაცია — 90 ₾
-          </button>
-        </section>
-      `;
-    }
     /* PAID_START */
-    function renderPaidReport(analysis) {
-      const signals = buildBodySignals();
-      const expBlock = buildExperienceBlock(analysis);
-
-      return `
-        <section id="deep" class="space-y-5">
-          <h2 class="section-title">ღრმა შეფასება</h2>
-            <div class="bg-white rounded-3xl p-6 shadow-card border border-burgundy-border/80">
-              <div class="text-[11px] font-semibold tracking-wider text-burgundy-muted mb-1">შენი ორგანიზმის საჭიროებების რუკა</div>
-              <h2 class="font-serif text-lg font-semibold text-burgundy-deep mb-4">
-                რა ინგრედიენტები აკლია შენს თმას
-              </h2>
-              <div class="space-y-3">
-                ${signals.map(s => `
-                  <div class="bg-cream rounded-2xl p-4 border border-burgundy-border/60">
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                      <span class="text-xs font-semibold text-burgundy-soft">${s.title}</span>
-                    </div>
-                    ${s.paidIngredient ? `<div class="inline-block text-xs font-bold text-burgundy bg-blush px-2.5 py-1 rounded-lg mb-2">
-                      ${s.paidIngredient}
-                    </div>
-                    <p class="text-xs text-burgundy-deep leading-relaxed">${s.paidText}</p>` : ''}
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-
-
-          <h2 class="section-title">90-დღიანი გეგმა</h2>
-            <div class="bg-white rounded-3xl p-6 shadow-card border border-burgundy-border/80">
-              <h2 class="font-serif text-lg font-semibold text-burgundy-deep mb-2">${expBlock.title}</h2>
-              <p class="text-[13px] text-burgundy-soft leading-relaxed">${expBlock.text}</p>
-            </div>
-
-            <div class="bg-white rounded-3xl p-6 shadow-card border border-burgundy-border/80">
-              <h2 class="font-serif text-lg font-semibold text-burgundy-deep mb-3">3-წუთიანი სახლის შემოწმება</h2>
-              <div class="space-y-3 text-xs text-burgundy-deep leading-relaxed">
-                <div class="p-3.5 rounded-2xl bg-cream border border-burgundy-border/60">
-                  <div class="font-semibold mb-1">1. ჩამოვარდნილი ღერის წვერი</div>
-                  <p class="text-burgundy-soft">თუ ღერს ბოლოში პატარა თეთრი წერტილი აქვს, თმა ძირიდან წამოვიდა. თუ თეთრი წერტილი არ აქვს, ღერი სიგრძეში გატყდა.</p>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-cream border border-burgundy-border/60">
-                  <div class="font-semibold mb-1">2. კეფის და თხემის შედარება</div>
-                  <p class="text-burgundy-soft">შეადარე კეფაზე და თხემზე აღებული ღერების სისქე თითებს შორის. განსხვავება აჩვენებს, ხდება თუ არა ღერის დაწვრილება.</p>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-cream border border-burgundy-border/60">
-                  <div class="font-semibold mb-1">3. თავის კანის მოძრაობა</div>
-                  <p class="text-burgundy-soft">თითებით ფრთხილად ამოძრავე თავის კანი. დაჭიმული კანი ხშირად მიუთითებს დაქვეითებულ მიკროცირკულაციაზე.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-3xl p-6 shadow-card border border-burgundy-border/80">
-              <h2 class="font-serif text-lg font-semibold text-burgundy-deep mb-3">რა უნდა შეცვალო ხვალვე</h2>
-              <ul class="space-y-2.5 text-xs text-burgundy-deep leading-relaxed">
-                <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>დილით ყოველდღე ერთსა და იმავე დროს მიიღე შინაგანი მხარდაჭერა ცილიან საუზმესთან ერთად.</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>შეამცირე ცხელი ფენის პირდაპირი შეხება ძირებთან და გააკეთე 3-წუთიანი მასაჟი დაბანამდე.</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>გამოიყენე ძილის სტაბილური რეჟიმი, რომ ღამის აღდგენის ციკლი არ შეწყდეს.</span></li>
-              </ul>
-            </div>
-
-            <div id="consult-time" tabindex="-1" class="bg-white rounded-3xl p-6 shadow-card border border-burgundy-border/80">
-              <h2 class="font-serif text-lg font-semibold text-burgundy-deep mb-2">
-                ვიდეოკონსულტაცია THAMRA-ს თმის ექსპერტთან
-              </h2>
-              <p class="text-sm mb-4">აირჩიე შეხვედრის დრო</p>
-              <div id="booking" aria-live="polite"></div>
-            </div>
-            <div class="bg-burgundy text-cream rounded-3xl p-6 shadow-soft border border-roseaccent/30">
-              <div class="text-[11px] font-semibold tracking-wider text-cta-gold mb-1.5">შინაგანი მხარდაჭერის ფორმულა</div>
-              <h2 class="font-serif text-xl font-semibold text-white mb-2">
-                THAMRA Nano-Collagen Hair Active DA-1
-              </h2>
-              <p class="text-xs text-cream/90 leading-relaxed mb-4">
-                დაბალმოლეკულური ნანო-კოლაგენი აღწევს კანის ქვეშ არსებულ თმის ძირის საყრდენ ბალიშამდე. კერატინი, ჰიალურონი, D3, B5, ბიოტინი, თუთია და L-თეანინი ერთდროულად აძლიერებს ზრდის ციკლს.
-              </p>
-
-              <div class="grid grid-cols-2 gap-2.5 mb-5">
-                <div class="bg-white/10 rounded-2xl p-3.5 border border-white/10">
-                  <div class="font-serif text-lg font-bold text-cta-gold">1 თვეში</div>
-                  <div class="text-[11px] text-cream/90 mt-0.5 leading-snug">საშუალოდ 500 ღერით ნაკლები ცვენა</div>
-                </div>
-                <div class="bg-white/10 rounded-2xl p-3.5 border border-white/10">
-                  <div class="font-serif text-lg font-bold text-cta-gold">3 თვეში</div>
-                  <div class="text-[11px] text-cream/90 mt-0.5 leading-snug">დაახლოებით 3,000 ღერით უფრო სავსე თმა</div>
-                </div>
-              </div>
-
-              <a target="_top" href="/product/nano-collagen" class="block text-center bg-cta-gold text-burgundy-deep rounded-2xl py-3">შეუკვეთე THAMRA DA-1</a>
-            </div>
-
-        </section>
-      `;
+    function renderPaidReport() {
+      const a = state.answers;
+      const actions = {
+        stress:'დაიწყე ძილის რეჟიმით. ერთი კვირის განმავლობაში ჩაინიშნე, როდის იძინებ და როგორ გრძნობ თავს დილით.',
+        energy:'ჩაინიშნე, დღის რომელ მონაკვეთში გეცვლება ენერგია. თუ დაღლილობა გრძელდება, ეს ექიმთანაც განიხილე.',
+        hormones:'კონსულტაციისთვის შეადგინე ცვლილებების მოკლე ქრონოლოგია. გაიხსენე, რა ხდებოდა თმის ცვლილებამდე რამდენიმე თვით ადრე.',
+        aging:'გაყოფის ხაზს ყოველ ოთხ კვირაში ერთსა და იმავე განათებაში შეხედე. ასე მცირე ცვლილებების შედარება გაგიადვილდება.',
+        lifestyle:'პირველ კვირაში გამოიყენე თბილი წყალი და შეამცირე ფენის ტემპერატურა. ჩაინიშნე, როგორ გრძნობს თავს თავის კანი დაბანის შემდეგ.',
+        nutrition:'კონსულტაციაზე მოიტანე სამი ჩვეულებრივი დღის მენიუ. ერთად განიხილავთ, რომელ კვებაშია ცილის დამატება მოსახერხებელი.'
+      };
+      return `<section id="deep"><h3>ღრმა შეფასება</h3>
+        ${computeAnalysis().sortedFactors.slice(0,3).map(f=>`<p><strong>${f.name}</strong> · ${actions[f.id]}</p>`).join('')}
+        <details class="ingredients"><summary>შენი ორგანიზმის საჭიროებების რუკა</summary>
+        ${buildPaidIngredients().map(s=>`<div><strong>${s.title}</strong>${s.paidIngredient && !['ორსულობა ან მისი დაგეგმვა','მშობიარობის შემდგომი პერიოდი'].includes(a.q3)?`<p>${s.paidIngredient}</p>`:''}</div>`).join('')}</details>
+      </section>`;
     }
-
     /* PAID_END */
     function showToast(msg) {
       const toast = document.getElementById('toast');
