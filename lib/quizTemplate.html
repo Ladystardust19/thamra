@@ -168,7 +168,7 @@
         q9: [],
         q10: null,
         q11: null,
-        q12: null
+        methods: [], q12: null
       },
       unlockedPaid: false,
       openFactorId: null,
@@ -357,14 +357,29 @@
         ]
       },
       {
+        id: 'methods',
+        type: 'multi',
+        maxSelect: 4,
+        title: 'რა საშუალებები ან მეთოდები გიცდია აქამდე თმის გასაძლიერებლად?',
+        subtitle: '(შეგიძლია მონიშნო რამდენიმე ვარიანტი)',
+        options: [
+          { value: 'topical', label: 'ცვენის საწინააღმდეგო შამპუნები, ნიღბები და ამპულები' },
+          { value: 'natural', label: 'როზმარინის წყალი, ზეთი ან სხვა ბუნებრივი საშუალებები' },
+          { value: 'supplements', label: 'სხვადასხვა ვიტამინი და საკვები დანამატი' },
+          { value: 'procedures', label: 'კოსმეტოლოგიური პროცედურები (მეზოთერაპია, პლაზმოლიფტინგი და სხვ.)' },
+          { value: 'none', label: 'ჯერ სერიოზულად არაფერი მიცდია' }
+        ]
+      },
+      {
         id: 'q12',
         type: 'single',
-        title: 'რა სცადე აქამდე თმის გასაძლიერებლად?',
-        subtitle: 'შენი გამოცდილება გვეხმარება ზუსტი რეკომენდაციის მომზადებაში.',
+        title: 'როგორი შედეგი მოგცა ამ მცდელობებმა?',
+        subtitle: 'ეს დაგვეხმარება ზუსტად გავიგოთ, რა აკლდა შენს წინა რუტინას.',
         options: [
-          { value: 'no_result', label: 'ვცადე შამპუნები, ზეთები ან ვიტამინები, მაგრამ შედეგი არ მქონდა' },
-          { value: 'using_now', label: 'ახლაც ვიყენებ სხვა საშუალებებს ან ნაწილობრივ მომწონს' },
-          { value: 'never_tried', label: 'ჯერ არაფერი მიცდია სერიოზულად' }
+          { value: 'no_result', label: 'თითქმის ვერანაირი ცვლილება ვერ შევამჩნიე' },
+          { value: 'temporary', label: 'შედეგი იყო, მაგრამ მხოლოდ დროებითი (შეწყვეტისთანავე პრობლემა დაბრუნდა)' },
+          { value: 'using_now', label: 'ნაწილობრივ კმაყოფილი ვარ, თუმცა უფრო ძლიერი და შესამჩნევი ეფექტი მინდა' },
+          { value: 'never_tried', label: 'ჯერ არაფერი მიცდია, ამიტომ შედეგს ვერ შევაფასებ' }
         ]
       }
     ];
@@ -422,7 +437,10 @@
     function toggleMulti(stepId, value, maxSelect) {
       const current = state.answers[stepId] || [];
       const exists = current.includes(value);
-      if (exists) {
+      if (stepId === 'methods') state.answers.q12 = null;
+      if (stepId === 'methods' && !exists && (value === 'none' || current.includes('none'))) {
+        state.answers.methods = [value];
+      } else if (exists) {
         state.answers[stepId] = current.filter(v => v !== value);
       } else {
         if (current.length >= maxSelect) {
@@ -443,7 +461,7 @@
       state.bookedSlot = null;
       state.answers = {
         q1: [], q2: null, q3: null, q3b: null, q4: null, q5: null,
-        q6: null, q7: null, q8: null, q9: [], q10: null, q11: null, q12: null
+        q6: null, q7: null, q8: null, q9: [], q10: null, q11: null, methods: [], q12: null
       };
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -815,6 +833,12 @@
         return {
           title: 'რატომ არ მოგცა შედეგი წინა საშუალებებმა',
           text: `შენი პასუხების მიხედვით მთავარი მიზეზი შინაგან ფაქტორებშია (${analysis.sortedFactors[0].name.toLowerCase()}). გარეგანი შამპუნები და ზეთები მხოლოდ ზედაპირზე მოქმედებს. ჩვეულებრივი დანამატების დიდი მოლეკულები კი ხშირად სრულად ვერ აღწევს თმის ბოლქვამდე. სწორედ ამიტომ გჭირდება მაღალი ათვისების, ნანო-ფორმულის კომპლექსური მხარდაჭერა.`
+        };
+      }
+      if (exp === 'temporary') {
+        return {
+          title: 'როდის დაბრუნდა პრობლემა?',
+          text: 'გაიხსენე, რომელი საშუალების გამოყენებისას შენიშნე ცვლილება და რამდენ ხანში დაბრუნდა პრობლემა მისი შეწყვეტის შემდეგ. ეს დეტალები ვიდეოკონსულტაციაზე ექსპერტთან განიხილე.'
         };
       }
       if (exp === 'using_now') {
