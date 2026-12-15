@@ -16,14 +16,6 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-type TriageStatus = "refer_out" | "needs_labs" | "qualified";
-
-const STATUS_LABEL: Record<TriageStatus, string> = {
-  refer_out: "🔴 REFER OUT — ექიმთან (არ არის გაყიდვის ზარი)",
-  needs_labs: "🟡 NEEDS LABS — ჯერ ანალიზები",
-  qualified: "🟢 QUALIFIED — დაურეკე",
-};
-
 export async function POST(req: NextRequest) {
   const secret = process.env.SUPABASE_WEBHOOK_SECRET;
   if (!secret || req.headers.get("x-webhook-secret") !== secret) {
@@ -50,26 +42,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "no record" }, { status: 400 });
   }
 
-  const status = (record.triage_status ?? "qualified") as TriageStatus;
-  const statusLine = STATUS_LABEL[status] ?? String(status);
+  // Result access is not a callback request.
+  if (record.answers?.source === "free-quiz-contact") {
+    return NextResponse.json({ ok: true, skipped: "contact-only" });
+  }
 
-  // Plain text (no parse_mode) — an ops alert doesn't need formatting, and it
-  // avoids Telegram's MarkdownV2 parse errors on names/labels containing
-  // reserved characters like ( ) - . which would otherwise drop the message.
-  const lines = [
-    "ახალი ლიდი — THAMRA ქვიზი",
-    record.answers?.["სასურველი დღე"] ? "უფასო კონსულტაციის მოთხოვნა" : statusLine,
-    ...["სასურველი დღე", "სასურველი საათები", "ზარის ფორმატი", "დაკავშირების პრიორიტეტი"].map((label) => {
-      const value = record.answers?.[label];
-      return typeof value === "string" ? label + ": " + value.slice(0, 120) : null;
-    }),
-    "",
-    `👤 ${record.name ?? ""}`,
-    `📞 ${record.phone ?? ""}`,
-    record.email ? `✉️ ${record.email}` : null,
-  ].filter(Boolean);
-
-  const text = lines.join("\n");
+  // Keep personal information in the authenticated dashboard only.
+  const text = "ახალი მოთხოვნა — დეტალები ნახე THAMRA-ს ადმინისტრატორის პანელში.";
 
   const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
     method: "POST",
