@@ -15,9 +15,6 @@ const FROM = process.env.ORDER_EMAIL_FROM || "Thamra <orders@thamra.ge>";
 const BUSINESS = process.env.ORDER_EMAIL_BUSINESS || "infothamra@gmail.com";
 const REPLY_TO = "infothamra@gmail.com";
 
-// Pre-order dispatch date shown to the buyer (matches /delivery-returns).
-const SHIP_DATE = "10 სექტემბერი, 2026";
-
 export interface OrderEmailData {
   external_order_id: string;
   program_id?: string | null;
@@ -100,17 +97,14 @@ function buyerHtml(o: OrderEmailData): string {
       ${hi}შენი Thamra შეკვეთა მიღებულია და გადახდა დადასტურდა. ქვემოთ ნახავ დეტალებს.
     </p>
     <table style="width:100%;border-collapse:collapse;margin:0 0 20px;">${detailRows(o)}</table>
-    <div style="background:${CREAM};border-radius:8px;padding:16px 18px;font-size:14px;color:${INK};line-height:1.6;">
+    ${isService(o) ? `<div style="background:${CREAM};border-radius:8px;padding:16px 18px;font-size:14px;color:${INK};line-height:1.6;">
       ${
-        isService(o)
-          ? o.slot_start
+        o.slot_start
             ? `📅 კონსულტაცია დაჯავშნილია: <strong>${esc(formatSlot(o.slot_start))}</strong>.
       ამ დროისთვის დაგიკავშირდებით ტელეფონით ან WhatsApp-ით.`
             : `📅 გადახდა მიღებულია. მალე დაგიკავშირდებით ტელეფონით ან WhatsApp-ით კონსულტაციის დროის შესათანხმებლად.`
-          : `📦 ეს არის წინასწარი შეკვეთა. მიწოდება დაიწყება <strong>${SHIP_DATE}</strong>-დან.
-      მიწოდებამდე დაგიკავშირდებით მითითებულ ნომერზე.`
       }
-    </div>
+    </div>` : ""}
     <p style="font-size:13px;color:${MUTE};line-height:1.6;margin:20px 0 0;">
       კითხვის შემთხვევაში მოგვწერე <a href="mailto:${REPLY_TO}" style="color:${BURGUNDY};">${REPLY_TO}</a>.
     </p>
@@ -137,7 +131,7 @@ function buyerText(o: OrderEmailData): string {
       ? o.slot_start
         ? `კონსულტაცია დაჯავშნილია: ${formatSlot(o.slot_start)}. ამ დროისთვის დაგიკავშირდებით.`
         : `გადახდა მიღებულია. მალე დაგიკავშირდებით კონსულტაციის დროის შესათანხმებლად.`
-      : `ეს არის წინასწარი შეკვეთა. მიწოდება დაიწყება ${SHIP_DATE}-დან.`,
+      : "",
     `კითხვის შემთხვევაში: ${REPLY_TO}`,
   ].join("\n");
 }
