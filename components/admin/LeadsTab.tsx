@@ -124,7 +124,7 @@ export default function LeadsTab() {
 
   function exportCsv() {
     const esc = (v: string) => `"${String(v).replace(/"/g, '""')}"`;
-    const header = ["სახელი", "ტელეფონი", "ელ.ფოსტა", "თარიღი", "სტატუსი", "დარეკილი", "პაკეტი", "წყარო", "პროფილი", "პასუხები", "კომენტარები"];
+    const header = ["სახელი", "ტელეფონი", "ელ.ფოსტა", "წერილების გამოწერა", "თარიღი", "სტატუსი", "დარეკილი", "პაკეტი", "წყარო", "პროფილი", "პასუხები", "კომენტარები"];
     const rows = filtered.map((l) => {
       const leadNotes = (notes[l.id] ?? [])
         .map((n) => `${fmtDateShort(n.created_at)}: ${n.body}`)
@@ -137,6 +137,7 @@ export default function LeadsTab() {
         l.name,
         l.phone,
         l.email ?? "",
+        l.answers?.newsletterOptIn === true ? "დიახ" : "არა",
         fmtDate(l.submitted_at),
         st,
         l.called ? "დიახ" : "არა",
@@ -227,6 +228,7 @@ export default function LeadsTab() {
                     {lead.phone}
                   </a>
                   {lead.email && <p className="font-body text-[13px] text-muted">{lead.email}</p>}
+                  {lead.answers?.newsletterOptIn === true && <p className="text-xs text-oxblood">წერილები გამოწერილია</p>}
                 </div>
 
                 <span className="font-body text-[11px] uppercase tracking-[0.08em] px-2 py-1 border border-gold/30 text-muted">
