@@ -1,5 +1,5 @@
 const quizHtml: string = [
-  "<!doctype html><html lang=\"ka\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"referrer\" content=\"no-referrer\"><title>THAMRA · თმის უფასო ტესტი</title>",
+  "<!doctype html><html lang=\"ka\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"referrer\" content=\"no-referrer\"><title>THAMRA · თმის უფასო ქვიზი</title>",
   "<style>",
   "*{box-sizing:border-box}body{margin:0;background:#faf6ef;color:#501427;font:16px/1.65 \"Noto Sans Georgian\",sans-serif}",
   "main{max-width:560px;margin:auto;padding:24px 20px 64px}header{text-align:center;font:22px Georgia;letter-spacing:.25em;padding-bottom:20px;border-bottom:1px solid #dacbc1}",
@@ -34,8 +34,8 @@ const quizHtml: string = [
   "function draw(html){panel.innerHTML=html;window.scrollTo(0,0);panel.focus({preventScroll:true})}",
   "function render(){",
   " if(step<0)return draw(`<svg viewBox=\"0 0 350 130\" aria-hidden=\"true\">${Array.from({length:24},(_,i)=>'<path fill=\"none\" stroke=\"#701931\" stroke-width=\".7\" d=\"M 12 '+(80-i)+' C 135 '+(-110+i*10)+' 196 '+(205-i*2)+' 338 '+(38+i)+'\"/>').join('')}</svg>",
-  " <small>უფასო ტესტი</small><h1>შეძენამდე გაიგე 3 რამ შენი თმის შესახებ</h1><p>რას დააკვირდე, რა გაითვალისწინო ყოველდღიურ მოვლაში და როგორ შეაფასო შედეგი.</p>",
-  " <button class=\"next\" onclick=\"step=0;render()\">დაიწყე ტესტი <span>→</span></button><small>შედეგისთვის დაგჭირდება ელფოსტა და მობილურის ნომერი. პასუხები მხოლოდ ამ გვერდზე რჩება. ტესტი დიაგნოზს არ სვამს. ბოლოს გაეცნობი რჩევებს და, თუ შესაბამისია, THAMRA-ს შეთავაზებას.</small><a class=\"back\" target=\"_top\" href=\"/api/quiz-report\">უკვე შეძენილი შეფასების გახსნა</a>`)",
+  " <h1>შეძენამდე გაიგე 3 რამ შენი თმის შესახებ</h1><p>რას დააკვირდე, რა გაითვალისწინო ყოველდღიურ მოვლაში და როგორ შეაფასო შედეგი.</p>",
+  " <button class=\"next\" onclick=\"step=0;render()\">დაიწყე ქვიზი <span>→</span></button>`)",
   " let list=active()",
   " if(step>=list.length)return saved?results():contact()",
   " let [k,title,raw,multi]=list[step],opts=raw.split('|')",
@@ -113,8 +113,8 @@ const quizHtml: string = [
   " <a target=\"_top\" href=\"${base}/product/nano-collagen\">ნახე შემადგენლობა და გამოყენების წესი →</a>",
   " <p>შესაძენად აირჩიე შეფუთვა</p>",
   " ${buy('nano-collagen','1 თვე',price('one',98))}${buy('nano-collagen-3m','3 თვე',price('three',197))}",
-  " <small>ტესტი ვერ ადგენს დანამატის საჭიროებას ან მიღების შედეგს.</small></aside>`}",
-  " <button class=\"back\" onclick=\"saved=false;a={};step=-1;render()\">ტესტის თავიდან დაწყება ↺</button>`)",
+  " <small>ქვიზი ვერ ადგენს დანამატის საჭიროებას ან მიღების შედეგს.</small></aside>`}",
+  " <button class=\"back\" onclick=\"saved=false;a={};step=-1;render()\">ქვიზის თავიდან დაწყება ↺</button>`)",
   "}",
   "render()",
   "</script></html>"
