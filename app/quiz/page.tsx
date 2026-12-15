@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { getProduct } from "@/lib/products";
 import { CATALOG_ID, BUNDLE_3M_ID } from "@/lib/nanoCollagen";
 
-export const metadata = pageMetadata("/quiz", "თმის უფასო ტესტი | THAMRA", "შეძენამდე გაიგე 3 რამ შენი თმის შესახებ. მიიღე სამი რჩევა რეგისტრაციის გარეშე.");
+export const metadata = pageMetadata("/quiz", "თმის უფასო ტესტი | THAMRA", "შეძენამდე გაიგე 3 რამ შენი თმის შესახებ. მიიღე სამი რჩევა ელფოსტისა და მობილურის ნომრის მითითების შემდეგ.");
 
 export default function QuizPage({ searchParams }: { searchParams: { payment?: string } }) {
   const payment = searchParams.payment;
