@@ -68,7 +68,7 @@ const quizHtml: string = [
   " <small>შეგიძლია მიუთითო ნომერი +995-ით ან მის გარეშე.</small>",
   " <p role=\"alert\"></p>",
   " <small><a href=\"/privacy\" target=\"_blank\" rel=\"noopener\">კონფიდენციალურობის პოლიტიკა</a></small>",
-  " <button class=\"next\" type=\"submit\">ნახე ჩემი 3 რჩევა <span>→</span></button></form>`)",
+  " <button class=\"next\" type=\"submit\">ნახე შენი შედეგი <span>→</span></button></form>`)",
   "}",
   "async function submitContact(event){",
   " event.preventDefault()",
