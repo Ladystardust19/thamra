@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
 
     // Price is derived from the catalog server-side — never trust a client amount.
     const quiz = payload.planId === quizOffer.id;
-    if (quiz && (!validAnswers(payload.answers) || payload.slot || process.env.NODE_ENV !== "production" || !["thamra.ge","www.thamra.ge"].includes(host) || proto !== "https")) {
+    if (quiz && (!validAnswers(payload.answers) || process.env.NODE_ENV !== "production" || !["thamra.ge","www.thamra.ge"].includes(host) || proto !== "https")) {
       return NextResponse.json({error: "invalid quiz checkout"}, {status:400});
     }
     const previous = quiz && readQuiz(req);
@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
     // valid template instant; a consultation with no slot is rejected so the
     // paid flow always ends up on the calendar.
     const slot = cleanSlot(payload.slot);
-    if (product.id === "consultation" && !slot) {
+    if ((product.id === "consultation" || quiz) && !slot) {
       return NextResponse.json({ error: "invalid or missing slot" }, { status: 400 });
     }
 

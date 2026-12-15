@@ -9,9 +9,9 @@ export const metadata = pageMetadata(
 export default function QuizPage({searchParams}: {searchParams:{payment?:string}}) {
   const returned = searchParams.payment === "return" || searchParams.payment === "failed";
   return (
-    <main className="bg-cream pt-20">
+    <main className="bg-[#FBF6F2]">
       <iframe src={returned ? "/api/quiz-report?payment=" + searchParams.payment : "/api/quiz-report"}
-        title="THAMRA — თმის მდგომარეობის შეფასება" className="block h-[calc(100svh-5rem)] w-full border-0" />
+        title="THAMRA — თმის მდგომარეობის შეფასება" className="block h-[100dvh] w-full border-0" />
     </main>
   );
 }

@@ -24,10 +24,12 @@ export async function GET(req:NextRequest) {
   const ticket = readQuiz(req);
   const returned = req.nextUrl.searchParams.get("payment");
   let paid = demo;
+  let name: string | undefined;
   if(ticket && !demo) {
     try {
       const order = await quizOrder(ticket.id);
       if(!order) return notice("შეკვეთა ვერ მოიძებნა. ხელახლა ნუ გადაიხდი.");
+      name = order.customer_name?.trim().split(/\s+/)[0];
       paid = order.status === "completed";
       if (!paid && order.status !== "failed" && returned === "return")
         return notice("ველოდებით ბანკის დასტურს. ხელახლა ნუ გადაიხდი.",true);
@@ -41,8 +43,8 @@ export async function GET(req:NextRequest) {
       .replace(/function buildExperienceBlock[\s\S]*?(?=function render\()/,"");
     if(html.includes("function renderPaidReport")) throw Error("Unexpected report template");
   }
-  if(dev) html=html.replace("გადახდა და გახსნა (90 ₾)","სატესტო გახსნა · თანხა არ ჩამოიჭრება");
+  if(dev) html=html.replace("დაჯავშნე 45-წუთიანი ვიდეო კონსულტაცია — 90 ₾","სატესტო გახსნა · თანხა არ ჩამოიჭრება");
   if(ticket && !paid) html=html.replace('<main id="app-root"', '<p class="p-3 text-center">გადახდა არ დადასტურდა. ღრმა შეფასება ჯერ არ არის ხელმისაწვდომი.</p><main id="app-root"');
-  const access = {paid,dev,demo,sample:dev && req.nextUrl.searchParams.get("sample")==="free",answers:ticket?.answers};
-  return new Response(html.replace("/* QUIZ_FLOW */",()=>flow.replace("/* ACCESS */ null",JSON.stringify(access))),{headers});
+  const access = {name,paid,dev,demo,sample:dev && req.nextUrl.searchParams.get("sample")==="free",answers:ticket?.answers};
+  return new Response(html.replace("/* QUIZ_FLOW */",()=>flow.replace("/* ACCESS */ null",()=>JSON.stringify(access).replaceAll("<","\\u003c"))),{headers});
 }

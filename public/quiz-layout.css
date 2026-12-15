@@ -1,0 +1,124 @@
+@font-face{font-family:FiraGO;font-weight:400;font-display:swap;src:url('/quiz-fonts/FiraGO-Regular.woff2') format('woff2')}
+@font-face{font-family:FiraGO;font-weight:500;font-display:swap;src:url('/quiz-fonts/FiraGO-Medium.woff2') format('woff2')}
+@font-face{font-family:FiraGO;font-weight:600;font-display:swap;src:url('/quiz-fonts/FiraGO-SemiBold.woff2') format('woff2')}
+@font-face{font-family:FiraGO;font-weight:700;font-display:swap;src:url('/quiz-fonts/FiraGO-Bold.woff2') format('woff2')}
+@font-face{font-family:'Noto Serif Georgian';font-weight:100 900;font-display:swap;src:url('/quiz-fonts/NotoSerifGeorgian.woff2') format('woff2')}
+body{font:400 16px/1.65 FiraGO,sans-serif;background:#FBF6F2}
+#app-header,#sticky-footer{background:#FBF6F2}
+#app-root,#app-header>div:first-child,#sticky-footer>div{max-width:600px}
+#header-step-label{color:#7D4D5A;white-space:nowrap;width:auto;min-width:52px}
+#app-root p,.consult-offer,.report-head button,.text-sm,.text-xs,[class*="text-[14px]"],[class*="text-[15px]"],[class*="text-[13.5px]"]{font-size:16px;line-height:1.65}
+#app-header .text-xs,.report-head small,[class*="text-[9px]"],[class*="text-[11px]"],[class*="text-[13px]"],#app-root .impact{font-size:13px;line-height:1.5}
+#app-root .question-title{font-size:26px;line-height:1.3;margin-bottom:14px}
+@media(min-width:768px){#app-root .question-title{font-size:36px}}
+h1,h2,h3{font-family:"Noto Serif Georgian",serif}
+.min-w-0{min-width:0}
+.whitespace-nowrap{white-space:nowrap}
+.text-status-amber{color:#8A5A12}
+.choice-mark{border-color:#A07C86}
+#sticky-cta-btn,#pay-submit,#booking>button{background:#5A1828;color:white;font-size:16px}
+#app-root .intro button,.report-head button,#main-booking{background:#F8E6C6;color:#46121F;font-size:16px}
+#app-root button:disabled,#sticky-cta-btn:disabled,#pay-submit:disabled{background:#E9DDD8;color:#6B3A47;opacity:1;box-shadow:none}
+#sticky-footer{padding-bottom:env(safe-area-inset-bottom)}
+#app-root{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+#app-root:has(.welcome){max-width:1040px;display:grid;align-items:center;padding-block:28px}
+.welcome{display:grid;overflow:hidden;border-radius:28px;background:#541b2c;box-shadow:0 16px 40px #46121f12}
+#app-root .welcome .intro{margin:0;border-radius:0;box-shadow:none;border:0;background:#541b2c}
+
+.welcome{max-width:600px;margin-inline:auto}
+.answer-art{width:64px;height:64px;flex:none;border-radius:14px;background:#f8eee9}
+.answer-art+span{min-width:0;overflow-wrap:anywhere}
+
+.payment-missing{margin:12px 0;padding:10px;border-radius:12px}
+#quiz-payment{margin-top:24px;scroll-margin-top:12px}
+#quiz-payment:focus-visible{outline:2px solid #A07C86;outline-offset:2px}
+body.free-results{height:100dvh;min-height:0;overflow:hidden}
+.free-results #app-root{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:32px;margin-bottom:var(--dock-height,94px)}
+
+#sticky-footer.concealed{visibility:hidden}
+#sticky-cta-btn,#main-booking{text-wrap:balance}
+@media(max-width:480px){
+ #app-root .impact{padding-inline:7px}
+ #app-root button[onclick^="toggleFactor"]{padding:10px}
+ #app-root button[onclick^="toggleFactor"] .min-w-0{overflow-wrap:anywhere}
+ #app-root .question-option{padding:12px;gap:10px}
+ #app-root .question-option>div:first-child{gap:10px;min-width:0}
+}
+
+#app-root li,#app-root .text-sm,#quiz-payment label,#quiz-payment input,#app-root #booking select{font-size:16px}
+
+#app-root .question-option .answer-art{font-size:13px}
+#app-root .question-option .answer-art+span{font-size:16px}
+#app-root .question-option[aria-pressed=false] .choice-mark{border-color:#A07C86}
+#app-root .question-option .border-2{border-style:solid}
+#app-root .question-option[onclick^="toggleMulti"] .border-2{border-radius:5px}
+
+/* Assessment and consultation */
+body.report-screen{--sage:#2E5A44;--line:#E8E5DF;--ink:#1E1E1E;--secondary:#5C5852;background:#FAF9F6;color:var(--ink)}
+.report-screen #app-header{position:static;background:transparent;border:0}
+.report-screen #app-header>div:first-child{max-width:790px;justify-content:start;padding-block:0}
+.report-screen #app-header>div:first-child>:not(button){display:none}
+.report-screen #header-back-btn{color:var(--secondary);padding-block:12px}
+.report-screen #app-root{max-width:790px;padding:12px 12px 36px}
+.report-screen #sticky-footer{background:#faf9f6f5;border-color:var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.report-screen #initial{display:grid;gap:18px}
+.sheet{min-width:0;padding:24px;border:1px solid var(--line);border-radius:24px;background:white;box-shadow:0 4px 18px #39352c04;overflow-wrap:anywhere}
+.sheet :is(h1,h2,h3){color:var(--ink);font-weight:600;line-height:1.38;text-wrap:balance}
+.sheet h1{font-size:clamp(25px,4vw,36px);margin:20px 0 12px}
+.sheet h2{font-size:clamp(22px,3.4vw,28px);margin-bottom:10px}
+.sheet h3{font-size:19px;margin-top:22px}
+.sheet :is(p,li,blockquote){color:var(--secondary)}
+.sheet strong{color:var(--ink);font-weight:600}
+.sheet small,.assessment{font-size:14px;font-weight:600;color:var(--sage);display:block;margin-bottom:10px}
+.assessment{width:fit-content;background:#ebf3ee;padding:7px 13px;border-radius:18px}
+.insight,.anchor,.signal,.review,.comparison article{border-radius:16px;padding:16px;margin-top:18px;background:#f7f6f3}
+#initial .insight,#initial .insight strong{background:#edf5ef;color:var(--sage)}
+.sheet .factor{margin-top:22px;--tone:#2E5A44;--tint:#e4f1e9}
+.sheet .high{--tone:#9c4131;--tint:#fcebe4}
+.sheet .mid{--tone:#805810;--tint:#fbf2d8}
+.factor summary{cursor:pointer;list-style:none}
+.factor summary::-webkit-details-marker{display:none}
+.factor-line{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.factor .impact{background:var(--tint);color:var(--tone);border-radius:18px;padding:4px 10px}
+.factor .track,.factor .score-bar-fill{display:block;border-radius:20px;height:8px;background:#efeee9;margin-top:10px;overflow:hidden}
+.factor .score-bar-fill{background:var(--sage);margin:0}
+.factor p,.signal p,.habits p,.anchor p{margin-top:6px}
+.sheet :is(ol,ul){list-style:none;margin:0;padding:0}
+.sheet li{position:relative;margin-top:20px;padding-left:40px}
+.sheet li::before,.review b{display:grid;place-items:center;border-radius:50%;background:#e6f1e9;color:var(--sage);width:30px;height:30px;font-weight:600}
+.sheet li::before{position:absolute;top:0;left:0;content:counter(list-item)}
+.agenda li::before{content:'✓'}
+.comparison,.reviews,.metrics{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.comparison article{padding:12px;border:1px solid var(--line);display:grid;grid-template-rows:subgrid;grid-row:span 4}
+.comparison h3{margin:0;font-size:16px}
+.comparison article:last-child{border-color:var(--sage);background:#f1f7f2}
+.comparison article:last-child :is(h3,strong){color:var(--sage)}
+.comparison article>div{border-top:1px solid var(--line);padding-top:12px}
+.metrics{grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font-size:14px;line-height:1.5;color:var(--secondary)}
+.metrics b{display:block;font-size:clamp(19px,4vw,30px);color:var(--sage);margin-bottom:6px}
+.review{margin-inline:0}
+.review figcaption{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.review b{flex:none}
+.review small{margin:0;font-size:13px}
+#quiz-payment :is(label,input,select),.report-screen #booking .hours button{color:var(--ink);background:white;border-color:var(--line)}
+#quiz-payment input,#quiz-payment select{border:1px solid #bcbab2}
+.report-screen #booking .hours button[aria-pressed=true],.report-screen #sticky-cta-btn,.report-screen #main-booking,.report-screen #pay-submit:enabled,.report-screen #booking>button:enabled{background:var(--sage);color:white}
+#quiz-payment #pay-submit:disabled{background:var(--line);color:var(--secondary)}
+.report-screen #main-booking{margin-top:20px;width:100%;border-radius:16px;padding:16px;font-weight:600}
+#pay-error{color:#963926;margin-bottom:12px}
+@media(max-width:599px){
+ .reviews{grid-template-columns:1fr}
+ .metrics{grid-template-columns:1fr;text-align:left}
+ .metrics div{display:grid;grid-template-columns:80px auto;align-items:center}
+ .comparison{margin-inline:-16px;gap:8px}
+ .comparison article{padding:12px 8px}
+ .comparison h3{font-size:14px;text-wrap:wrap}
+ #initial .comparison p{font-size:14px;line-height:1.6}
+}
+@media(max-width:370px){.comparison{grid-template-columns:1fr}}
+@media(min-width:768px){
+ .sheet{padding:32px}
+ .comparison article{padding:20px}
+ .report-screen #sticky-footer{display:none}
+ .free-results #app-root{margin-bottom:0}
+}

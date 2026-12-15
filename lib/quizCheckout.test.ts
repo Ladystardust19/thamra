@@ -4,6 +4,7 @@ import {POST as checkout} from "../app/api/checkout/route";
 import {POST as callback} from "../app/api/pay/callback/route";
 import {GET as report} from "../app/api/quiz-report/route";
 import {GET,POST} from "../app/api/quiz-report/booking/route";
+import {generateTemplateSlots} from "./consultation";
 import {quizCookie} from "./quizAccess";
 import {createBogOrder} from "./bog";
 vi.mock("./bog",()=>({getBogToken:async()=>"test",verifyBogSignature:(_:string,s:string)=>s==="test",createBogOrder:vi.fn(async()=>({id:"test",_links:{redirect:{href:"https://example.com"}}}))}));
@@ -32,7 +33,12 @@ it("charges 90, checks callback, unlocks report and books only once",async()=>{
     headers:{cookie,host:"thamra.ge",origin:"https://thamra.ge","x-forwarded-proto":"https","content-type":"application/json","callback-signature":sig},
     ...(data?{method:"POST",body:JSON.stringify(data)}:{})
   });
-  const res=await checkout(req({planId:"quiz-report-90",amount:1,answers:Array.from({length:15},()=>[0]),customer:{name:"Test",phone:"555111111"}}));
+  const slots=generateTemplateSlots();
+  const payload={planId:"quiz-report-90",amount:1,answers:Array.from({length:15},()=>[0]),customer:{name:"Test",phone:"555111111"}};
+  expect((await checkout(req(payload))).status).toBe(400);
+  expect((await checkout(req({...payload,slot:"invalid"}))).status).toBe(400);
+  const res=await checkout(req({...payload,slot:slots[0].start}));
+  expect(db.consultation_bookings[0]).toMatchObject({status:"held",slot_start:slots[0].start});
   expect(res.status).toBe(200);
   expect(createBogOrder).toHaveBeenCalledWith(expect.objectContaining({amount:90}));
   cookie=quizCookie+"="+res.cookies.get(quizCookie)!.value;
@@ -42,9 +48,14 @@ it("charges 90, checks callback, unlocks report and books only once",async()=>{
   expect((await callback(req({body:{...body,order_id:"wrong"}}))).status).toBe(400);
   await callback(req({body}));
   expect(await (await report(req())).text()).toContain("function renderPaidReport");
-  const {slots}=await (await GET(req())).json();
-  expect((await POST(req({slot:"invalid"}))).status).toBe(400);
+  expect(await (await GET(req())).json()).toEqual({booked:slots[0].label});
+  expect(db.consultation_bookings[0].status).toBe("booked");
+
   for(const s of slots.slice(0,2))expect(await (await POST(req({slot:s.start}))).json()).toEqual({booked:slots[0].label});
   expect(db.consultation_bookings).toHaveLength(1);
+  // Previous customers paid before choosing a slot.
+  db.consultation_bookings.length=0;
+  expect((await POST(req({slot:"invalid"}))).status).toBe(400);
+  expect(await (await POST(req({slot:slots[1].start}))).json()).toEqual({booked:slots[1].label});
   vi.unstubAllEnvs();
 });
