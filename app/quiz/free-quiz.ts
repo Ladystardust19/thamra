@@ -35,7 +35,7 @@ const quizHtml: string = [
   "function render(){",
   " if(step<0)return draw(`<svg viewBox=\"0 0 350 130\" aria-hidden=\"true\">${Array.from({length:24},(_,i)=>'<path fill=\"none\" stroke=\"#701931\" stroke-width=\".7\" d=\"M 12 '+(80-i)+' C 135 '+(-110+i*10)+' 196 '+(205-i*2)+' 338 '+(38+i)+'\"/>').join('')}</svg>",
   " <h1>გაიგე 3 რამ შენი თმის შესახებ, სანამ კიდევ ერთ პროდუქტს შეიძენ.</h1><p>აღმოაჩინე:</p><ul style=\"list-style:none;padding:0;display:grid;gap:10px\"><li style=\"display:flex;gap:10px\"><span>✓</span><span>თმის რომელ ცვლილებას უნდა მიაქციო განსაკუთრებული ყურადღება</span></li><li style=\"display:flex;gap:10px\"><span>✓</span><span>რომელი ფაქტორები იმსახურებს შენს შემთხვევაში ყურადღებას</span></li><li style=\"display:flex;gap:10px\"><span>✓</span><span>საიდან დაიწყო თმის მოვლა შენი მიზნის მისაღწევად</span></li></ul>",
-  " <button class=\"next\" onclick=\"step=0;render()\">დაიწყე უფასო ქვიზი <span>→</span></button><small style=\"text-align:center\">დაახლოებით 2 წუთი</small>`)",
+  " <button class=\"next\" onclick=\"step=0;render()\">ქვიზის დაწყება <span>→</span></button><small style=\"text-align:center\">დაახლოებით 2 წუთი</small>`)",
   " let list=active()",
   " if(step>=list.length)return saved?results():contact()",
   " let [k,title,raw,multi]=list[step],opts=raw.split('|')",
