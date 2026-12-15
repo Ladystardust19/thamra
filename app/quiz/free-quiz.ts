@@ -119,4 +119,5 @@ const quizHtml: string = [
   "render()",
   "</script></html>"
 ].join("\n");
+
 export default quizHtml;
