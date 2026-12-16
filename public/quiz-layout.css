@@ -64,9 +64,6 @@ body.report-screen{
 .report-screen #app-root{max-width:none;padding:0;--gutter:max(clamp(20px,5vw,64px),calc((100% - 1112px)/2))}
 .report-screen .introduction,.report-screen .chapter{padding-inline:var(--gutter)}
 .report-screen #initial .eyebrow{overflow-wrap:normal}
-.verdict .eyebrow span{max-width:calc(100% - 40px)}
-.verdict .eyebrow{white-space:nowrap}
-.verdict .eyebrow span{white-space:normal}
 .report-screen #app-header{flex-shrink:0}
 .report-screen #initial{overflow-wrap:anywhere}
 .report-screen :is(h1,h2,h3){font-family:var(--serif);font-weight:400;color:var(--deep);line-height:1.38;text-wrap:balance}
@@ -81,19 +78,11 @@ body.report-screen{
 .folio-grid>*{min-width:0}
 .introduction,.chapter{padding-block:clamp(48px,6vw,84px)}
 .chapter{border-top:1px solid var(--line)}
-.verdict .index{padding-top:32px}
-.measure{display:flex;align-items:baseline;justify-content:space-between;gap:10px;color:var(--wine);font-size:13px}
-.measure b{font:400 54px/1.2 var(--serif);white-space:nowrap}
-.measure i{font:400 24px var(--serif);color:var(--muted)}
-.ruler{height:1px;background:var(--line);margin:12px 0 18px}
-.ruler span{position:relative;display:block;height:1px;background:var(--wine)}
-.ruler span:after{content:'';position:absolute;right:0;top:-5px;width:2px;height:11px;background:var(--wine)}
 .report-screen summary{cursor:pointer;color:var(--wine);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .report-screen summary::-webkit-details-marker{display:none}
 .report-screen summary:after{content:'+';font:400 23px Georgia}
 .report-screen details[open] summary:after{content:'−'}
-.index summary{font-size:14px}
-.report-screen #initial .index p,.report-screen #initial #availability{font-size:14px;color:var(--muted);margin-top:10px}
+.report-screen #initial #availability{font-size:14px;color:var(--muted);margin-top:10px}
 .report-screen #main-booking,.report-screen #pay-submit:enabled,.report-screen #sticky-cta-btn,.report-screen #booking>button:enabled{
  background:var(--wine);color:var(--paper);border:0;border-radius:0;box-shadow:none;font-size:16px;line-height:1.55;font-weight:500;
  padding:16px 18px;min-height:54px;width:100%;transition:background .7s ease-out
@@ -182,6 +171,7 @@ body.report-screen{
 }
 @media(min-width:960px){
  .folio-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+ .folio-grid>.reading{grid-column:7/13}
  .side{grid-column:1/6;position:sticky;top:32px}
 
  .science .side,.invitation .side{position:static}
@@ -200,3 +190,11 @@ body.report-screen{
  .report-screen .chapter.in-view>*{animation:folio-in .7s ease-out both}
  @keyframes folio-in{from{opacity:.45;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
+
+.report-screen .introduction h1{margin-top:0}
+.consult-list{margin:0;padding:0;list-style:none}
+.consult-list>li{border-top:1px solid var(--line);padding:20px 0}
+.consult-list>li:before{content:counter(list-item,decimal-leading-zero);color:var(--wine);font:italic 22px var(--serif)}
+.consult-list h3{margin:8px 0 12px}
+.consult-list ul{list-style:disc;padding-left:20px;line-height:1.7}
+.consult-list ul li{margin-top:8px}
