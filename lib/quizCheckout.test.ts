@@ -1,3 +1,5 @@
+import { GET as purchase } from "../app/api/purchase-event/route";
+import {receipt, receiptCookie} from "./purchaseReceipt";
 import {it,expect,vi} from "vitest";
 import {NextRequest} from "next/server";
 import {POST as checkout} from "../app/api/checkout/route";
@@ -43,10 +45,16 @@ it("charges 90, checks callback, unlocks report and books only once",async()=>{
   expect(createBogOrder).toHaveBeenCalledWith(expect.objectContaining({amount:90}));
   cookie=quizCookie+"="+res.cookies.get(quizCookie)!.value;
   const body={external_order_id:db.orders[0].external_order_id,order_id:"test",order_status:{key:"completed"},payment_detail:{code:"100"},purchase_units:{transfer_amount:90,currency:"GEL"}};
+  const pixel = () => purchase(new NextRequest("https://thamra.ge/api/purchase-event?quiz=1",{headers:{cookie}}));
+  expect((await pixel()).status).toBe(202);
   await callback(req({body},"invalid"));
+  expect((await pixel()).status).toBe(202);
   expect((await GET(req())).status).toBe(403);
   expect((await callback(req({body:{...body,order_id:"wrong"}}))).status).toBe(400);
   await callback(req({body}));
+  const event = await (await pixel()).json();
+  expect(event).toEqual({value:90,currency:"GEL",eventID:expect.stringMatching(/^[a-f0-9]{64}$/)});
+  expect(await (await pixel()).json()).toEqual(event);
   const bankReturn = new NextRequest("https://thamra.ge/api/quiz-report?payment=return",{headers:{cookie}});
   expect(await (await report(bankReturn)).text()).toContain("function renderPaidReport");
   expect(await (await report(req())).text()).not.toContain("function renderPaidReport");
@@ -59,5 +67,23 @@ it("charges 90, checks callback, unlocks report and books only once",async()=>{
   db.consultation_bookings.length=0;
   expect((await POST(req({slot:"invalid"}))).status).toBe(400);
   expect(await (await POST(req({slot:slots[1].start}))).json()).toEqual({booked:slots[1].label});
+  vi.unstubAllEnvs();
+});
+
+it("returns only bank-confirmed GEL amounts for signed standard checkout receipts", async () => {
+  vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY","test-only");
+  const id = "ord-example";
+  const row = {external_order_id:id, bog_order_id:"bank", amount:200, currency:"GEL", status:"pending"};
+  db.orders.push(row);
+  const event = (token=receipt(id)) => purchase(new NextRequest("https://thamra.ge/api/purchase-event",{
+    headers:{cookie:receiptCookie+"="+token}
+  }));
+  expect((await event()).status).toBe(202);
+  const body = {external_order_id:id,order_id:"bank",order_status:{key:"completed"},payment_detail:{code:"100"},purchase_units:{transfer_amount:"197.50",currency_code:"GEL"}};
+  await callback(new NextRequest("https://thamra.ge/api/pay/callback",{method:"POST",headers:{"callback-signature":"test"},body:JSON.stringify({body})}));
+  expect((await event("invalid")).status).toBe(204);
+  expect(await (await event()).json()).toEqual({value:197.5,currency:"GEL",eventID:expect.any(String)});
+  row.status="failed";
+  expect((await event()).status).toBe(204);
   vi.unstubAllEnvs();
 });

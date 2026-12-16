@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
     order_id?: string;
     external_order_id?: string;
     order_status?: { key?: string; value?: string };
-    purchase_units?: {transfer_amount?: number; currency?: string};
+    purchase_units?: {transfer_amount?: number | string; currency?: string; currency_code?: string};
     payment_detail?: { code?: string };
   };
   const externalOrderId = body.external_order_id;
@@ -70,7 +70,10 @@ export async function POST(req: NextRequest) {
         .update({
           status,
           bog_order_id: body.order_id ?? null,
-          payment_detail: body.payment_detail ?? null,
+          payment_detail: status === "completed" && body.purchase_units
+            ? { ...body.payment_detail, paidAmount: body.purchase_units.transfer_amount,
+                paidCurrency: body.purchase_units.currency_code ?? body.purchase_units.currency }
+            : body.payment_detail ?? null,
           updated_at: new Date().toISOString(),
         })
         .eq("external_order_id", externalOrderId);

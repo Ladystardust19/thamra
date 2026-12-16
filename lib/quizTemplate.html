@@ -403,6 +403,9 @@
     }
 
     function startQuiz() {
+      if (state.screen !== 'welcome') return;
+      quizCompleted = false;
+      quizPixel('QuizStart');
       try { sessionStorage.removeItem('thamra-report-code'); } catch { /* Private mode */ }
       state.screen = 'quiz';
       state.stepIndex = 0;
@@ -432,12 +435,17 @@
     }
 
     function goNext() {
+      if (state.screen !== 'quiz') return;
       const steps = getActiveSteps();
       if (state.stepIndex < steps.length - 1) {
         state.stepIndex++;
         render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
+        if (!quizCompleted) {
+          quizCompleted = true;
+          quizPixel('CompleteRegistration');
+        }
         startAnalyzing();
       }
     }

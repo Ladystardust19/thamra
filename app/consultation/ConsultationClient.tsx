@@ -87,6 +87,9 @@ export default function ConsultationClient() {
     e.preventDefault();
     if (!canSubmit) return;
     setSubmitting(true);
+    try {
+      (window as Window & { fbq?: (...args: string[]) => void }).fbq?.("track", "InitiateCheckout");
+    } catch { /* Tracking is optional. */ }
     setError("");
     try {
       const res = await fetch("/api/checkout", {

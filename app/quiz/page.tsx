@@ -1,3 +1,4 @@
+import PurchasePixel from "@/components/PurchasePixel";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
@@ -14,6 +15,7 @@ export default function QuizPage({searchParams}: {searchParams:{payment?:string;
     : preview === "paid" ? "/api/quiz-report?demo=1" : "/api/quiz-report";
   return (
     <main className="bg-[#FBF6F2]">
+      {returned && <PurchasePixel quiz />}
       <iframe src={source}
         title="THAMRA · თმის მდგომარეობის შეფასება" className="block h-[100dvh] w-full border-0" />
     </main>

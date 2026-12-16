@@ -1,3 +1,4 @@
+import PurchasePixel from "@/components/PurchasePixel";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -22,6 +23,7 @@ export default function PaySuccessPage() {
         textAlign: "center",
       }}
     >
+      <PurchasePixel />
       <div style={{ fontSize: 44 }}>✓</div>
       <h1 style={{ fontSize: 24, color: "#8B2F3A", margin: 0 }}>
         გადახდა წარმატებით დასრულდა

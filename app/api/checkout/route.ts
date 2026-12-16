@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getBogToken, createBogOrder } from "@/lib/bog";
 import { quizOffer, readQuiz, quizOrder, quizCookie, cookieOptions, sealQuiz, validAnswers } from "@/lib/quizAccess";
+import { receipt, receiptCookie } from "@/lib/purchaseReceipt";
 import { randomUUID } from "node:crypto";
 import { getProduct } from "@/lib/products";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
@@ -197,6 +198,9 @@ export async function POST(req: NextRequest) {
     if (quiz && (saveError || !order.id)) return NextResponse.json({error:"order unavailable"},{status:502});
     const response = NextResponse.json({ redirect, externalOrderId });
     if (ticket) response.cookies.set(quizCookie, ticket, cookieOptions);
+    else response.cookies.set(receiptCookie, receipt(externalOrderId), {
+      ...cookieOptions, path: "/api/purchase-event", maxAge: 86400,
+    });
     return response;
   } catch (e) {
     console.error("checkout error:", e);
