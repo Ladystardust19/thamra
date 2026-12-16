@@ -244,3 +244,14 @@ body.report-screen{
   .report-screen #initial .chapter{padding-block:42px}
   .report-screen #initial .side{position:static}
 }
+
+#quiz-contact{max-width:460px;margin:clamp(24px,7vh,84px) auto;color:#46121f}
+#quiz-contact label{display:block;font-weight:600;margin:24px 0 8px}
+#quiz-contact label span,#quiz-contact small{font-size:14px;font-weight:400;color:#704650}
+#quiz-contact input,#quiz-contact button{width:100%;min-height:54px;font-size:16px;padding:12px 16px;border-radius:14px}
+#quiz-contact input{background:white;border:1px solid #ba9fa5}
+#quiz-contact input:focus{outline:2px solid #7d3045;outline-offset:2px}
+#quiz-contact button{background:#5a1828;color:white;font-weight:600;margin:26px 0 16px}
+#quiz-contact small{display:block;line-height:1.65}
+#quiz-contact a{text-decoration:underline}
+#quiz-contact [role=alert]:not(:empty){margin-top:12px;color:#951734}

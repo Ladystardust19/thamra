@@ -405,6 +405,8 @@
     function startQuiz() {
       if (state.screen !== 'welcome') return;
       quizCompleted = false;
+      contactPhone = '';
+      contactId = null;
       quizPixel('QuizStart');
       try { sessionStorage.removeItem('thamra-report-code'); } catch { /* Private mode */ }
       state.screen = 'quiz';
@@ -415,7 +417,8 @@
     }
 
     function goBack() {
-      if (state.screen === 'results' && !state.unlockedPaid && !access.answers) {
+      if (state.screen === 'contact' && contactBusy) return;
+      if (state.screen === 'contact' || (state.screen === 'results' && !state.unlockedPaid && !access.answers)) {
         state.screen = 'quiz';
         state.stepIndex = getActiveSteps().length - 1;
         render();
@@ -446,7 +449,12 @@
           quizCompleted = true;
           quizPixel('CompleteRegistration');
         }
-        startAnalyzing();
+        if (contactPhone) startAnalyzing();
+        else {
+          state.screen = 'contact';
+          render();
+          window.scrollTo(0,0);
+        }
       }
     }
 
@@ -983,6 +991,13 @@
         return;
       }
 
+      if (state.screen === 'contact') {
+        stepLabel.textContent = '';
+        progressTrack.classList.add('hidden');
+        renderContact(root);
+        return;
+      }
+
       if (state.screen === 'analyzing') {
         backBtn.classList.add('hidden');
         backBtn.classList.remove('flex');
@@ -1010,6 +1025,7 @@
         root.scrollTop = 0;
         watchBooking();
         if (freeResults) {
+          if (contactPhone) document.getElementById('pay-phone').value = contactPhone;
           loadBooking(true);
         } else loadBooking();
         return;
