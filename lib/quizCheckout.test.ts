@@ -47,7 +47,9 @@ it("charges 90, checks callback, unlocks report and books only once",async()=>{
   expect((await GET(req())).status).toBe(403);
   expect((await callback(req({body:{...body,order_id:"wrong"}}))).status).toBe(400);
   await callback(req({body}));
-  expect(await (await report(req())).text()).toContain("function renderPaidReport");
+  const bankReturn = new NextRequest("https://thamra.ge/api/quiz-report?payment=return",{headers:{cookie}});
+  expect(await (await report(bankReturn)).text()).toContain("function renderPaidReport");
+  expect(await (await report(req())).text()).not.toContain("function renderPaidReport");
   expect(await (await GET(req())).json()).toEqual({booked:slots[0].label});
   expect(db.consultation_bookings[0].status).toBe("booked");
 

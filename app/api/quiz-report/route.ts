@@ -22,8 +22,9 @@ function notice(message:string, retry=false) {
 export async function GET(req:NextRequest) {
   const dev = process.env.NODE_ENV === "development";
   const demo = dev && req.nextUrl.searchParams.get("demo")==="1";
-  const ticket = readQuiz(req);
   const returned = req.nextUrl.searchParams.get("payment");
+  const paymentReturn = returned === "return" || returned === "failed";
+  const ticket = paymentReturn ? readQuiz(req) : null;
   let paid = demo;
   let name: string | undefined;
   if(ticket && !demo) {
@@ -35,7 +36,7 @@ export async function GET(req:NextRequest) {
       if (!paid && order.status !== "failed" && returned === "return")
         return notice("ველოდებით ბანკის დასტურს. ხელახლა ნუ გადაიხდი.",true);
     } catch {return notice("გადახდის შემოწმება ვერ მოხერხდა. ხელახლა ნუ გადაიხდი.");}
-  } else if(returned && !demo) return notice("შეფასება გახსენი იმავე ბრაუზერში, საიდანაც გადახდა დაიწყე.");
+  } else if(paymentReturn && !demo) return notice("შეფასება გახსენი იმავე ბრაუზერში, საიდანაც გადახდა დაიწყე.");
   let html = readFileSync(join(process.cwd(),"lib/quizTemplate.html"),"utf8");
   const flow = readFileSync(join(process.cwd(),"lib/quizFlow.js"),"utf8");
   if(!paid) {

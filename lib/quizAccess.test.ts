@@ -37,3 +37,28 @@ it("keeps the initial assessment public and the detailed report private",async()
   expect(html).not.toContain("function renderPaidReport");
   expect(html).not.toContain("paidText");
 });
+
+it.each(["", "?utm_source=facebook", "?payment=other"])("starts fresh despite a saved ticket on entry %s",async query=>{
+  vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY","test-only");
+  row.mockClear();
+  const req=new NextRequest("https://thamra.ge/api/quiz-report"+query,{
+    headers:{cookie:quizCookie+"="+sealQuiz("quiz-order",answers)}
+  });
+  const html=await (await GET(req)).text();
+  expect(row).not.toHaveBeenCalled();
+  expect(html).toContain("function renderWelcome");
+  expect(html).not.toContain(JSON.stringify(answers));
+  expect(html).not.toContain("გადახდა არ დადასტურდა");
+  expect(html).not.toContain("function renderPaidReport");
+});
+it("retains the payment notice on an actual failed return",async()=>{
+  vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY","test-only");
+  row.mockResolvedValue({data:{status:"failed",bog_order_id:"bank-order"}});
+  const req=new NextRequest("https://thamra.ge/api/quiz-report?payment=failed",{
+    headers:{cookie:quizCookie+"="+sealQuiz("quiz-order",answers)}
+  });
+  const html=await (await GET(req)).text();
+  expect(html).toContain("გადახდა არ დადასტურდა");
+  expect(html).toContain(JSON.stringify(answers));
+  expect(html).not.toContain("function renderPaidReport");
+});
