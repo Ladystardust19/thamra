@@ -160,7 +160,7 @@
         q5: null,
         q6: null,
         q7: null,
-        q8: null,
+        q8: [],
         q9: [],
         q10: null,
         q11: null,
@@ -301,9 +301,10 @@
       },
       {
         id: 'q8',
-        type: 'single',
-        title: 'რა ცვლილებას ამჩნევ თმაზე ყველაზე მეტად?',
-        subtitle: 'აირჩიე ის, რაც ახლა ყველაზე მეტად გაწუხებს.',
+        type: 'multi',
+        maxSelect: 3,
+        title: 'რა ცვლილებებს ამჩნევ თმაზე?',
+        subtitle: 'მონიშნე ყველა შესაბამისი',
         options: [
           { value: 'ცვენა', label: 'თმა უფრო მეტად მცვივა დაბანისას ან დავარცხნისას' },
           { value: 'შეთხელება', label: 'თმა თანდათან გათხელდა და მოცულობა დაკარგა' },
@@ -355,7 +356,7 @@
         headline: 'თმის სისქე კანის ქვეშ წყდება და არა ზედაპირზე.',
         body: [
           'ის თმა, რომელსაც ხელით ეხები, უკვე ჩამოყალიბებულია. ცოცხალი მხოლოდ ძირია, რომელიც კანის ქვეშ კოლაგენის რბილ ბალიშზე ზის.',
-          'როცა ეს ბალიში თხელდება, თმის ძირი ვიწროვდება. ვიწრო ძირიდან კი ყოველთვის წვრილი ღერი ამოდის. ამას ვერც ერთი ზეთი და ნიღაბი ვერ შეცვლის.'
+          'როცა ეს ბალიში თხელდება, თმის ძირი ვიწროვდება. ვიწრო ძირიდან კი ყოველთვის წვრილი ღერი ამოდის. ამას ვერც-ერთი შამპუნი და ზეთი ვერ შეცვლის.'
         ]
       },
       {
@@ -451,8 +452,9 @@
       const current = state.answers[stepId] || [];
       const exists = current.includes(value);
 
-      if (stepId === 'methods' && !exists && (value === 'none' || current.includes('none'))) {
-        state.answers.methods = [value];
+      const exclusive = stepId === 'methods' ? 'none' : stepId === 'q8' ? 'პრევენცია' : null;
+      if (exclusive && !exists && (value === exclusive || current.includes(exclusive))) {
+        state.answers[stepId] = [value];
       } else if (exists) {
         state.answers[stepId] = current.filter(v => v !== value);
       } else {
@@ -477,7 +479,7 @@
       state.bookedSlot = null;
       state.answers = {
         q1: [], q2: null, q3: null, q3b: null, q4: null, q5: null,
-        q6: null, q7: null, q8: null, q9: [], q10: null, q11: null, methods: [], q12: null
+        q6: null, q7: null, q8: [], q9: [], q10: null, q11: null, methods: [], q12: null
       };
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -573,8 +575,8 @@
       let agingScore = 26;
       if (a.q2 === '35-44') agingScore = 56;
       if (a.q2 === '45-54' || a.q2 === '55+') agingScore = 78;
-      if (a.q8 === 'შეთხელება') agingScore = Math.max(agingScore, 76);
-      if (a.q8 === 'ცვენა') agingScore = Math.max(agingScore, 68);
+      if (a.q8.includes('შეთხელება')) agingScore = Math.max(agingScore, 76);
+      if (a.q8.includes('ცვენა')) agingScore = Math.max(agingScore, 68);
 
       const getStatus = (score) => {
         if (score >= 70) return { label: 'მაღალი გავლენა', key: 'high', color: 'text-status-red', bg: 'bg-status-redBg', bar: 'bg-status-red' };
@@ -707,7 +709,7 @@
             d90: 'ღერები უფრო მკვრივი გახდება და ვარცხნილობას მოცულობა დაუბრუნდება.'
           }
         };
-      } else if (a.q8 === 'მტვრევადობა') {
+      } else if (a.q8.includes('მტვრევადობა')) {
         profile = {
           key: 'breakage',
           title: 'ღერის სიმშრალე და სიგრძეში გადატეხვა',
@@ -724,7 +726,7 @@
             d90: 'შეძლებ სიგრძის შენარჩუნებას და ბზინვარების დაბრუნებას.'
           }
         };
-      } else if (a.q8 === 'პრევენცია') {
+      } else if (a.q8.includes('პრევენცია')) {
         profile = {
           key: 'prevention',
           title: 'ახალგაზრდული თმისა და სისქის დაცვა',
@@ -743,7 +745,7 @@
         };
       }
 
-      if (a.q8 === 'შეთხელება') profile.lossType = 'თმის გათხელება და მოცულობის კლება';
+      if (a.q8.includes('შეთხელება')) profile.lossType = 'თმის გათხელება და მოცულობის კლება';
       return { factors, sortedFactors, needsSupportCount, profile };
     }
 
@@ -781,13 +783,13 @@
       if (a.q11 === 'ხშირად') {
         add('შენ აღნიშნე, რომ თმას ხშირად იღებავ ან ცხელი ხელსაწყოებით ისწორებ. მაღალი ტემპერატურა და საღებავი თმის გარე ფენას აზიანებს, ღერი შრება, შუაზე ტყდება და თმა სიგრძეში ვეღარ იზრდება.');
       }
-      if (a.q8 === 'ცვენა') {
+      if (a.q8.includes('ცვენა')) {
         add('შენ აღნიშნე, რომ თმა ჩვეულებრივზე მეტად გცვივა. თმის გაძლიერებული ცვენა ნიშნავს, რომ ძირები ღერს ვეღარ იჭერს. შინაგანი კვების აღდგენის გარეშე, ეს პროცესი თავისით არ გაჩერდება და თვეობით გაგრძელდება.');
       }
-      if (a.q8 === 'შეთხელება' || (a.q8 !== 'პრევენცია' && a.q9?.some(zone => ['გაყოფის ხაზზე', 'შუბლის ხაზსა და საფეთქლებზე'].includes(zone)))) {
+      if (a.q8.includes('შეთხელება') || (!a.q8.includes('პრევენცია') && a.q9?.some(zone => ['გაყოფის ხაზზე', 'შუბლის ხაზსა და საფეთქლებზე'].includes(zone)))) {
         add('შენ აღნიშნე, რომ თმა გაგითხელდა და მოცულობა დაკარგა. როცა თმის ძირებს საკვები აკლია, ახალი ღერები უფრო წვრილი და სუსტი ამოდის, რის გამოც თმა ვიზუალურად მეჩხერი ჩანს.');
       }
-      if (a.q8 === 'მტვრევადობა') {
+      if (a.q8.includes('მტვრევადობა')) {
         add('შენ აღნიშნე, რომ თმა გემტვრევა და გამომშრალია. როცა თმას შიგნიდან სიმტკიცე აკლია, ის ბოლოებში და შუა ნაწილში ტყდება, ამიტომ რამდენიც არ უნდა გაიზარდოს, სიგრძე მაინც არ ემატება.');
       }
       if (a.q12 === 'no_result' && a.methods?.some(method => method === 'topical' || method === 'supplements')) {
@@ -1169,7 +1171,7 @@
           <section class="side">
             <h1>შენი თმის 6 მთავარი ფაქტორი</h1>
             <p>თითოეული ზოლი აჩვენებს, რა მოქმედებს შენს თმაზე ყველაზე მეტად ახლა.</p>
-            ${state.answers.q8==='პრევენცია'?'<p class="insight">შენი თმა ახლა კარგ მდგომარეობაშია. მიზანია, ასე შეინარჩუნო.</p>':''}
+            ${state.answers.q8.includes('პრევენცია')?'<p class="insight">შენი თმა ახლა კარგ მდგომარეობაშია. მიზანია, ასე შეინარჩუნო.</p>':''}
           </section>
           <section class="reading causes">
             ${analysis.sortedFactors.map((f,i)=>`<details class="factor" ${i===0?'open':''}>
