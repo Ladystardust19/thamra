@@ -213,7 +213,7 @@
       {
         id: 'q2',
         type: 'single',
-        title: 'რომელ ასაკობრივ ჯგუფს მიეკუთვნები?',
+        title: 'რამდენი წლის ხარ?',
         subtitle: '',
         options: [
           { value: '18-25', label: '18-25 წელი' },
@@ -494,6 +494,7 @@
     function restartQuiz() {
       state.screen = 'welcome';
       state.stepIndex = 0;
+      state.age = null;
       state.unlockedPaid = false;
       state.openFactorId = null;
       state.consultationBooked = false;
@@ -936,6 +937,7 @@
     }
 
     function render() {
+      revealObserver?.disconnect();
       const root = document.getElementById('app-root');
       const backBtn = document.getElementById('header-back-btn');
       const spacer = document.getElementById('header-spacer');
@@ -974,6 +976,27 @@
         progressTrack.classList.remove('hidden');
         progressFill.style.width = `${pct}%`;
 
+        if (step.id === 'q2') {
+          root.innerHTML = '<form id="age-form"><h2 class="question-title"><label for="quiz-age">'+step.title+'</label></h2><input id="quiz-age" type="number" inputmode="numeric" min="18" max="120" required></form>';
+          const input = root.querySelector('input');
+          input.value = state.age || '';
+          stickyFooter.classList.remove('hidden');
+          stickyBtn.textContent = 'გაგრძელება';
+          const validate = () => {
+            stickyBtn.disabled = !input.validity.valid;
+          };
+          input.oninput = validate;
+          validate();
+          input.form.onsubmit = e => {
+            e.preventDefault();
+            if (!input.reportValidity()) return;
+            state.age = input.valueAsNumber;
+            state.answers.q2 = step.options[ageGroup(state.age)].value;
+            goNext();
+          };
+          stickyBtn.onclick = () => input.form.requestSubmit();
+          return;
+        }
         root.innerHTML = renderQuizStep(step);
 
         if (step.type === 'multi') {
@@ -1211,6 +1234,7 @@
       const signals=buildBodySignals(state.answers);
       const paid=state.unlockedPaid;
       return `<div id="initial">
+        ${renderHairAge(analysis.sortedFactors)}
         <div class="folio-grid introduction">
           <section class="side">
             <h1>შენი თმის 6 მთავარი ფაქტორი</h1>
@@ -1232,19 +1256,19 @@
 
         ${state.answers.q3==='ორსულობა ან მისი დაგეგმვა'?'<p class="chapter">მნიშვნელოვანია ორსულობისას: ნებისმიერი დანამატის დაწყებამდე აუცილებელია შენს ექიმთან შეთანხმება.</p>':state.answers.q3==='მშობიარობის შემდგომი პერიოდი'?'<p class="chapter">მშობიარობის შემდეგ, განსაკუთრებით ძუძუთი კვების პერიოდში, ნებისმიერი დანამატის მიღება ექიმთან შეათანხმე.</p>':''}
         ${paid ? renderPaidReport() : `<section class="chapter folio-grid">
-          <p class="consult-intro">გაიარე კონსულტაცია თამრას თმის ექსპერტთან და მიიღე შენს თმაზე მორგებული 90 დღიანი სამოქმედო გეგმა.</p>
-          <div class="side"><h2>რას მოიცავს კონსულტაცია?</h2></div>
+          <h2 class="consult-intro">გაიარე კონსულტაცია თამრას თმის ექსპერტთან და მიიღე შენს თმაზე მორგებული 90 დღიანი სამოქმედო გეგმა.</h2>
+          <div class="side"><h3 class="consult-subtitle">რას მოიცავს კონსულტაცია?</h3></div>
           <div class="reading"><ol class="consult-list">
                   <li>
-                    <h3>თმის ცვენის მიზეზების სიღრმისეული შეფასება</h3>
+                    <h4>თმის ცვენის მიზეზების სიღრმისეული შეფასება</h4>
                     <p>თამრას თმის ექსპერტი შენთან ერთად განიხილავს, რა შეიძლება იწვევდეს თმის ცვენასა და გათხელებას, რატომ ვერ მიიღე სასურველი შედეგი აქამდე და საიდან უნდა დაიწყო აღდგენა.</p>
                   </li>
                   <li>
-                    <h3>შენი თმის საჭიროებების ინდივიდუალური რუკა</h3>
+                    <h4>შენი თმის საჭიროებების ინდივიდუალური რუკა</h4>
                     <p>გაიგებ, რა როლი აქვს შენს შემთხვევაში კვებას, სტრესს, ძილს, ჰორმონალურ ცვლილებებსა და ყოველდღიურ მოვლას. რა მიმართულებით სჭირდება შენს თმას მხარდაჭერა და რაზე აღარ ღირს დროისა და თანხის დახარჯვა.</p>
                   </li>
                   <li>
-                    <h3>შენზე მორგებული თმის აღდგენის 90 დღიანი პროტოკოლი</h3>
+                    <h4>შენზე მორგებული თმის აღდგენის 90 დღიანი პროტოკოლი</h4>
                     <p>მიიღებ ეტაპობრივ გეგმას მომდევნო სამი თვისთვის, როგორ მიიღო სქელი, ძლიერი და ბზინვარე თმა.</p>
                   </li>
                 </ol></div>
@@ -1262,16 +1286,24 @@
         </section>
       </div>`;
     }
+    let revealObserver;
     function animateResultVisuals() {
-      const observer = new IntersectionObserver(entries => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const observer = new IntersectionObserver((entries, active) => {
         for (const {target,isIntersecting} of entries) {
           if (isIntersecting) {
             target.classList.add('in-view');
-            observer.unobserve(target);
+            active.unobserve(target);
           }
         }
       });
-      resultsRoot.querySelectorAll('.chapter').forEach(section => observer.observe(section));
+      revealObserver = observer;
+      // Observe individual rows so long mobile sections reveal as the reader reaches them.
+      resultsRoot.querySelectorAll([
+        '#initial .side', '.factor', '.signal', '.habits > li',
+        '.comparison > h2', '.comparison > article', 'p.chapter',
+        '.consult-intro', '.consult-list > li', '.calendar', '#deep > *'
+      ].join(',')).forEach(item => observer.observe(item));
     }
 
     function scrollToPayment() {

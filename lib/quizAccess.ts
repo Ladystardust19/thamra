@@ -20,8 +20,9 @@ function key() {
 
 export function validAnswers(data: unknown): data is number[][] {
   return Array.isArray(data) && data.length > 0 && data.length <= 24 &&
-    data.every(a => Array.isArray(a) && a.length <= 6 &&
-      a.every(n => Number.isInteger(n) && n >= 0 && n < 20)) &&
+    data.every((a,i) => Array.isArray(a) && a.length <= 6 &&
+      a.every((n,j) => Number.isInteger(n) && n >= 0 && (n < 20 ||
+        (i === 1 && j === 1 && a.length === 2 && a[0] <= 4 && n <= 120)))) &&
     data.filter(a => a.length).length >= 8;
 }
 

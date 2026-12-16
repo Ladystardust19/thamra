@@ -91,6 +91,15 @@ body.report-screen{
 .report-screen #quiz-payment button:disabled{cursor:not-allowed}
 .report-screen #initial #pay-error{color:var(--wine)}
 .report-screen #pay-submit:enabled:hover,.report-screen #sticky-cta-btn:hover{background:var(--hover)}
+/* Full-width washes separate the report chapters without changing the age panel. */
+.report-screen #initial>.introduction{background:linear-gradient(115deg,#fff8ef,#fffdfa 72%)}
+.report-screen #initial>.observations{background:linear-gradient(125deg,#f4dfe0,#fcf1ed 77%)}
+.report-screen #initial>.routines{background:linear-gradient(105deg,#fffbf3,#f7edd9)}
+.report-screen #initial>.comparison{background:linear-gradient(145deg,#f2e9e2,#f9f5ef)}
+.report-screen #initial>p.chapter{background:#fff4d8}
+.report-screen #initial>.chapter:has(>.consult-intro){background:linear-gradient(120deg,#fffaf8,#f9e9e7)}
+.report-screen #initial>#deep{margin-top:0;background:linear-gradient(120deg,#f6e7df,#fffaf4)}
+.report-screen #initial>.invitation{background:linear-gradient(120deg,#ead3cd,#f5e7df 75%)}
 .causes>p,.observations .side p,.routines .side p{margin-block:14px 24px}
 .report-screen .factor,.signal,.comparison article,.habits li{border-top:1px solid var(--line)}
 .report-screen :is(.factor,.signal) summary{padding:20px 0;min-height:52px;gap:14px;line-height:1.5;color:var(--ink);font-weight:500}
@@ -186,19 +195,20 @@ body.report-screen{
 
 }
 @media(prefers-reduced-motion:no-preference){
- .report-screen .chapter.in-view>*{animation:folio-in .7s ease-out both}
- @keyframes folio-in{from{opacity:.45;transform:translateY(10px)}to{opacity:1;transform:none}}
+ .report-screen #initial .in-view{animation:folio-in 320ms cubic-bezier(.22,.75,.28,1)}
+ .report-screen #initial .in-view:focus-within{animation:none}
+ @keyframes folio-in{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
 
 .report-screen .introduction h1{margin-top:0}
 .consult-list{margin:0;padding:0;list-style:none}
 .consult-list>li{border-top:1px solid var(--line);padding:20px 0}
 .consult-list>li:before{content:counter(list-item,decimal-leading-zero);color:var(--wine);font:italic 22px var(--serif)}
-.consult-list h3{margin:8px 0 12px}
+.consult-list h4{margin:8px 0 12px}
 .consult-list ul{list-style:disc;padding-left:20px;line-height:1.7}
 .consult-list ul li{margin-top:8px}
 
-.report-screen #initial .consult-intro{grid-column:1/-1;max-width:42em;color:var(--wine);font-size:clamp(18px,1.5vw,22px);line-height:1.65;font-weight:500}
+.report-screen #initial h2.consult-intro{grid-column:1/-1;max-width:30em;text-wrap:balance;margin-bottom:8px}
 
 .science-content figure{margin:0;text-align:center}
 .science-content .portrait{margin-inline:auto}
@@ -221,12 +231,12 @@ body.report-screen{
   font-size:clamp(17px,1.45vw,20px);line-height:1.6;text-wrap:pretty
 }
 .report-screen #initial :is(h2,#deep>h3){
-  font-size:clamp(25px,2.6vw,36px);font-weight:650;line-height:1.34;color:var(--deep)
+  font-size:clamp(25px,2.6vw,36px);font-weight:650;line-height:1.34;color:var(--wine)
 }
-.report-screen #initial :is(.side h2,.comparison h2,#deep>h3)::before{
+.report-screen #initial :is(.side h2,.consult-intro,.comparison h2,#deep>h3)::before{
   content:"";display:block;width:38px;height:3px;background:var(--wine);margin-bottom:16px
 }
-.report-screen #initial :is(.consult-list h3,.calendar h3,.comparison h3){
+.report-screen #initial :is(.consult-list h4,.calendar h3,.comparison h3){
   font-size:clamp(20px,1.75vw,25px);line-height:1.4;font-weight:600
 }
 .report-screen #initial :is(.factor-head strong,.signal summary,.habits strong,.science-content p strong){
@@ -238,7 +248,8 @@ body.report-screen{
 .report-screen #initial .science-content p strong{display:block;margin-bottom:10px}
 .report-screen #initial .science-content p strong+br{display:none}
 .report-screen #initial p{font-weight:400;text-wrap:pretty}
-.report-screen #initial .consult-intro{font-weight:500}
+.report-screen #initial .consult-subtitle{font:400 clamp(21px,1.9vw,28px)/1.4 FiraGO,sans-serif;color:var(--wine)}
+.report-screen #initial .consult-list h4{font-family:var(--serif);font-size:clamp(18px,1.5vw,22px);color:var(--deep);text-wrap:balance}
 @media(max-width:959px){
   .report-screen #initial .folio-grid{row-gap:24px}
   .report-screen #initial .chapter{padding-block:42px}
@@ -255,3 +266,20 @@ body.report-screen{
 #quiz-contact small{display:block;line-height:1.65}
 #quiz-contact a{text-decoration:underline}
 #quiz-contact [role=alert]:not(:empty){margin-top:12px;color:#951734}
+
+#quiz-age{width:100%;border:1px solid #b5959c;border-radius:14px;padding:14px 18px;font:500 22px FiraGO,sans-serif;background:white}
+#quiz-age:focus{outline:2px solid #7d3045}
+.hair-age{background:radial-gradient(ellipse at 50% 35%,#792f40,#471321 85%);color:#fff8ef;text-align:center;padding:36px 20px 12px}
+.report-screen #initial .hair-age #age-heading{color:#fff8ef;font-size:clamp(26px,4vw,36px)}
+.age-ring{position:relative;margin:24px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;width:164px;height:164px;color:#f6d49d}
+.age-ring:before,.age-ring:after{content:"";position:absolute;inset:0;border:1px solid #efcd92;border-radius:50%}
+.age-ring:after{inset:6px;opacity:.38}
+.age-ring strong{font:500 64px/1.1 Georgia,serif;color:#fff9f1}
+
+.hair-age details{max-width:480px;margin:18px auto 0;border-top:1px solid #ffffff40}
+.report-screen .hair-age summary{justify-content:center;padding:12px;color:#ffebc8;font-weight:600}
+.report-screen #initial .hair-age p{color:#fff8ef;padding:0 4px 16px}
+@media(prefers-reduced-motion:no-preference){
+  .age-ring{animation:age-reveal .65s ease-out both}
+  @keyframes age-reveal{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+}
