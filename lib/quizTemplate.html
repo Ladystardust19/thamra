@@ -1173,9 +1173,6 @@
       `;
     }
 
-    function photo({src,srcSet,sizes}, alt, style='') {
-      return `<img src="${src}" srcset="${srcSet}" sizes="${sizes}" alt="${alt}" style="${style}" loading="lazy" decoding="async">`;
-    }
 
     function renderReading({profile}, signals) {
       const answers = state.answers;
@@ -1261,13 +1258,6 @@
           <label for="pay-name">სახელი და გვარი</label><input required autocomplete="name" id="pay-name" type="text">
           <label for="pay-phone">ტელეფონის ნომერი / WhatsApp</label><input required autocomplete="tel" id="pay-phone" type="tel">
           <p role="alert" id="pay-error"></p><button type="button" class="action" id="pay-submit" disabled onclick="startPayment(this)">დაჯავშნე 45 წუთიანი ვიდეო კონსულტაცია · 90 ₾</button>`}
-          </div>
-        </section>
-        <section class="chapter science">
-
-          <div class="science-content">
-            ${access.editorial.advisors.map(a=>`<figure><div class="portrait">${photo(a.image,a.name,`width:${a.portrait.width};left:${a.portrait.left};top:${a.portrait.top}`)}</div><figcaption><strong>ანრიეს ვან რიეზენი</strong><br>ჰალიფაქსი, კანადა</figcaption></figure>`).join("")}
-            <p class="reading"><strong>მეცნიერული მიდგომა:</strong><br>ჩვენი თმის შეფასების სისტემა და თმის აღდგენის 90 დღიანი პროტოკოლი ეფუძნება თამრას მთავარი მრჩეველის და თანადამფუძნებლის, ჯანმრთელობისა და სილამაზის საკვები დანამატების განვითარების ექსპერტის, ანდრიეს ვან რიეზენის მრავალწლიან სამეცნიერო პრაქტიკას.</p>
           </div>
         </section>
       </div>`;
