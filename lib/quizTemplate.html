@@ -900,10 +900,12 @@
     const resultsRoot = document.getElementById('app-root');
     function syncDock() {
       if (!document.body.classList.contains('free-results')) return;
-      const main = document.querySelector('.introduction .side');
-      const visible = main && (main.getBoundingClientRect().bottom >= resultsRoot.getBoundingClientRect().top ||
-        document.getElementById('quiz-payment').getBoundingClientRect().top <= resultsRoot.getBoundingClientRect().bottom);
-      footer.classList.toggle('concealed', visible);
+      const offer = resultsRoot.querySelector('.consult-intro');
+      const payment = document.getElementById('quiz-payment');
+      const edge = resultsRoot.getBoundingClientRect().bottom;
+      const show = offer && payment && offer.getBoundingClientRect().top < edge &&
+        payment.getBoundingClientRect().top > edge;
+      footer.classList.toggle('concealed', !show);
     }
     resultsRoot.addEventListener('scroll', syncDock, { passive:true });
     const dockObserver = new IntersectionObserver(syncDock);
@@ -913,8 +915,7 @@
 
     function watchBooking() {
       dockObserver.disconnect();
-      const main = document.querySelector('.introduction .side');
-      if (main) dockObserver.observe(main);
+      resultsRoot.querySelectorAll('.consult-intro, #quiz-payment').forEach(node => dockObserver.observe(node));
       syncDock();
     }
 
@@ -1229,8 +1230,8 @@
         </section>`}
         <section class="chapter folio-grid invitation" id="quiz-payment" tabindex="-1" aria-labelledby="payment-title">
           <div class="side"><h2 id="payment-title">45 წუთიანი ვიდეოკონსულტაცია თამრას თმის ექსპერტთან</h2>
-          <div class="terms">${paid?'გადახდილია':'90 ₾ · ერთჯერადი გადახდა'}</div></div>
-          <div class="reading calendar"><h3>აირჩიე შეხვედრის დრო</h3><small>თბილისის დრო</small>
+          <div class="terms">${paid?'გადახდილია':'90 ₾'}</div></div>
+          <div class="reading calendar"><h3>აირჩიე შეხვედრის დრო</h3>
           <div id="booking" aria-live="polite"></div>
           ${paid?'':`<p id="availability" aria-live="polite"></p>
           <label for="pay-name">სახელი და გვარი</label><input required autocomplete="name" id="pay-name" type="text">

@@ -71,7 +71,14 @@ export function formatSlot(iso: string): string {
  * Every template slot from now to the horizon, BEFORE removing taken ones.
  * Past slots and anything inside the lead-time window are already excluded.
  */
-export function generateTemplateSlots(now: Date = new Date()): Slot[] {
+const weekdayIndices: Record<number, number[]> = {
+  2: [0, 2, 5, 8, 11],
+  3: [],
+  4: [1, 3, 6, 8, 10, 12],
+};
+
+export function availability(taken: ReadonlySet<string> = new Set(), now = new Date()) {
+  const days: string[] = [];
   const cfg = SLOT_CONFIG;
   const slots: Slot[] = [];
   const earliest = now.getTime() + cfg.leadMinutes * 60_000;
@@ -85,17 +92,29 @@ export function generateTemplateSlots(now: Date = new Date()): Slot[] {
     );
     if (!cfg.weekdays.includes(dayParts.weekday)) continue;
 
+    const allowed = weekdayIndices[dayParts.weekday];
+    let listed = false;
     for (let min = cfg.startHour * 60; min <= lastStartMin; min += cfg.slotMinutes) {
       const instant = tbilisiInstant(
         dayParts.year, dayParts.month, dayParts.day, Math.floor(min / 60), min % 60,
       );
       if (instant.getTime() >= earliest) {
         const iso = instant.toISOString();
+        if (!listed) {
+          days.push(slotDayLabel(iso));
+          listed = true;
+        }
+        if (allowed && !allowed.includes((min - cfg.startHour * 60) / cfg.slotMinutes)) continue;
+        if (taken.has(iso)) continue;
         slots.push({ start: iso, label: formatSlot(iso) });
       }
     }
   }
-  return slots;
+  return { slots, days };
+}
+
+export function generateTemplateSlots(now = new Date()): Slot[] {
+  return availability(undefined, now).slots;
 }
 
 /** True if `iso` is a valid, currently-offered template slot. */

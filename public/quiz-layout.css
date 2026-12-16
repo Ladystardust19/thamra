@@ -30,7 +30,7 @@ h1,h2,h3{font-family:"Noto Serif Georgian",serif}
 .answer-art+span{min-width:0;overflow-wrap:anywhere}
 
 body.free-results{height:100dvh;min-height:0;overflow:hidden}
-.free-results #app-root{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:32px;margin-bottom:var(--dock-height,94px)}
+.free-results #app-root{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:32px;margin-bottom:0}
 
 #sticky-footer.concealed{visibility:hidden}
 #sticky-cta-btn{text-wrap:balance}
@@ -182,7 +182,7 @@ body.report-screen{
 }
 @media(max-width:959px){
  .report-screen #app-root{padding-bottom:0}
- .free-results #app-root{margin-bottom:var(--dock-height,84px)}
+ .free-results #app-root{scroll-padding-bottom:var(--dock-height,84px)}
 
 }
 @media(prefers-reduced-motion:no-preference){
@@ -204,3 +204,43 @@ body.report-screen{
 .science-content .portrait{margin-inline:auto}
 .science-content figcaption{margin-top:12px;font-size:15px;line-height:1.6;color:var(--muted)}
 .science-content figcaption strong{font-weight:500;color:var(--deep)}
+
+/* Quiz reading hierarchy */
+#app-root .intro h1{
+  font-size:clamp(28px,6vw,38px);font-weight:650;line-height:1.32;margin-bottom:20px
+}
+#app-root .intro p,#app-root .question-title+p{
+  font-size:16px;font-weight:400;line-height:1.7
+}
+#app-root .question-title{font-weight:650;margin-bottom:16px}
+#app-root .question-option span.font-medium{font-weight:500}
+.report-screen #initial h1{
+  font-size:clamp(32px,4vw,52px);font-weight:650;line-height:1.27;margin:0 0 18px
+}
+.report-screen #initial .introduction .side>p{
+  font-size:clamp(17px,1.45vw,20px);line-height:1.6;text-wrap:pretty
+}
+.report-screen #initial :is(h2,#deep>h3){
+  font-size:clamp(25px,2.6vw,36px);font-weight:650;line-height:1.34;color:var(--deep)
+}
+.report-screen #initial :is(.side h2,.comparison h2,#deep>h3)::before{
+  content:"";display:block;width:38px;height:3px;background:var(--wine);margin-bottom:16px
+}
+.report-screen #initial :is(.consult-list h3,.calendar h3,.comparison h3){
+  font-size:clamp(20px,1.75vw,25px);line-height:1.4;font-weight:600
+}
+.report-screen #initial :is(.factor-head strong,.signal summary,.habits strong,.science-content p strong){
+  font:600 clamp(17px,1.4vw,19px)/1.5 FiraGO,sans-serif;color:var(--deep)
+}
+.report-screen #initial :is(.factor,.signal)[open] summary,
+.report-screen #initial .factor[open] .factor-head strong{color:var(--wine)}
+.report-screen #initial :is(.comparison strong,.factor p strong){font-weight:600}
+.report-screen #initial .science-content p strong{display:block;margin-bottom:10px}
+.report-screen #initial .science-content p strong+br{display:none}
+.report-screen #initial p{font-weight:400;text-wrap:pretty}
+.report-screen #initial .consult-intro{font-weight:500}
+@media(max-width:959px){
+  .report-screen #initial .folio-grid{row-gap:24px}
+  .report-screen #initial .chapter{padding-block:42px}
+  .report-screen #initial .side{position:static}
+}

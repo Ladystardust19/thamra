@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
-import { generateTemplateSlots } from "@/lib/consultation";
+import { availability } from "@/lib/consultation";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -32,8 +32,8 @@ export async function GET() {
         .map((b) => new Date(b.slot_start).toISOString()),
     );
 
-    const slots = generateTemplateSlots().filter((s) => !takenSet.has(s.start));
-    return NextResponse.json({ slots });
+    const schedule = availability(takenSet);
+    return NextResponse.json(schedule);
   } catch (e) {
     console.error("[slots] error:", e);
     return NextResponse.json({ error: String(e) }, { status: 500 });

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { formatSlot, generateTemplateSlots, isValidTemplateSlot } from "@/lib/consultation";
+import { formatSlot, availability, isValidTemplateSlot } from "@/lib/consultation";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { quizOrder, readQuiz } from "@/lib/quizAccess";
 import { GET as available } from "@/app/api/consultation/slots/route";
@@ -10,7 +10,7 @@ const booked = (slot:string) => NextResponse.json({booked:formatSlot(slot)}, {he
 
 async function handle(req:NextRequest, reserve:boolean) {
   if(process.env.NODE_ENV === "development") {
-    return reserve ? error(403) : NextResponse.json({slots:generateTemplateSlots()});
+    return reserve ? error(403) : NextResponse.json(availability());
   }
   const ticket = readQuiz(req);
   if (!ticket) return error(403);
