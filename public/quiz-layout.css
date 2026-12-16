@@ -17,7 +17,7 @@ h1,h2,h3{font-family:"Noto Serif Georgian",serif}
 .text-status-amber{color:#8A5A12}
 .choice-mark{border-color:#A07C86}
 #sticky-cta-btn,#pay-submit,#booking>button{background:#5A1828;color:white;font-size:16px}
-#app-root .intro button,.report-head button,#main-booking{background:#F8E6C6;color:#46121F;font-size:16px}
+#app-root .intro button,.report-head button{background:#F8E6C6;color:#46121F;font-size:16px}
 #app-root button:disabled,#sticky-cta-btn:disabled,#pay-submit:disabled{background:#E9DDD8;color:#6B3A47;opacity:1;box-shadow:none}
 #sticky-footer{padding-bottom:env(safe-area-inset-bottom)}
 #app-root{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
@@ -33,7 +33,7 @@ body.free-results{height:100dvh;min-height:0;overflow:hidden}
 .free-results #app-root{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:32px;margin-bottom:var(--dock-height,94px)}
 
 #sticky-footer.concealed{visibility:hidden}
-#sticky-cta-btn,#main-booking{text-wrap:balance}
+#sticky-cta-btn{text-wrap:balance}
 @media(max-width:480px){
  #app-root .impact{padding-inline:7px}
  #app-root .question-option{padding:12px;gap:10px}
@@ -83,15 +83,14 @@ body.report-screen{
 .report-screen summary:after{content:'+';font:400 23px Georgia}
 .report-screen details[open] summary:after{content:'−'}
 .report-screen #initial #availability{font-size:14px;color:var(--muted);margin-top:10px}
-.report-screen #main-booking,.report-screen #pay-submit:enabled,.report-screen #sticky-cta-btn,.report-screen #booking>button:enabled{
+.report-screen #pay-submit:enabled,.report-screen #sticky-cta-btn,.report-screen #booking>button:enabled{
  background:var(--wine);color:var(--paper);border:0;border-radius:0;box-shadow:none;font-size:16px;line-height:1.55;font-weight:500;
  padding:16px 18px;min-height:54px;width:100%;transition:background .7s ease-out
 }
-.report-screen #main-booking,.report-screen #pay-submit{margin-top:28px;font-weight:500;width:100%;min-height:56px;padding:16px 18px;line-height:1.55}
+.report-screen #pay-submit{margin-top:28px;font-weight:500;width:100%;min-height:56px;padding:16px 18px;line-height:1.55}
 .report-screen #quiz-payment button:disabled{cursor:not-allowed}
 .report-screen #initial #pay-error{color:var(--wine)}
-.report-screen #main-booking{display:flex;justify-content:space-between;align-items:center;text-align:left}
-.report-screen #main-booking:hover,.report-screen #pay-submit:enabled:hover,.report-screen #sticky-cta-btn:hover{background:var(--hover)}
+.report-screen #pay-submit:enabled:hover,.report-screen #sticky-cta-btn:hover{background:var(--hover)}
 .causes>p,.observations .side p,.routines .side p{margin-block:14px 24px}
 .report-screen .factor,.signal,.comparison article,.habits li{border-top:1px solid var(--line)}
 .report-screen :is(.factor,.signal) summary{padding:20px 0;min-height:52px;gap:14px;line-height:1.5;color:var(--ink);font-weight:500}
@@ -140,7 +139,7 @@ body.report-screen{
 .formula-photo img{width:100%;height:100%;object-fit:contain;object-position:left center}
 .formula-photo.nad{aspect-ratio:975/1614}
 @media(max-width:959px){.formula-photo{margin-inline:auto}}
-@media(max-width:360px){.report-screen #main-booking,.report-screen #sticky-cta-btn{font-size:14px;padding-inline:10px}}
+@media(max-width:360px){.report-screen #sticky-cta-btn{font-size:14px;padding-inline:10px}}
 .report-screen .formula-name{font-size:clamp(30px,3.1vw,46px);color:var(--wine);margin:10px 0 16px;line-height:1.1}
 .ingredients,.report-screen #deep{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
 .ingredients div,#deep p{margin-top:16px}

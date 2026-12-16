@@ -877,7 +877,7 @@
     const resultsRoot = document.getElementById('app-root');
     function syncDock() {
       if (!document.body.classList.contains('free-results')) return;
-      const main = document.getElementById('main-booking');
+      const main = document.querySelector('.introduction .side');
       const visible = main && (main.getBoundingClientRect().bottom >= resultsRoot.getBoundingClientRect().top ||
         document.getElementById('quiz-payment').getBoundingClientRect().top <= resultsRoot.getBoundingClientRect().bottom);
       footer.classList.toggle('concealed', visible);
@@ -890,7 +890,7 @@
 
     function watchBooking() {
       dockObserver.disconnect();
-      const main = document.getElementById('main-booking');
+      const main = document.querySelector('.introduction .side');
       if (main) dockObserver.observe(main);
       syncDock();
     }
@@ -1170,7 +1170,6 @@
             <h1>შენი თმის 6 მთავარი ფაქტორი</h1>
             <p>თითოეული ზოლი აჩვენებს, რა მოქმედებს შენს თმაზე ყველაზე მეტად ახლა.</p>
             ${state.answers.q8==='პრევენცია'?'<p class="insight">შენი თმა ახლა კარგ მდგომარეობაშია. მიზანია, ასე შეინარჩუნო.</p>':''}
-            ${paid?'':'<button id="main-booking" class="action" onclick="scrollToPayment()">'+bookingLabel+' <span aria-hidden="true">↓</span></button>'}
           </section>
           <section class="reading causes">
             ${analysis.sortedFactors.map((f,i)=>`<details class="factor" ${i===0?'open':''}>
