@@ -197,3 +197,5 @@ body.report-screen{
 .consult-list h3{margin:8px 0 12px}
 .consult-list ul{list-style:disc;padding-left:20px;line-height:1.7}
 .consult-list ul li{margin-top:8px}
+
+.report-screen #initial .consult-intro{grid-column:1/-1;max-width:42em;color:var(--wine);font-size:clamp(18px,1.5vw,22px);line-height:1.65;font-weight:500}
