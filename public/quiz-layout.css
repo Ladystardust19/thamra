@@ -199,3 +199,8 @@ body.report-screen{
 .consult-list ul li{margin-top:8px}
 
 .report-screen #initial .consult-intro{grid-column:1/-1;max-width:42em;color:var(--wine);font-size:clamp(18px,1.5vw,22px);line-height:1.65;font-weight:500}
+
+.science-content figure{margin:0;text-align:center}
+.science-content .portrait{margin-inline:auto}
+.science-content figcaption{margin-top:12px;font-size:15px;line-height:1.6;color:var(--muted)}
+.science-content figcaption strong{font-weight:500;color:var(--deep)}
