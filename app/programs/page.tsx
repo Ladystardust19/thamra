@@ -155,6 +155,7 @@ export default function ProgramsPage() {
                   lineHeight: 1,
                 }}
               >
+                {p.regularPrice && <del className="mr-2 text-base text-muted">{p.regularPrice} ₾</del>}
                 {p.price} ₾
               </div>
               <span

@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUp, Check, ChevronDown, Clock3, Maximize2, Minimize2, Sparkle, X } from "lucide-react";
+import { getProduct } from "@/lib/products";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,7 +17,7 @@ import {
   FAQ,
   FINAL_CTA,
   STICKY_CTA,
-  CATALOG_ID,
+
 } from "@/lib/nanoCollagen";
 
 /*
@@ -68,7 +69,7 @@ export default function NanoLanding({ prices }: { prices: Prices }) {
         <div className="mx-auto flex h-[76px] max-w-2xl items-center gap-3 px-4">
           <div className="min-w-0 flex-1">
             <div className="truncate font-body text-[12px] uppercase tracking-[0.14em] text-muted">
-              THAMRA NANO COLLAGEN
+              NANO COLLAGEN
             </div>
             {selectedPrice !== null && (
               <div className="font-display text-[1.5rem] leading-none text-oxblood">
@@ -100,11 +101,9 @@ function Hero({
   onSelect: (id: string) => void;
   checkoutHref: string;
 }) {
-  const oneMonth = prices[CATALOG_ID] ?? null;
+  const selectedRegular = getProduct(selected)?.regularPrice;
   const selectedPrice = prices[selected] ?? null;
-  // Regular reference for the 3-month (3× the monthly) → strike-through.
-  const regular3m = oneMonth !== null ? oneMonth * 3 : null;
-  const showStrike = selected !== CATALOG_ID && regular3m !== null;
+
 
   return (
     <section className="px-5 pt-24 md:px-8 lg:pt-32">
@@ -125,7 +124,7 @@ function Hero({
 
         {/* Copy + purchase */}
         <div className="order-2 lg:order-1">
-          <h1 className="mt-3 font-display text-[2.1rem] font-normal leading-[1.08] text-oxblood md:text-[2.9rem]">
+          <h1 className="mt-3 whitespace-pre-line font-display text-[clamp(1.5rem,8vw,2.1rem)] font-normal leading-[1.08] text-oxblood md:text-[2.9rem]">
             {HERO.title}
           </h1>
           <p className="mt-5 max-w-lg font-body text-[16px] font-light leading-relaxed text-read">
@@ -177,7 +176,7 @@ function Hero({
               {BUNDLES.map((b) => {
                 const checked = selected === b.id;
                 const price = prices[b.id] ?? null;
-                const referencePrice = b.id !== CATALOG_ID ? regular3m : null;
+                const referencePrice = getProduct(b.id)?.regularPrice ?? null;
                 const savings = price !== null && referencePrice !== null ? referencePrice - price : 0;
                 const discount = referencePrice && savings > 0 ? Math.round(savings / referencePrice * 100) : 0;
                 return (
@@ -251,9 +250,9 @@ function Hero({
                 {selectedPrice} ₾
               </span>
             )}
-            {showStrike && selectedPrice !== regular3m && (
+            {selectedPrice !== null && selectedRegular !== undefined && selectedPrice < selectedRegular && (
               <span className="font-body text-[16px] text-muted line-through">
-                {regular3m} ₾
+                {selectedRegular} ₾
               </span>
             )}
           </div>

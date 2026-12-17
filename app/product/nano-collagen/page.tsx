@@ -6,7 +6,7 @@ import { CATALOG_ID, BUNDLE_3M_ID } from "@/lib/nanoCollagen";
 
 const details = {
   path: "/product/nano-collagen",
-  name: "THAMRA NANO COLLAGEN HAIR ACTIVE DA-1",
+  name: "NANO COLLAGEN HAIR ACTIVE DA-1",
   description: "კენკრის არომატის ფხვნილი სასმელისთვის, ნანო-კოლაგენით, კერატინითა და ბიოტინით. ნახე სრული შემადგენლობა და 30 ან 90 პორციის ფასი.",
   image: "/nano-collagen/hero.webp",
 } as const;

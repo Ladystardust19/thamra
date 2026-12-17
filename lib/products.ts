@@ -6,6 +6,7 @@ export interface Product {
   name: string;
   duration: string;
   price: number;
+  regularPrice?: number;
   equivalent?: string;
   features: string[];
   featured?: boolean;
@@ -23,6 +24,8 @@ export interface Product {
   productPage?: string;
 }
 
+export const NANO_REGULAR_PRICE = 129;
+
 export const PRODUCTS: Product[] = [
   {
     id: "foundation",
@@ -35,9 +38,10 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "nano-collagen",
-    name: "THAMRA NANO COLLAGEN HAIR ACTIVE DA-1",
+    name: "NANO COLLAGEN HAIR ACTIVE DA-1",
     duration: "ერთთვიანი პროგრამა",
-    price: 98,
+    price: 97,
+    regularPrice: NANO_REGULAR_PRICE,
     productPage: "/product/nano-collagen",
     features: [],
   },
@@ -45,19 +49,20 @@ export const PRODUCTS: Product[] = [
     // 3-month bundle shown on the nano-collagen landing page ("most popular").
     // Brand-confirmed discounted price (regular 3× monthly price, shown struck through).
     id: "nano-collagen-3m",
-    name: "THAMRA NANO COLLAGEN HAIR ACTIVE DA-1 — 3 თვის კურსი",
+    name: "NANO COLLAGEN HAIR ACTIVE DA-1 — 3 თვის კურსი",
     duration: "3-თვიანი კურსი (90 პორცია)",
-    price: 197,
+    price: NANO_REGULAR_PRICE * 2,
+    regularPrice: NANO_REGULAR_PRICE * 3,
     hidden: true,
     productPage: "/product/nano-collagen",
     features: [
       "90 სთიკი — 3 თვის სრული კურსი",
-      "მაქსიმალური შედეგისთვის + სპეციალური ფასდაკლება",
+      "ერთი თვე უფასოდ",
     ],
   },
   {
     id: "nano-collagen-197",
-    name: "THAMRA NANO COLLAGEN HAIR ACTIVE DA-1 — 3 თვის კურსი",
+    name: "NANO COLLAGEN HAIR ACTIVE DA-1 — 3 თვის კურსი",
     duration: "3-თვიანი კურსი (90 პორცია)",
     price: 197,
     addressOnFile: true,

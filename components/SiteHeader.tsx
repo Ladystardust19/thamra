@@ -16,7 +16,7 @@ const NAV_LINKS: NavLink[] = [
     label: "პროდუქტები",
     children: [
       { label: "VENICE HAIR ELIXIR", href: "/product" },
-      { label: "THAMRA NANO COLLAGEN HAIR ACTIVE DA-1", href: "/product/nano-collagen" },
+      { label: "NANO COLLAGEN HAIR ACTIVE DA-1", href: "/product/nano-collagen" },
       { label: "THAMRA HAIR CELL NAD+", href: "/product/hair-cell-nad" },
     ],
   },

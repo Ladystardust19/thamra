@@ -21,13 +21,13 @@ export const FORMULAS: Formula[] = [
   {
     slug: "nano-collagen",
     tab: "NANO COLLAGEN",
-    name: "THAMRA NANO COLLAGEN HAIR ACTIVE Da-1",
+    name: "NANO COLLAGEN HAIR ACTIVE DA-1",
     image: {
       src: "/nano-collagen/formula-display.webp",
       alt: "THAMRA NANO COLLAGEN-ის შინდისფერი შეფუთვა კენკრის სასმელთან",
     },
     paragraphs: [
-      "სტრესი, არაბალანსირებული კვება და ძილის ნაკლებობა პირდაპირ აისახება შენს თმაზე. THAMRA NANO COLLAGEN HAIR ACTIVE Da-1 ინოვაციური ფორმულა შექმნილია ახალი თმის ზრდის, მაქსიმალური სიმკვრივისა და შესამჩნევი სისავსისთვის.",
+      "სტრესი, არაბალანსირებული კვება და ძილის ნაკლებობა პირდაპირ აისახება შენს თმაზე. NANO COLLAGEN HAIR ACTIVE DA-1 ინოვაციური ფორმულა შექმნილია ახალი თმის ზრდის, მაქსიმალური სიმკვრივისა და შესამჩნევი სისავსისთვის.",
       "ააქტიურებს თმის ბუნებრივი ზრდის ფაზას ულტრა-დაბალი მოლეკულური წონის ნანო-კოლაგენის პეპტიდებისა და აქტიური ნუტრიენტების უნიკალური სინერგიით.",
     ],
     href: "/product/nano-collagen",

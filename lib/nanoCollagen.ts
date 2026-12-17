@@ -3,8 +3,7 @@
 //
 // Prices come from lib/products.ts (getProduct). The 1-month bundle maps to the
 // existing "nano-collagen" catalog entry. The 3-month bundle maps to the
-// hidden "nano-collagen-3m" entry — its price is a PLACEHOLDER pending the brand's
-// confirmed discounted price; update it in lib/products.ts before launch.
+// hidden "nano-collagen-3m" entry.
 
 export const CATALOG_ID = "nano-collagen";
 export const BUNDLE_3M_ID = "nano-collagen-3m";
@@ -12,7 +11,7 @@ export const BUNDLE_3M_ID = "nano-collagen-3m";
 // ---------------------------------------------------------------- 1. Hero
 export const HERO = {
   eyebrow: "სილამაზის ყოველდღიური რიტუალი",
-  title: "THAMRA — NANO COLLAGEN HAIR ACTIVE DA-1",
+  title: "NANO COLLAGEN\nHAIR ACTIVE DA-1",
   subhead:
     "Da-1 შექმნილია უჯრედული შეწოვის ტექნოლოგიით თმის ძირების კვებითი დეფიციტის შესავსებად. უზრუნველყოფს თმის სისქის, სიმტკიცის და ბუნებრივი მოცულობის აღდგენას.",
   benefits: [
@@ -54,7 +53,7 @@ export const BUNDLES = [
     badge: "ყველაზე პოპულარული" as string | null,
     title: "3 თვე",
     servings: "90 პორცია",
-    note: "მაქსიმალური შედეგისთვის + სპეციალური ფასდაკლება",
+    note: "ერთი თვე უფასოდ",
   },
 ];
 
