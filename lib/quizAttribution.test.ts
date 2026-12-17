@@ -27,3 +27,29 @@ it.each(["thinning","hair_age","vitamins","three_signs"])("links %s to the saved
   expect(JSON.parse(fetch.mock.calls[2][1].body)).toMatchObject({sessionId:"test-id",attribution:tags});
   expect(JSON.parse(fetch.mock.calls[2][1].body).attribution).toEqual(tags);
 });
+
+it("registers once after a saved contact reaches results, never on the last answer or payment return",()=>{
+  const html = readFileSync("lib/quizTemplate.html","utf8");
+  const next = html.slice(html.indexOf("function goNext()"),html.indexOf("function selectSingle("));
+  const analyze = html.slice(html.indexOf("function startAnalyzing()"),html.indexOf("function markAnalyzeStepDone("));
+  const state = { screen:"quiz", stepIndex:0, unlockedPaid:false };
+  const actions:string[]=[];
+  const context = {state, access:{answers:null as number[][]|null}, quizCompleted:false, contactPhone:"",
+    getActiveSteps:()=>[{}], window:{scrollTo:vi.fn()}, document:{getElementById:()=>null},
+    setTimeout:(fn:()=>void)=>fn(), markAnalyzeStepDone:vi.fn(), animateResultVisuals:vi.fn(),
+    render:()=>actions.push(state.screen),quizPixel:(event:string)=>actions.push(event)};
+  const run=()=>runInNewContext(next+analyze+"\ngoNext()",context);
+  run();
+  expect(actions).toEqual(["contact"]);
+  state.screen="quiz";
+  context.contactPhone="saved";
+  run();
+  expect(actions.slice(-2)).toEqual(["results","CompleteRegistration"]);
+  state.screen="quiz";
+  run();
+  context.quizCompleted=false;
+  state.screen="quiz";
+  context.access.answers=[[1]];
+  run();
+  expect(actions.filter(x=>x==="CompleteRegistration")).toHaveLength(1);
+});

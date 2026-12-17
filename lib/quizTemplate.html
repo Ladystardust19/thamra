@@ -446,10 +446,6 @@
         render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        if (!quizCompleted) {
-          quizCompleted = true;
-          quizPixel('CompleteRegistration');
-        }
         if (contactPhone) startAnalyzing();
         else {
           state.screen = 'contact';
@@ -543,6 +539,11 @@
       setTimeout(() => {
         state.screen = 'results';
         render();
+        // Only a fresh, saved quiz reaches this transition. Bank returns render separately.
+        if (contactPhone && !quizCompleted && !access.answers && !state.unlockedPaid) {
+          quizCompleted = true;
+          quizPixel('CompleteRegistration');
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
         animateResultVisuals();
       }, 4350);
