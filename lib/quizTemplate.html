@@ -408,6 +408,7 @@
       consultationViewed = false;
       contactPhone = '';
       contactId = null;
+      beginProgress();
       quizPixel('QuizStart');
       try { sessionStorage.removeItem('thamra-report-code'); } catch { /* Private mode */ }
       state.screen = 'quiz';
@@ -542,6 +543,7 @@
         // Only a fresh, saved quiz reaches this transition. Bank returns render separately.
         if (contactPhone && !quizCompleted && !access.answers && !state.unlockedPaid) {
           quizCompleted = true;
+          recordStage('results');
           quizPixel('CompleteRegistration');
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -924,6 +926,7 @@
           entry.intersectionRect.height > 0 && entry.intersectionRatio >= 0.01)) {
         consultationViewed = true;
         consultationObserver.disconnect();
+        recordStage('consult');
         quizPixel('ConsultationViewed');
       }
     }, {threshold:0.01});
@@ -989,6 +992,7 @@
       if (state.screen === 'quiz') {
         const steps = getActiveSteps();
         const step = steps[state.stepIndex];
+        recordStage(step.id);
         const pct = Math.round(((state.stepIndex + 1) / steps.length) * 100);
 
         backBtn.classList.remove('hidden');
@@ -1037,6 +1041,7 @@
       }
 
       if (state.screen === 'contact') {
+        recordStage('contact');
         stepLabel.textContent = '';
         progressTrack.classList.add('hidden');
         renderContact(root);

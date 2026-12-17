@@ -1,5 +1,6 @@
 "use client";
 
+import { progress, stages } from "@/lib/quizProgress";
 import { useEffect, useMemo, useState } from "react";
 import {
   DateRange,
@@ -34,13 +35,30 @@ export default function QuizTab({ range }: { range: DateRange }) {
     };
   }, [range]);
 
-  const funnel = useMemo(() => computeQuizFunnel(events), [events]);
+  const runs = useMemo(() => events.filter(e=>e.event_type === "report_progress"), [events]);
+  const funnel = useMemo(() => computeQuizFunnel(events.filter(e=>e.event_type !== "report_progress")), [events]);
   const maxArrivals = Math.max(1, ...funnel.steps.map((s) => s.arrivals));
 
   if (loading) {
     return <p className="font-body text-[14px] text-muted py-10">იტვირთება…</p>;
   }
 
+  if (runs.length) {
+    const rows = progress(runs);
+    return <section className="space-y-5">
+      <h2 className="text-2xl text-oxblood">სად წყვეტენ ქვიზს?</h2>
+      <p className="text-sm">თითოეული მცდელობა ეტაპზე ერთხელ ითვლება. შეწყვეტად ითვლება ბოლო ეტაპი, თუ შედეგი არ გახსნილა და 30 წუთი გავიდა აქტივობის გარეშე. ზოგი კითხვა პირობითია.</p>
+      <table className="w-full text-sm text-left">
+        <thead><tr><th>ეტაპი</th><th>მიაღწია</th><th>შეწყვიტა</th></tr></thead>
+        <tbody>{rows.map(({id,reached,stopped})=>
+          <tr key={id} className="border-t border-gold/25">
+            <td className="py-3">{stages[id]}</td><td>{reached}</td>
+            <td className="text-oxblood">{['results','consult'].includes(id) ? '—' :
+              reached ? stopped+' ('+Math.round(stopped*100/reached)+'%)' : '0'}</td>
+          </tr>)}</tbody>
+      </table>
+    </section>;
+  }
   if (funnel.landings === 0) {
     return (
       <p className="font-body text-[14px] text-muted py-10">
