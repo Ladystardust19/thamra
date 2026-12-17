@@ -405,6 +405,7 @@
     function startQuiz() {
       if (state.screen !== 'welcome') return;
       quizCompleted = false;
+      consultationViewed = false;
       contactPhone = '';
       contactId = null;
       quizPixel('QuizStart');
@@ -915,12 +916,30 @@
     const bookingLabel = 'დაჯავშნე კონსულტაცია · 90 ₾';
     const footer = document.getElementById('sticky-footer');
     const resultsRoot = document.getElementById('app-root');
+    let consultationViewed = false;
+    const consultationObserver = new IntersectionObserver(entries => {
+      if (consultationViewed || document.visibilityState !== 'visible') return;
+      if (entries.some(entry => entry.target.isConnected && entry.isIntersecting &&
+          entry.intersectionRect.height > 0 && entry.intersectionRatio >= 0.01)) {
+        consultationViewed = true;
+        consultationObserver.disconnect();
+        quizPixel('ConsultationViewed');
+      }
+    }, {threshold:0.01});
+    function watchConsultation() {
+      consultationObserver.disconnect();
+      const title = resultsRoot.querySelector('.consult-intro');
+      if (!consultationViewed && title && document.visibilityState === 'visible') {
+        consultationObserver.observe(title);
+      }
+    }
+    document.addEventListener('visibilitychange', watchConsultation);
     function syncDock() {
       if (!document.body.classList.contains('free-results')) return;
-      const offer = resultsRoot.querySelector('.consult-intro');
+      const steps = resultsRoot.querySelector('.habits');
       const payment = document.getElementById('quiz-payment');
       const edge = resultsRoot.getBoundingClientRect().bottom;
-      const show = offer && payment && offer.getBoundingClientRect().top < edge &&
+      const show = steps && payment && steps.getBoundingClientRect().bottom <= edge - footer.offsetHeight + 1 &&
         payment.getBoundingClientRect().top > edge;
       footer.classList.toggle('concealed', !show);
     }
@@ -932,12 +951,14 @@
 
     function watchBooking() {
       dockObserver.disconnect();
-      resultsRoot.querySelectorAll('.consult-intro, #quiz-payment').forEach(node => dockObserver.observe(node));
+      watchConsultation();
+      resultsRoot.querySelectorAll('.habits, #quiz-payment').forEach(node => dockObserver.observe(node));
       syncDock();
     }
 
     function render() {
       revealObserver?.disconnect();
+      consultationObserver.disconnect();
       const root = document.getElementById('app-root');
       const backBtn = document.getElementById('header-back-btn');
       const spacer = document.getElementById('header-spacer');
@@ -1197,7 +1218,7 @@
     }
 
 
-    function renderReading({profile}, signals) {
+    function renderReading(signals) {
       const answers = state.answers;
       return `
         ${signals.length ? `
@@ -1209,7 +1230,7 @@
             ${signals.map((s,i)=>`<details class="signal" ${i===0?'open':''}><summary>${s.lead}</summary><p>${s.tip}</p></details>`).join('')}
           </div>
         </section>` : ''}
-        <section class="chapter folio-grid routines">
+        <section id="free-steps" class="chapter folio-grid routines" tabindex="-1">
           <div class="side">
             <h2>3 მარტივი ნაბიჯი ხვალიდანვე</h2>
           </div>
@@ -1218,7 +1239,11 @@
 <li><strong>დაძინებამდე 45 წუთით ადრე ეკრანების გამორთვა</strong><p>ეს მარტივი ნაბიჯი დაგიმშვიდებს ნერვულ სისტემას და დაგეხმარება ძილის გამოსწორებაში.<br>გაგიუმჯობესებს თავის კანში სისხლის მიმოქცევას და თმის ფოლიკულებს აღდგენის სივრცეს გაუჩენს.</p></li></ol>
           </div>
         </section>
-        <section class="chapter comparison">
+        `;
+    }
+
+    function renderOutlook({profile}) {
+      return `<section class="chapter comparison">
 
           <h2>როგორ შეიცვლება შენი თმა მომდევნო 90 დღეში</h2>
           ${[30,60,90].map(day=>`<article>
@@ -1252,7 +1277,8 @@
             </details>`).join('')}
           </section>
         </div>
-        ${renderReading(analysis,signals)}
+        ${renderReading(signals)}
+        ${paid ? renderOutlook(analysis) : ''}
 
         ${state.answers.q3==='ორსულობა ან მისი დაგეგმვა'?'<p class="chapter">მნიშვნელოვანია ორსულობისას: ნებისმიერი დანამატის დაწყებამდე აუცილებელია შენს ექიმთან შეთანხმება.</p>':state.answers.q3==='მშობიარობის შემდგომი პერიოდი'?'<p class="chapter">მშობიარობის შემდეგ, განსაკუთრებით ძუძუთი კვების პერიოდში, ნებისმიერი დანამატის მიღება ექიმთან შეათანხმე.</p>':''}
         ${paid ? renderPaidReport() : `<section class="chapter folio-grid">
@@ -1272,7 +1298,12 @@
                     <p>მიიღებ ეტაპობრივ გეგმას მომდევნო სამი თვისთვის, როგორ მიიღო სქელი, ძლიერი და ბზინვარე თმა.</p>
                   </li>
                 </ol></div>
-        </section>`}
+        </section>
+        <details class="not-ready">
+          <summary>ჯერ არ ხარ მზად?</summary>
+          <a href="#free-steps">3 მარტივი ნაბიჯი ხვალიდანვე ↑</a>
+          ${renderOutlook(analysis)}
+        </details>`}
         <section class="chapter folio-grid invitation" id="quiz-payment" tabindex="-1" aria-labelledby="payment-title">
           <div class="side"><h2 id="payment-title">ვიდეოკონსულტაცია თამრას თმის ექსპერტთან</h2>
           <div class="terms">${paid?'გადახდილია':'90 ₾'}</div></div>

@@ -95,7 +95,10 @@ body.report-screen{
 .report-screen #initial>.introduction{background:linear-gradient(115deg,#fff8ef,#fffdfa 72%)}
 .report-screen #initial>.observations{background:linear-gradient(125deg,#f4dfe0,#fcf1ed 77%)}
 .report-screen #initial>.routines{background:linear-gradient(105deg,#fffbf3,#f7edd9)}
-.report-screen #initial>.comparison{background:linear-gradient(145deg,#f2e9e2,#f9f5ef)}
+.report-screen .not-ready{background:#f9f3ef;border-top:1px solid var(--line)}
+.report-screen .not-ready>summary{padding:24px var(--gutter);font-weight:500;font-size:19px}
+.report-screen .not-ready>a{display:inline-block;margin:0 var(--gutter) 24px;color:var(--wine);text-decoration:underline}
+.report-screen #initial .comparison{background:linear-gradient(145deg,#f2e9e2,#f9f5ef)}
 .report-screen #initial>p.chapter{background:#fff4d8}
 .report-screen #initial>.chapter:has(>.consult-intro){background:linear-gradient(120deg,#fffaf8,#f9e9e7)}
 .report-screen #initial>#deep{margin-top:0;background:linear-gradient(120deg,#f6e7df,#fffaf4)}
@@ -184,8 +187,8 @@ body.report-screen{
 
  .science .side,.invitation .side{position:static}
  .report-screen #app-root{padding-bottom:0}
- .free-results #app-root{margin-bottom:0}
- .report-screen #sticky-footer{display:none}
+ .free-results #app-root{margin-bottom:0;scroll-padding-bottom:var(--dock-height,84px)}
+ .report-screen #sticky-footer>div{max-width:600px}
  .report-screen #initial p{font-size:17px}
 
 }
