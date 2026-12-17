@@ -1,3 +1,4 @@
+import { quizAttribution } from "@/lib/quizAttribution";
 import { NextRequest, NextResponse } from "next/server";
 import { getBogToken, createBogOrder } from "@/lib/bog";
 import { quizOffer, readQuiz, quizOrder, quizCookie, cookieOptions, sealQuiz, validAnswers } from "@/lib/quizAccess";
@@ -57,6 +58,7 @@ export async function POST(req: NextRequest) {
       planId?: string;
       answers?: number[][];
       sessionId?: string;
+      attribution?: unknown;
       slot?: string;
       customer?: Customer;
     };
@@ -67,7 +69,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({error: "invalid quiz checkout"}, {status:400});
     }
     const previous = quiz && readQuiz(req);
-    if (previous && (await quizOrder(previous.id))?.status === "completed") {
+    const prior = previous ? await quizOrder(previous.id) : null;
+    if (prior?.status === "completed") {
       return NextResponse.json({error:"existing quiz order"},{status:409});
     }
     const product = quiz ? quizOffer : getProduct(clean(payload.planId));
@@ -75,7 +78,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "invalid plan" }, { status: 400 });
     }
 
-    const sessionId = cleanSessionId(payload.sessionId);
+    // Bank returns can lose the original landing URL. A new quiz has a fresh contact ID.
+    const retry = quiz && !payload.sessionId ? prior : null;
+    const sessionId = cleanSessionId(retry?.session_id ?? payload.sessionId);
+    const attribution = quiz ? quizAttribution(retry?.payment_detail?.attribution ?? payload.attribution) : null;
 
     // Consultation carries a chosen time slot. If a slot was sent it must be a
     // valid template instant; a consultation with no slot is rejected so the
@@ -121,6 +127,7 @@ export async function POST(req: NextRequest) {
       city: city || null,
       address: address || null,
       session_id: sessionId,
+      ...(attribution ? { payment_detail: { attribution } } : {}),
     });
     if (insertErr) {
       console.error("checkout: order insert failed:", insertErr);

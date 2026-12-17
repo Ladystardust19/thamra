@@ -47,7 +47,7 @@ export function readQuiz(req: NextRequest): {id:string; answers:number[][]} | nu
 
 export async function quizOrder(id:string) {
   const {data,error} = await getSupabaseAdmin().from("orders")
-    .select("status,customer_name,customer_phone,session_id,bog_order_id")
+    .select("status,customer_name,customer_phone,session_id,bog_order_id,payment_detail")
     .eq("external_order_id", id).eq("program_id",quizOffer.id)
     .eq("amount",quizOffer.price).eq("currency","GEL").maybeSingle();
   if (error) throw error;

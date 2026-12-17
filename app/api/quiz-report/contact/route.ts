@@ -1,3 +1,4 @@
+import { quizAttribution } from "@/lib/quizAttribution";
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 
@@ -17,6 +18,7 @@ export async function POST(req: NextRequest) {
   if (process.env.VERCEL_ENV === "production") {
     const { error } = await getSupabaseAdmin().from("quiz_leads").upsert({
       id: body.id, name: "", phone: "+995" + phone, email, answers: {},
+      session_id: body.id, attribution: quizAttribution(body.attribution),
       submitted_at: new Date().toISOString(),
     }, { onConflict: "id", ignoreDuplicates: true });
     if (error) return new NextResponse(null, { status: 503 });

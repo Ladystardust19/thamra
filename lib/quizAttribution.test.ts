@@ -1,0 +1,29 @@
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import { it, expect, vi } from "vitest";
+
+it.each(["thinning","hair_age","vitamins","three_signs"])("links %s to the saved contact and checkout",async utm_content=>{
+  const tags = {utm_source:"fb",utm_campaign:"Quiz 1",utm_content,ad_id:"123456789123456789"};
+  const search = "?" + new URLSearchParams({...tags,ignored:"other"});
+  const fbq = vi.fn();
+  const fetch = vi.fn().mockResolvedValueOnce({ok:false,status:503})
+    .mockResolvedValueOnce({ok:true,json:async()=>({saved:true})})
+    .mockResolvedValueOnce({ok:false,status:400});
+  const form = {onsubmit:vi.fn(),querySelector:(s:string)=>({value:s==="#quiz-phone"?"555000000":""})};
+  const context = {parent:{location:{search},fbq},window:{},URLSearchParams,fetch,
+    crypto:{randomUUID:()=>"test-id"},startAnalyzing:vi.fn(),STEPS:[],
+    root:{querySelector:()=>form},document:{getElementById:()=>({value:"555000000",reportValidity:()=>true,dataset:{slot:"test"}})}};
+  const source=readFileSync("lib/quizFlow.js","utf8").replace("/* ACCESS */ null","{}");
+  runInNewContext(source+"\nrenderContact(root)",context);
+  const submit=()=>form.onsubmit({preventDefault(){}});
+  await submit();
+  expect(fbq).not.toHaveBeenCalled();
+  await Promise.all([submit(),submit()]);
+  await submit();
+  expect(fbq).toHaveBeenCalledTimes(1);
+  expect(fbq).toHaveBeenCalledWith("track","Lead",{},{eventID:"lead-test-id"});
+  await runInNewContext("startPayment({})",context);
+  expect(JSON.parse(fetch.mock.calls[1][1].body)).toMatchObject({id:"test-id",attribution:tags});
+  expect(JSON.parse(fetch.mock.calls[2][1].body)).toMatchObject({sessionId:"test-id",attribution:tags});
+  expect(JSON.parse(fetch.mock.calls[2][1].body).attribution).toEqual(tags);
+});

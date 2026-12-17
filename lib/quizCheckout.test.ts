@@ -36,7 +36,9 @@ it("charges 90, checks callback, unlocks report and books only once",async()=>{
     ...(data?{method:"POST",body:JSON.stringify(data)}:{})
   });
   const slots=generateTemplateSlots();
-  const payload={planId:"quiz-report-90",amount:1,answers:Array.from({length:15},()=>[0]),customer:{name:"Test",phone:"555111111"}};
+  const attribution={utm_source:"fb",utm_campaign:"quiz",utm_content:"hair_age",ad_id:"123456789123456789"};
+  const sessionId="12345678-1234-4123-8901-123456789012";
+  const payload={attribution,sessionId,planId:"quiz-report-90",amount:1,answers:Array.from({length:15},()=>[0]),customer:{name:"Test",phone:"555111111"}};
   expect((await checkout(req(payload))).status).toBe(400);
   expect((await checkout(req({...payload,slot:"invalid"}))).status).toBe(400);
   const res=await checkout(req({...payload,slot:slots[0].start}));
@@ -44,6 +46,7 @@ it("charges 90, checks callback, unlocks report and books only once",async()=>{
   expect(res.status).toBe(200);
   expect(createBogOrder).toHaveBeenCalledWith(expect.objectContaining({amount:90}));
   cookie=quizCookie+"="+res.cookies.get(quizCookie)!.value;
+  expect(db.orders[0]).toMatchObject({session_id:sessionId,payment_detail:{attribution}});
   const body={external_order_id:db.orders[0].external_order_id,order_id:"test",order_status:{key:"completed"},payment_detail:{code:"100"},purchase_units:{transfer_amount:90,currency:"GEL"}};
   const pixel = () => purchase(new NextRequest("https://thamra.ge/api/purchase-event?quiz=1",{headers:{cookie}}));
   expect((await pixel()).status).toBe(202);
@@ -52,6 +55,7 @@ it("charges 90, checks callback, unlocks report and books only once",async()=>{
   expect((await GET(req())).status).toBe(403);
   expect((await callback(req({body:{...body,order_id:"wrong"}}))).status).toBe(400);
   await callback(req({body}));
+  expect(db.orders[0]).toMatchObject({session_id:sessionId,payment_detail:{attribution,paidAmount:90}});
   const event = await (await pixel()).json();
   expect(event).toEqual({value:90,currency:"GEL",eventID:expect.stringMatching(/^[a-f0-9]{64}$/)});
   expect(await (await pixel()).json()).toEqual(event);
