@@ -227,7 +227,7 @@ export default function LeadsTab() {
       </div>
 
       {profileError&&<p role="alert">ზოგი შეფასება ვერ ჩაიტვირთა.</p>}
-      <ProfilePlots profiles={filtered.flatMap(l=>profiles[l.id]?.details?[{...profiles[l.id],phone:l.phone}]:[])}/>
+      <ProfilePlots profiles={filtered.flatMap(l=>profiles[l.id]?.details?[{...profiles[l.id],contactKey:l.email?.trim().toLowerCase() || l.phone || l.id}]:[])}/>
       {/* Lead list */}
       <div className="flex flex-col gap-2.5">
         {filtered.length === 0 && (
@@ -242,14 +242,14 @@ export default function LeadsTab() {
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
                 <div className="min-w-[150px]">
                   <p className="font-body text-[15px] text-ink font-medium">{lead.name}</p>
-                  {profiles[lead.id]?.details&&<p className="text-sm text-oxblood">{profiles[lead.id].details?.age} წლის {profiles[lead.id].viewed?'· ნახა შეთავაზება':''} {profiles[lead.id].booked?'· დაჯავშნა':''}</p>}
+                  {profiles[lead.id]?.details&&<p className="text-sm text-oxblood">{profiles[lead.id].details?.ageBand ?? profiles[lead.id].details?.age} წლის {profiles[lead.id].viewed?'· ნახა შეთავაზება':''} {profiles[lead.id].booked?'· დაჯავშნა':''}</p>}
                   <p className="font-body text-[13px] text-muted">{fmtDateShort(lead.submitted_at)}</p>
                 </div>
 
                 <div className="min-w-[150px]">
-                  <a href={`tel:${lead.phone}`} className="font-body text-[14px] text-oxblood hover:underline block">
+                  {lead.phone && <a href={`tel:${lead.phone}`} className="font-body text-[14px] text-oxblood hover:underline block">
                     {lead.phone}
-                  </a>
+                  </a>}
                   {lead.email && <p className="font-body text-[13px] text-muted">{lead.email}</p>}
                 </div>
 

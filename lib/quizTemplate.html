@@ -406,7 +406,7 @@
       if (state.screen !== 'welcome') return;
       quizCompleted = false;
       consultationViewed = false;
-      contactPhone = '';
+      contactSaved = false;
       contactId = null;
       beginProgress();
       quizPixel('QuizStart');
@@ -447,7 +447,7 @@
         render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        if (contactPhone) startAnalyzing();
+        if (contactSaved) startAnalyzing();
         else {
           state.screen = 'contact';
           render();
@@ -541,7 +541,7 @@
         state.screen = 'results';
         render();
         // Only a fresh, saved quiz reaches this transition. Bank returns render separately.
-        if (contactPhone && !quizCompleted && !access.answers && !state.unlockedPaid) {
+        if (contactSaved && !quizCompleted && !access.answers && !state.unlockedPaid) {
           quizCompleted = true;
           recordStage('results');
           quizPixel('CompleteRegistration');
@@ -1054,7 +1054,6 @@
         root.scrollTop = 0;
         watchBooking();
         if (freeResults) {
-          if (contactPhone) document.getElementById('pay-phone').value = contactPhone;
           loadBooking(true);
         } else loadBooking();
         return;

@@ -9,7 +9,7 @@ it.each(["thinning","hair_age","vitamins","three_signs"])("links %s to the saved
   const fetch = vi.fn().mockResolvedValueOnce({ok:false,status:503})
     .mockResolvedValueOnce({ok:true,json:async()=>({saved:true})})
     .mockResolvedValueOnce({ok:false,status:400});
-  const form = {onsubmit:vi.fn(),querySelector:(s:string)=>({value:s==="#quiz-phone"?"555000000":""})};
+  const form = {onsubmit:vi.fn(),querySelector:(s:string)=>({value:s==="#quiz-email"?"a@example.org":""})};
   const context = {parent:{location:{search},fbq},window:{},URLSearchParams,fetch,
     crypto:{randomUUID:()=>"test-id"},startAnalyzing:vi.fn(),STEPS:[],
     root:{querySelector:()=>form},document:{getElementById:()=>({value:"555000000",reportValidity:()=>true,dataset:{slot:"test"}})}};
@@ -23,7 +23,7 @@ it.each(["thinning","hair_age","vitamins","three_signs"])("links %s to the saved
   expect(fbq).toHaveBeenCalledTimes(1);
   expect(fbq).toHaveBeenCalledWith("track","Lead",{},{eventID:"lead-test-id"});
   await runInNewContext("startPayment({})",context);
-  expect(JSON.parse(fetch.mock.calls[1][1].body)).toMatchObject({id:"test-id",attribution:tags});
+  expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({id:"test-id",attribution:tags,email:"a@example.org"});
   expect(JSON.parse(fetch.mock.calls[2][1].body)).toMatchObject({sessionId:"test-id",attribution:tags});
   expect(JSON.parse(fetch.mock.calls[2][1].body).attribution).toEqual(tags);
 });
@@ -34,7 +34,7 @@ it("registers once after a saved contact reaches results, never on the last answ
   const analyze = html.slice(html.indexOf("function startAnalyzing()"),html.indexOf("function markAnalyzeStepDone("));
   const state = { screen:"quiz", stepIndex:0, unlockedPaid:false };
   const actions:string[]=[];
-  const context = {state, access:{answers:null as number[][]|null}, recordStage:vi.fn(), quizCompleted:false, contactPhone:"",
+  const context = {state, access:{answers:null as number[][]|null}, recordStage:vi.fn(), quizCompleted:false, contactSaved:false,
     getActiveSteps:()=>[{}], window:{scrollTo:vi.fn()}, document:{getElementById:()=>null},
     setTimeout:(fn:()=>void)=>fn(), markAnalyzeStepDone:vi.fn(), animateResultVisuals:vi.fn(),
     render:()=>actions.push(state.screen),quizPixel:(event:string)=>actions.push(event)};
@@ -42,7 +42,7 @@ it("registers once after a saved contact reaches results, never on the last answ
   run();
   expect(actions).toEqual(["contact"]);
   state.screen="quiz";
-  context.contactPhone="saved";
+  context.contactSaved=true;
   run();
   expect(actions.slice(-2)).toEqual(["results","CompleteRegistration"]);
   state.screen="quiz";

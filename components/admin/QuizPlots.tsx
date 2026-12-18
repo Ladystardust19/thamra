@@ -43,12 +43,12 @@ export function QuizPlots({rows,starts}:{starts:number;rows:{id:string;reached:n
 }
 
 
-export function ProfilePlots({profiles}:{profiles:(Summary & {phone:string})[]}){
-  // Leads arrive newest first. Count the latest consented submission per number.
+export function ProfilePlots({profiles}:{profiles:(Summary & {contactKey:string})[]}){
+  // Leads arrive newest first. Count the latest consented submission per contact.
   const seen=new Set<string>();
   const unique=profiles.filter(p=>{
-    if(!p.details||seen.has(p.phone))return false;
-    seen.add(p.phone);
+    if(!p.details||seen.has(p.contactKey))return false;
+    seen.add(p.contactKey);
     return true;
   });
   const people=unique.map(p=>p.details!);
@@ -71,7 +71,7 @@ export function ProfilePlots({profiles}:{profiles:(Summary & {phone:string})[]})
         ['დაიწყო გადახდა',unique.filter(p=>p.checkout).length],['დაჯავშნა',unique.filter(p=>p.booked).length]].map(([label,n])=>
         <div key={label}><strong className="text-3xl block tabular-nums">{n}</strong><span className="text-sm">{label}</span></div>)}
     </div>
-    <p className="text-sm">თითო ნომერზე ითვლება თანხმობით შენახული ბოლო შეფასება. პრობლემებისა და მიზნების არჩევისას რამდენიმე პასუხის მონიშვნა შეიძლება.</p>
+    <p className="text-sm">თითო კონტაქტზე ითვლება თანხმობით შენახული ბოლო შეფასება. პრობლემებისა და მიზნების არჩევისას რამდენიმე პასუხის მონიშვნა შეიძლება.</p>
     <div className="grid gap-4 xl:grid-cols-3">
       {charts.map(({heading,items},i)=><section key={heading} className={card}>
         <h2 className={title}>{heading}</h2>
