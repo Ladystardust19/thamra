@@ -1,8 +1,14 @@
 "use client";
 
-import { ArrowUp, Check, ChevronDown, Clock3, Maximize2, Minimize2, Sparkle, X } from "lucide-react";
+import { ArrowUp, Check, ChevronDown, Clock3, Factory, FlaskConical, Leaf, Maximize2, Minimize2, Sparkle, X } from "lucide-react";
 import { getProduct } from "@/lib/products";
-import { useState } from "react";
+import { useId, useState } from "react";
+import morningHero from "@/public/nano-collagen/hero-morning-da1.webp";
+import ProductGallery from "@/components/ProductGallery";
+import ProductChat from "./ProductChat";
+import FormulaStory from "./FormulaStory";
+import TimelineHair from "./TimelineHair";
+import Testimonials from "./Testimonials";
 import Image from "next/image";
 import Link from "next/link";
 import { MENOPAUSE_HAIR_ARTICLE } from "@/lib/seo";
@@ -47,7 +53,10 @@ export default function NanoLanding({ prices }: { prices: Prices }) {
           onSelect={setSelected}
           checkoutHref={checkoutHref}
         />
+        <Testimonials />
+        <FormulaStory />
         <Ingredients />
+        <IngredientOrigins />
         <Timeline />
         <Compare />
         <Ritual />
@@ -109,43 +118,45 @@ function Hero({
     <section className="px-5 pt-24 md:px-8 lg:pt-32">
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
         {/* Packaging */}
-        <div className="order-1 lg:order-2">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[1.75rem] bg-surface">
-            <Image
-              src="/nano-collagen/hero-berry-drink.webp"
-              alt="ქალი კენკრის სასმელს სვამს, წინ კი THAMRA Nano Collagen-ის შეფუთვა დევს"
-              fill
-              priority
-              sizes="(max-width: 487px) calc(100vw - 40px), 448px"
-              className="object-cover"
-            />
-          </div>
+        <div className="mx-auto w-full min-w-0 max-w-md">
+          <ProductGallery
+            square
+            sizes="(max-width: 487px) calc(100vw - 40px), 448px"
+            photos={[
+              {
+                src: morningHero.src,
+                unoptimized: true,
+                alt: "ქალი კენკრის სასმელს სვამს, წინ კი THAMRA Nano Collagen-ის შეფუთვა დევს",
+              },
+              {
+                src: "/nano-collagen/hero-berries.webp",
+                alt: "THAMRA Nano Collagen Hair Active DA-1-ის შეფუთვა ყურძენთან და კენკრასთან ერთად",
+              },
+              {
+                src: "/nano-collagen/hero-da1-flowers.webp",
+                alt: "THAMRA Nano Collagen Hair Active Da-1-ის შეფუთვა და კენკრის სასმელი თეთრ ყვავილებთან",
+                unoptimized: true,
+                deferred: true,
+              },
+            ]}
+          />
         </div>
 
         {/* Copy + purchase */}
-        <div className="order-2 lg:order-1">
+        <div className="min-w-0">
           <h1 className="mt-3 whitespace-pre-line font-display text-[clamp(1.5rem,8vw,2.1rem)] font-normal leading-[1.08] text-oxblood md:text-[2.9rem]">
             {HERO.title}
           </h1>
-          <p className="mt-5 max-w-lg font-body text-[16px] font-light leading-relaxed text-read">
-            {HERO.subhead}
-          </p>
 
           {/* 3 key benefits */}
           <div className="mt-7 max-w-lg border-t border-oxblood/20">
             {[
               {
                 title: "უპირატესობები",
-                intro: "შექმნილია იმისთვის, რომ:",
-                items: [
-                  "შეამციროს სტრესი და სტრესით გამოწვეული თმის ცვენა",
-                  "მიაწოდოს თმის ძირებს ადვილად ათვისებადი ცილები, ვიტამინები, მინერალები",
-                  "გაასქელოს თითოეული ღერი და დააბრუნოს ბუნებრივი მოცულობა",
-                ],
+                items: HERO.benefits,
               },
               {
                 title: "აქტიური ინგრედიენტები",
-                intro: null,
                 items: [
                   "ნანო-კოლაგენის პეპტიდები და ჰიდროლიზებული კერატინი HNS",
                   "L-თიანინი",
@@ -153,14 +164,13 @@ function Hero({
                   "ლიპოსომური ვიტამინი C, ლიპოსომური ვიტამინი D3 და სუფთა თუთია",
                 ],
               },
-            ].map(({ title, intro, items }, index) => (
+            ].map(({ title, items }, index) => (
               <details key={title} open={index === 0} className="group border-b border-oxblood/20">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-body text-[16px] font-medium text-oxblood outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-oxblood [&::-webkit-details-marker]:hidden">
                   {title}
                   <ChevronDown aria-hidden size={18} strokeWidth={1.5} className="shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
                 </summary>
                 <div className="pb-6 font-body text-[15px] leading-[1.8] text-read">
-                  {intro && <p className="mb-3">{intro}</p>}
                   <ul className="list-disc space-y-2.5 pl-5 marker:text-oxblood/60">
                     {items.map((item) => <li key={item} className="pl-1">{item}</li>)}
                   </ul>
@@ -178,11 +188,10 @@ function Hero({
                 const price = prices[b.id] ?? null;
                 const referencePrice = getProduct(b.id)?.regularPrice ?? null;
                 const savings = price !== null && referencePrice !== null ? referencePrice - price : 0;
-                const discount = referencePrice && savings > 0 ? Math.round(savings / referencePrice * 100) : 0;
                 return (
                   <label
                     key={b.id}
-                    className={`relative flex cursor-pointer items-center gap-4 rounded-2xl border p-4 transition-colors ${
+                    className={`relative flex cursor-pointer items-center gap-2 rounded-2xl border p-3 transition-colors sm:gap-4 sm:p-4 ${
                       checked
                         ? "border-oxblood bg-paper"
                         : "border-hairline bg-cream hover:border-oxblood/40"
@@ -216,25 +225,26 @@ function Hero({
                           · {b.servings}
                         </span>
                         {b.badge && (
-                          <span className="rounded-full bg-oxblood px-2.5 py-0.5 font-body text-[11px] uppercase tracking-[0.08em] text-cream-soft">
+                          <span className="rounded-full bg-oxblood px-2.5 py-0.5 font-body text-[11px] max-sm:tracking-normal uppercase tracking-[0.08em] text-cream-soft">
                             {b.badge}
                           </span>
                         )}
                       </span>
-                      <span className="mt-1 block font-body text-[13px] font-light text-muted">
-                        {b.note}
-                      </span>
-                      {discount > 0 && (
-                        <span className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-body text-[13px] font-medium text-oxblood">
-                          <span className="rounded-full bg-oxblood/10 px-2 py-0.5">−{discount}%</span>
-                          <span>ზოგავ {savings.toLocaleString("ka-GE")} ₾-ს</span>
+                      {b.note && (
+                        <span className="mt-1 block font-body text-[13px] font-light text-muted">
+                          {b.note}
                         </span>
                       )}
                     </span>
                     {price !== null && (
-                      <span className="flex shrink-0 flex-col items-end gap-2 text-oxblood">
-                        {discount > 0 && <del className="font-body text-[13px] text-muted">{referencePrice?.toLocaleString("ka-GE")} ₾</del>}
-                        <span className="font-display text-[1.35rem] leading-none">{price.toLocaleString("ka-GE")} ₾</span>
+                      <span className="flex shrink-0 flex-col-reverse items-end gap-1.5 whitespace-nowrap font-body text-[13px] text-oxblood sm:flex-row sm:items-center sm:gap-4">
+                        {savings > 0 && (
+                          <span className="font-medium">ზოგავ {savings.toLocaleString("ka-GE")} ₾-ს</span>
+                        )}
+                        <span className="flex flex-col items-end gap-1">
+                          {savings > 0 && <del className="text-muted">{referencePrice?.toLocaleString("ka-GE")} ₾</del>}
+                          <span className="font-display text-[1.35rem] leading-none">{price.toLocaleString("ka-GE")} ₾</span>
+                        </span>
                       </span>
                     )}
                   </label>
@@ -291,7 +301,7 @@ function Compare() {
           <table aria-labelledby="nano-comparison-title" className="w-full table-fixed border-separate border-spacing-0">
             <colgroup>
               <col className="w-[43%]" />
-              <col span={COMPARE.columns.length} className="w-[19%]" />
+              <col span={COMPARE.columns.length} className="w-[28.5%]" />
             </colgroup>
             <thead>
               <tr>
@@ -334,7 +344,7 @@ function Compare() {
                 <h3 className="px-1 font-body text-[15px] font-medium leading-snug text-ink">
                   {feature}
                 </h3>
-                <dl className="mt-3 grid grid-cols-3 gap-1">
+                <dl className="mt-3 grid grid-cols-2 gap-1">
                   {COMPARE.columns.map(({ id, label, featured }) => (
                     <div key={id} className={`grid min-w-0 grid-rows-[1fr_auto] justify-items-center gap-1 rounded-xl px-0.5 py-2 text-center ${featured ? "bg-oxblood/[0.08]" : "bg-cream/60"}`}>
                       <dt className={`self-center break-words font-body text-[11px] font-medium leading-tight min-[375px]:text-[12px] ${featured ? "text-oxblood-dark" : "text-read"}`}>
@@ -355,7 +365,8 @@ function Compare() {
   );
 }
 
-function ComparisonMark({ included, featured }: { included: boolean; featured: boolean }) {
+function ComparisonMark({ included, featured }: { included: boolean | "ზოგჯერ"; featured: boolean }) {
+  if (included === "ზოგჯერ") return <span className="inline-flex h-7 items-center font-body text-sm text-read">{included}</span>;
   const Icon = included ? Check : X;
   const markStyle = included
     ? featured ? "bg-oxblood text-cream-soft" : "bg-surface text-oxblood-dark"
@@ -374,15 +385,16 @@ function Ingredients() {
   const [titleStart, titleFocus, titleEnd] = INGREDIENTS.title;
 
   return (
-    <section aria-labelledby="active-ingredients-heading" className="bg-paper px-5 py-20 md:px-8 md:py-28">
+    <section aria-labelledby="active-ingredients-heading" className="relative border-t border-gold/60 bg-cream px-5 py-14 md:px-8 md:py-20">
+      <div aria-hidden="true" className="absolute left-1/2 top-0 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-gold/60 bg-paper text-oxblood">
+        <Sparkle size={18} strokeWidth={1.4} />
+      </div>
       <div id="active-ingredients" className="mx-auto max-w-6xl scroll-mt-24">
         <div className="grid items-center gap-5 overflow-hidden rounded-[2rem] border border-gold/20 bg-gradient-to-br from-burgundy-soft to-burgundy px-5 py-7 text-center sm:gap-8 sm:px-10 sm:py-9 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12 lg:px-16 lg:py-11 lg:text-left">
           <div className="min-w-0 [container-type:inline-size]">
             <h2 id="active-ingredients-heading" className="font-display font-normal leading-[1.32] text-cream-soft">
-              <span className="mb-2 flex items-center justify-center gap-3 font-body text-[clamp(1rem,3.8cqw,1.375rem)] leading-relaxed text-[#efd4a1] lg:justify-start">
-                <span aria-hidden className="h-px w-8 bg-gold/70" />
+              <span className="mb-2 block font-body text-[clamp(1rem,3.8cqw,1.375rem)] leading-relaxed text-[#efd4a1]">
                 {titleStart}
-                <span aria-hidden className="h-px w-8 bg-gold/70 lg:hidden" />
               </span>{" "}
               <span className="block text-balance text-[clamp(1.25rem,7.25cqw,2.875rem)]">
                 {titleFocus} {titleEnd}
@@ -458,6 +470,69 @@ function Ingredients() {
   );
 }
 
+function IngredientOrigins() {
+  const photos = [
+    { src: "farm-greenhouses", height: 798, alt: "მიაკოს ორგანული ფერმის სათბურები" },
+    { src: "farm-fields", height: 798, alt: "ნათესების რიგები მიაკოს ფერმაში" },
+    { src: "miyako-coast", height: 800, alt: "მიაკოს კუნძულის სანაპირო" },
+  ];
+
+  return (
+    <section id="nano-origin" aria-labelledby="nano-origin-title" className="scroll-mt-16 bg-surface px-5 py-16 md:px-8 md:py-24">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid items-center gap-7 lg:grid-cols-[5fr_6fr] lg:gap-12">
+          <div>
+            <h2 id="nano-origin-title" className="text-balance font-display text-[1.9rem] font-normal leading-tight text-oxblood md:text-[2.4rem]">
+              სად მზადდება Nano-Collagen Hair Active Da-1?
+            </h2>
+            <div className="mt-5 space-y-4 font-body text-[16px] leading-relaxed text-read">
+              <p>ნანო-კოლაგენ ჰეარ აქტივ Da-1-ის რამდენიმე ნუტრიენტი მოპოვებულია ამერიკის შეერთებული შტატებიდან, ახალი ზელანდიიდან და საფრანგეთიდან.</p>
+              <p>უმეტესობა აქტიური ინგრედიენტი კი ჩვენი პარტნიორი იაპონური საწარმოს ორგანული ფერმიდან, მიაკოს კუნძულზე, ოკინავას პრეფექტურაში.</p>
+            </div>
+          </div>
+          <Image
+            src="/nano-collagen/facility.webp"
+            alt="თამრას პარტნიორი იაპონური საწარმო"
+            width={1478}
+            height={672}
+            unoptimized
+            className="h-auto w-full rounded-[1.25rem]"
+          />
+        </div>
+        <div className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain md:mt-8 md:grid md:grid-cols-3">
+          {photos.map(photo => (
+            <Image
+              key={photo.src}
+              src={"/nano-collagen/" + photo.src + ".webp"}
+              alt={photo.alt}
+              width={1200}
+              height={photo.height}
+              unoptimized
+              className="h-auto w-[85%] shrink-0 snap-start self-start rounded-[1.25rem] md:w-full"
+            />
+          ))}
+        </div>
+        <ul aria-label="წარმოების სტანდარტები და ხარისხის კონტროლი" className="mt-7 grid gap-4 border-t border-gold/35 pt-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-gold/35 md:mt-9 md:pt-8">
+          {[
+            { icon: Leaf, label: "ORGANIC JAS" },
+            { icon: Factory, label: "GMP Certified" },
+            { icon: FlaskConical, label: "Tested for heavy metals and purity" },
+          ].map(({ icon: Icon, label }) => (
+            <li key={label} className="flex items-center gap-4 sm:flex-col sm:gap-3 sm:px-3 sm:text-center">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-gold/50 bg-paper text-oxblood sm:h-14 sm:w-14">
+                <Icon aria-hidden size={25} strokeWidth={1.5} />
+              </span>
+              <span lang="en" className="text-balance font-body text-[15px] font-medium leading-snug text-oxblood-dark sm:text-base">
+                {label}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 /* ==================== 3. 90-DAY TIMELINE ==================== */
 // The cards grow with their copy. Each card ends above the highest part of
 // the curve in its column, using the same vertical scale as the chart.
@@ -466,8 +541,6 @@ const CURVE_NODES = [
   { x: 50, y: 46, cardY: 31, alignment: "text-center" },
   { x: 84, y: 28, cardY: 17, alignment: "text-right" },
 ];
-const CURVE_PATH =
-  "M0,72 C6,72 10,66 16,64 C30,60 42,52 50,46 C60,39 76,32 84,28 C91,25 96,24 100,23";
 const CURVE_BASELINE = 80; // y% where connectors end / month labels sit
 
 function Timeline() {
@@ -481,13 +554,6 @@ function Timeline() {
         <div className="relative mt-6 hidden [--timeline-chart-height:18rem] sm:block">
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[var(--timeline-chart-height)]">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="h-full w-full">
-              <defs>
-                <linearGradient id="nano-curve" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#C9A96E" />
-                  <stop offset="55%" stopColor="#A85A4A" />
-                  <stop offset="100%" stopColor="#722530" />
-                </linearGradient>
-              </defs>
               {CURVE_NODES.map(({ x, y }) => (
                 <line
                   key={x}
@@ -501,20 +567,13 @@ function Timeline() {
                   vectorEffect="non-scaling-stroke"
                 />
               ))}
-              <path
-                d={CURVE_PATH}
-                fill="none"
-                stroke="url(#nano-curve)"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                vectorEffect="non-scaling-stroke"
-              />
             </svg>
-            {CURVE_NODES.map(({ x, y }) => (
+            <TimelineHair />
+            {CURVE_NODES.map(({ x }) => (
               <span
                 key={x}
-                className="absolute h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-oxblood-dark ring-4 ring-cream"
-                style={{ left: `${x}%`, top: `${y}%` }}
+                className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-oxblood-dark"
+                style={{ left: x + "%", top: CURVE_BASELINE + "%" }}
               />
             ))}
             {CURVE_NODES.map(({ x }, i) => (
@@ -548,21 +607,21 @@ function Timeline() {
         </div>
 
         {/* ---- Vertical version (mobile) ---- */}
-        <ol className="relative mt-10 flex flex-col gap-9 sm:hidden before:absolute before:bottom-3 before:left-[11px] before:top-3 before:w-px before:bg-gradient-to-b before:from-gold before:to-oxblood">
-          {TIMELINE.descriptions.map((description, index) => (
-            <li key={description} className="relative flex gap-5">
-              <span aria-hidden className="relative z-10 mt-1 h-[22px] w-[22px] shrink-0 rounded-full bg-oxblood-dark ring-4 ring-cream" />
-              <div>
+        <div className="relative mt-10 sm:hidden">
+          <TimelineHair mobile />
+          <ol className="flex flex-col gap-9 pl-10">
+            {TIMELINE.descriptions.map((description, index) => (
+              <li key={description}>
                 <h3 className="font-display text-[1.65rem] leading-none text-oxblood">
                   {index + 1} თვე
                 </h3>
                 <p className="mt-2 font-body text-[17px] leading-relaxed text-read">
                   {description}
                 </p>
-              </div>
-            </li>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
@@ -634,7 +693,7 @@ function Experts() {
           {EXPERTS.title}
         </h2>
 
-        <ul className="mt-8 grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {EXPERTS.items.map((expert) => {
             const isEnlarged = enlargedExpert === expert.name;
             const isSelected = selectedExpert === expert.name;
@@ -678,9 +737,7 @@ function Experts() {
                   <h3 className="font-display text-[1.45rem] leading-tight text-oxblood">{expert.name}</h3>
                   <p className="mt-1.5 font-body text-[13px] italic leading-snug text-muted">{expert.role}</p>
                 </div>
-                <blockquote className="mx-1 mt-3 border-t border-hairline pb-2 pt-4 font-body text-[15px] leading-relaxed text-read">
-                  <ExpertQuote quote={expert.quote} />
-                </blockquote>
+                <ExpertQuote expert={expert} />
               </li>
             );
           })}
@@ -690,13 +747,36 @@ function Experts() {
   );
 }
 
-function ExpertQuote({ quote }: { quote: (typeof EXPERTS.items)[number]["quote"] }) {
+function ExpertQuote({ expert }: { expert: (typeof EXPERTS.items)[number] }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const { beforeProduct, afterProduct } = expert.quote;
+  const product = <strong className="font-semibold text-oxblood-dark">{expert.quote.productName ?? EXPERTS.productName}</strong>;
+  const startsWithSentence = beforeProduct.trimEnd().endsWith(".");
+  const split = afterProduct.search(/[.:]\s/) + 1;
+
   return (
-    <>
-      „{quote.beforeProduct}
-      <strong className="font-semibold text-oxblood-dark">{EXPERTS.productName}</strong>
-      {quote.afterProduct}“
-    </>
+    <div className="mx-1 mt-3 border-t border-hairline pt-4 font-body">
+      <blockquote className="text-[15px] leading-relaxed text-read">
+        „{beforeProduct}
+        {!startsWithSentence && <>{product}{afterProduct.slice(0, split)}</>}
+        <span id={id} aria-hidden={!open}
+          className={`grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-300 ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+          <span className="min-h-0 overflow-hidden">
+            <span className="block pt-2">
+              {startsWithSentence ? <>{expert.quote.intro}{product}{afterProduct}</> : afterProduct.slice(split)}“
+            </span>
+          </span>
+        </span>
+      </blockquote>
+      <button type="button" aria-expanded={open} aria-controls={id}
+        onClick={() => setOpen(value => !value)}
+        className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-oxblood hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-oxblood">
+        {open ? "დაკეცვა" : "სრულად წაკითხვა"}
+        <span className="sr-only"> {expert.name}</span>
+        <ChevronDown aria-hidden size={16} className={`motion-safe:transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+    </div>
   );
 }
 
@@ -738,6 +818,7 @@ function Faq() {
             </details>
           ))}
         </div>
+        <ProductChat />
       </div>
     </section>
   );

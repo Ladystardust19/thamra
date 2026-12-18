@@ -8,16 +8,18 @@ import DateFilter from "@/components/admin/DateFilter";
 import QuizTab from "@/components/admin/QuizTab";
 import ResultTab from "@/components/admin/ResultTab";
 import LeadsTab from "@/components/admin/LeadsTab";
+import { ChatInbox } from "@/components/nano/ProductChat";
 import OrdersTab from "@/components/admin/OrdersTab";
 
 const ADMIN_EMAIL = "nino.jakeli270@gmail.com";
 
-type Tab = "quiz" | "result" | "leads" | "orders";
+type Tab = "quiz" | "result" | "leads" | "orders" | "chat";
 
 const TABS: { key: Tab; label: string }[] = [
   { key: "quiz", label: "ქვიზი" },
   { key: "result", label: "შედეგის გვერდი" },
   { key: "leads", label: "ლიდები" },
+  { key: "chat", label: "ჩატი" },
   { key: "orders", label: "შეკვეთები" },
 ];
 
@@ -76,7 +78,7 @@ export default function AdminPage() {
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-1 border-b border-gold/25 mb-6">
+        <div className="flex flex-wrap gap-1 border-b border-gold/25 mb-6">
           {TABS.map((t) => (
             <button
               key={t.key}
@@ -93,7 +95,7 @@ export default function AdminPage() {
         </div>
 
         {/* Date filter — analytics tabs only */}
-        {tab !== "leads" && (
+        {tab !== "leads" && tab !== "chat" && (
           <div className="mb-8">
             <DateFilter
               preset={preset}
@@ -111,6 +113,7 @@ export default function AdminPage() {
         {tab === "quiz" && <QuizTab range={range} />}
         {tab === "result" && <ResultTab range={range} />}
         {tab === "leads" && <LeadsTab />}
+        {tab === "chat" && <ChatInbox />}
         {tab === "orders" && <OrdersTab range={range} />}
       </div>
     </main>

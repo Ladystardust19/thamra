@@ -56,7 +56,6 @@ export const PRODUCTS: Product[] = [
     hidden: true,
     productPage: "/product/nano-collagen",
     features: [
-      "90 სთიკი — 3 თვის სრული კურსი",
       "ერთი თვე უფასოდ",
     ],
   },

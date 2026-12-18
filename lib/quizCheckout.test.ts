@@ -91,3 +91,30 @@ it("returns only bank-confirmed GEL amounts for signed standard checkout receipt
   expect((await event()).status).toBe(204);
   vi.unstubAllEnvs();
 });
+
+it.each([["nano-collagen", 97], ["nano-collagen-3m", 258]] as const)(
+  "uses the merchant order ID for confirmed %s purchases", async (plan, amount) => {
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "test-only");
+    try {
+      const id = "ord-" + plan;
+      const row = {external_order_id:id, program_id:plan, bog_order_id:"bank", amount, currency:"GEL", status:"pending"};
+      db.orders.push(row);
+      const event = () => purchase(new NextRequest("https://thamra.ge/api/purchase-event", {
+        headers: {cookie: receiptCookie + "=" + receipt(id)}
+      }));
+      expect((await event()).status).toBe(202);
+      const body = {external_order_id:id, order_id:"bank", order_status:{key:"completed"},
+        payment_detail:{code:"100"}, purchase_units:{transfer_amount:String(amount), currency_code:"GEL"}};
+      await callback(new NextRequest("https://thamra.ge/api/pay/callback", {
+        method:"POST", headers:{"callback-signature":"test"}, body:JSON.stringify({body})
+      }));
+      const result = await (await event()).json();
+      expect(result).toEqual({eventID:id, value:amount, currency:"GEL", storageKey:expect.stringMatching(/^[a-f0-9]{64}$/)});
+      expect(await (await event()).json()).toEqual(result);
+      row.status = "failed";
+      expect((await event()).status).toBe(204);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  }
+);

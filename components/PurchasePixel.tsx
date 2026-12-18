@@ -18,9 +18,9 @@ export default function PurchasePixel({ quiz = false }: { quiz?: boolean }) {
         });
         if (response.status === 204) return;
         if (response.status === 200) {
-          const { eventID, value, currency } = await response.json();
+          const { eventID, storageKey, value, currency } = await response.json();
           if (!eventID || currency !== "GEL" || !Number.isFinite(value) || value <= 0) return;
-          const key = "purchase:" + eventID;
+          const key = "purchase:" + (storageKey ?? eventID);
           const send = () => {
             if (signal.aborted || sent.has(key)) return;
             try { if (localStorage.getItem(key)) return; } catch {}

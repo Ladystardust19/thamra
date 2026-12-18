@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
   const empty = (status: number) => new NextResponse(null, { status, headers });
   if (!id) return empty(204);
   const { data, error } = await getSupabaseAdmin().from("orders")
-    .select("status,bog_order_id,payment_detail,currency")
+    .select("program_id,status,bog_order_id,payment_detail,currency")
     .eq("external_order_id", id).maybeSingle();
   if (error || data?.status === "pending") return empty(202);
   const detail = data?.payment_detail;
@@ -24,5 +24,9 @@ export async function GET(req: NextRequest) {
       data.currency !== "GEL" || detail.paidCurrency !== "GEL" ||
       !Number.isFinite(value) || value <= 0) return empty(204);
   const eventID = createHash("sha256").update("Purchase:" + id).digest("hex");
+  if (data.program_id === "nano-collagen" || data.program_id === "nano-collagen-3m") {
+    // Retain the original browser key so previously counted receipts stay counted.
+    return NextResponse.json({ eventID: id, storageKey: eventID, value, currency: "GEL" }, { headers });
+  }
   return NextResponse.json({ eventID, value, currency: "GEL" }, { headers });
 }

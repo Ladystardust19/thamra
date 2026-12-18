@@ -12,24 +12,10 @@ export const BUNDLE_3M_ID = "nano-collagen-3m";
 export const HERO = {
   eyebrow: "სილამაზის ყოველდღიური რიტუალი",
   title: "NANO COLLAGEN\nHAIR ACTIVE DA-1",
-  subhead:
-    "Da-1 შექმნილია უჯრედული შეწოვის ტექნოლოგიით თმის ძირების კვებითი დეფიციტის შესავსებად. უზრუნველყოფს თმის სისქის, სიმტკიცის და ბუნებრივი მოცულობის აღდგენას.",
   benefits: [
-    {
-      icon: "absorption",
-      title: "მაქსიმალური შეწოვა",
-      text: "მიკროსკოპული ნაწილაკები სწრაფად აღწევს თმის ძირებამდე.",
-    },
-    {
-      icon: "nutrition",
-      title: "სრულფასოვანი კვება",
-      text: "9 აქტიური კომპონენტი თმის სიჯანსაღისთვის.",
-    },
-    {
-      icon: "taste",
-      title: "სასიამოვნო გემო",
-      text: "არანაირი აბები — მხოლოდ ერთი ჭიქა გემრიელი სასმელი.",
-    },
+    "ამცირებს ყოველდღიურ &  სტრესით გამოწვეულ თმის ცვენას",
+    "ააქტიურებს ახალი თმის ზრდას & შესამჩნევათ ასქელებს თმას",
+    "ბუსტავს თმის ბზინვარებას, ატენიანებს სკალპს &  ანელებს ფოლიკულის დაბერებას",
   ],
   cta: "შეუკვეთე ახლავე",
   note: {
@@ -46,7 +32,7 @@ export const BUNDLES = [
     badge: null as string | null,
     title: "ერთი თვე",
     servings: "30 პორცია",
-    note: "იდეალურია დასაწყებად",
+    note: null,
   },
   {
     id: BUNDLE_3M_ID,
@@ -60,51 +46,29 @@ export const BUNDLES = [
 // ------------------------------------------------- 4. Product comparison
 export const COMPARE = {
   title: "რით გამოირჩევა THAMRA?",
-  featureHeading: "რას იღებს შენი თმა",
+  featureHeading: "რას იღებ",
   columns: [
-    { id: "thamra", label: "THAMRA DA-1", featured: true },
-    { id: "vitamins", label: "სტანდარტული ვიტამინები", featured: false },
-    { id: "topicals", label: "გარეგანი საშუალებები", featured: false },
+    { id: "thamra", label: "THAMRA Da-1", featured: true },
+    { id: "other", label: "სხვა დანამატები", featured: false },
   ],
   rows: [
-    {
-      feature: "მყარი შედეგი შეწყვეტის შემდეგაც",
-      includes: { thamra: true, vitamins: false, topicals: false },
-    },
-    {
-      feature: "მიკროსკოპული ნანო-შეწოვა",
-      includes: { thamra: true, vitamins: false, topicals: false },
-    },
-    {
-      feature: "სტრესის გავლენის შემცირება",
-      includes: { thamra: true, vitamins: false, topicals: true },
-    },
-    {
-      feature: "უსაფრთხოება (არასასურველი თმის გარეშე)",
-      includes: { thamra: true, vitamins: true, topicals: false },
-    },
-    {
-      feature: "9 აქტიური კომპონენტის სინერგია ერთ კოვზში",
-      includes: { thamra: true, vitamins: false, topicals: false },
-    },
-    {
-      feature: "თმის ძირების ყოველდღიური კვება",
-      includes: { thamra: true, vitamins: true, topicals: true },
-    },
-    {
-      feature: "1-წუთიანი გემრიელი დილის რიტუალი",
-      includes: { thamra: true, vitamins: false, topicals: false },
-    },
+    { feature: "სწრაფი და ადვილი შეწოვა", includes: { thamra: true, other: false } },
+    { feature: "ნანო-კოლაგენი <1000 დალტონი", includes: { thamra: true, other: false } },
+    { feature: "გამოქვეყნებული კვლევები კომპონენტებზე", includes: { thamra: true, other: "ზოგჯერ" } },
+    { feature: "შემოწმებულია მძიმე მეტალებზე", includes: { thamra: true, other: "ზოგჯერ" } },
+    { feature: "ამცირებს სტრესულ ცვენას", includes: { thamra: true, other: false } },
+    { feature: "თმის გასქელება მე-3 კვირიდან", includes: { thamra: true, other: false } },
+    { feature: "არ მოქმედებს წონაზე", includes: { thamra: true, other: "ზოგჯერ" } },
   ],
 } as const;
 
 // --------------------------------------------- 2. What's in each spoonful
 export const INGREDIENTS = {
-  title: ["თმის აღმდგენი", "9 შერჩეული", "ნუტრიენტი"] as const,
+  title: ["თმის სიჯანსაღის", "9 ესენციური", "ნუტრიენტი"] as const,
   subhead:
-    "9 აქტიური კომპონენტი, რომლებიც ერთმანეთს აძლიერებენ — თითოეული მათგანი პასუხისმგებელია თმის სიმტკიცეზე, სიხშირესა და ბზინვარებაზე.",
+    "9 აქტიური კომპონენტი, რომლებიც ერთმანეთს აძლიერებენ. თითოეული მათგანი პასუხისმგებელია თმის სიმტკიცეზე, სიხშირესა და ბზინვარებაზე.",
   overview: "/nano-collagen/formula/formula-berry-powder.webp",
-  chooseBundle: "აირჩიე ხანგრძლივობა",
+  chooseBundle: "შეკვეთა",
   items: [
     {
       image: "/blog/nano-ingredients/nano-collagen-clean.webp",
@@ -190,7 +154,7 @@ export const RITUAL = {
     },
     {
       n: "03",
-      title: "რიტუალი",
+      title: "მიიღე",
       text: "მიირთვი ყოველ დღე და დატკბი შენს თმაზე ზრუნვით.",
     },
   ],
@@ -238,9 +202,10 @@ export const EXPERTS = {
       name: "Tomoyuki Amano",
       role: "PhD Neuroscientist · Biomedical Researcher · Georgia Institute of Technology, USA",
       quote: {
-        beforeProduct: "თანამედროვე ბიომედიცინის მიდგომებზე დაყრდნობით, ",
-        afterProduct:
-          " ერთდროულად რამდენიმე მიმართულებით მოქმედებს: აჩერებს თმის ცვენას, ატენიანებს თავის კანს და ააქტიურებს ახალი თმის ზრდის პროცესს, რის შედეგადაც თმა ბევრად უფრო ხშირი და მოცულობითი ხდება.",
+        beforeProduct: "როდესაც თმა თხელდება და კარგავს მოცულობას, მნიშვნელოვანია ვიზრუნოთ არა მხოლოდ უკვე არსებულ თმაზე, არამედ იმაზეც, თუ როგორ იზრდება ახალი თმა.",
+        intro: "სწორედ ეს მომწონს ",
+        productName: "THAMRA",
+        afterProduct: "-ს ფორმულაში — მისი შემადგენლობა ორიენტირებულია როგორც არსებული თმის გაძლიერებაზე, ისე ახალი, ჯანსაღი თმის ზრდის მხარდაჭერაზე.",
       },
       image: "/tomoyuki-amano.webp",
       imagePosition: "50% 22%",
