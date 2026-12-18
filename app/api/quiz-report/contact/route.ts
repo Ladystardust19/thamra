@@ -1,3 +1,4 @@
+import {profileFrom,sealProfile} from "@/lib/quizProfile";
 import { quizAttribution } from "@/lib/quizAttribution";
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
@@ -15,9 +16,11 @@ export async function POST(req: NextRequest) {
   if (!/^5[0-9]{8}$/.test(phone) ||
       (email && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))) return invalid();
 
+  const profile=profileFrom(body);
+  if (!profile) return invalid();
   if (process.env.VERCEL_ENV === "production") {
     const { error } = await getSupabaseAdmin().from("quiz_leads").upsert({
-      id: body.id, name: "", phone: "+995" + phone, email, answers: {},
+      id: body.id, name: "", phone: "+995" + phone, email, answers: profile.name || profile.details ? {profileV1:sealProfile(body.id,profile)} : {},
       session_id: body.id, attribution: quizAttribution(body.attribution),
       submitted_at: new Date().toISOString(),
     }, { onConflict: "id", ignoreDuplicates: true });

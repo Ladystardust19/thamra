@@ -1,5 +1,6 @@
 "use client";
 
+import { QuizPlots } from "./QuizPlots";
 import { progress, stages } from "@/lib/quizProgress";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -46,6 +47,7 @@ export default function QuizTab({ range }: { range: DateRange }) {
   if (runs.length) {
     const rows = progress(runs);
     return <section className="space-y-5">
+      <QuizPlots rows={rows}/>
       <h2 className="text-2xl text-oxblood">სად წყვეტენ ქვიზს?</h2>
       <p className="text-sm">თითოეული მცდელობა ეტაპზე ერთხელ ითვლება. შეწყვეტად ითვლება ბოლო ეტაპი, თუ შედეგი არ გახსნილა და 30 წუთი გავიდა აქტივობის გარეშე. ზოგი კითხვა პირობითია.</p>
       <table className="w-full text-sm text-left">
@@ -53,7 +55,7 @@ export default function QuizTab({ range }: { range: DateRange }) {
         <tbody>{rows.map(({id,reached,stopped})=>
           <tr key={id} className="border-t border-gold/25">
             <td className="py-3">{stages[id]}</td><td>{reached}</td>
-            <td className="text-oxblood">{['results','consult'].includes(id) ? '—' :
+            <td className="text-oxblood">{['results','consult','checkout'].includes(id) ? '—' :
               reached ? stopped+' ('+Math.round(stopped*100/reached)+'%)' : '0'}</td>
           </tr>)}</tbody>
       </table>

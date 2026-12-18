@@ -18,7 +18,8 @@ export const stages: Record<string,string> = {
   "contact": "ნომრის შეყვანა",
   "saved": "ნომერი შენახულია",
   "results": "შედეგი გაიხსნა",
-  "consult": "კონსულტაცია ნახა"
+  "consult": "კონსულტაცია ნახა",
+  "checkout":"გადახდა დაიწყო"
 };
 
 type Visit = {session_id:string; screen:string|null; created_at:string; question_index:number|null};
@@ -39,7 +40,7 @@ export function progress(events: Visit[], now = Date.now()) {
   for (const s of Array.from(sessions.values())) {
     for (const row of counts) {
       if (s.seen.has(row.id)) row.reached++;
-      if (row.id === s.last && !s.seen.has('results') && !s.seen.has('consult') &&
+      if (row.id === s.last && !s.seen.has('checkout') && !s.seen.has('results') && !s.seen.has('consult') &&
           now - s.time >= 30 * 60_000) row.stopped++;
     }
   }

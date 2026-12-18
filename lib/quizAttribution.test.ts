@@ -34,7 +34,7 @@ it("registers once after a saved contact reaches results, never on the last answ
   const analyze = html.slice(html.indexOf("function startAnalyzing()"),html.indexOf("function markAnalyzeStepDone("));
   const state = { screen:"quiz", stepIndex:0, unlockedPaid:false };
   const actions:string[]=[];
-  const context = {state, access:{answers:null as number[][]|null}, quizCompleted:false, contactPhone:"",
+  const context = {state, access:{answers:null as number[][]|null}, recordStage:vi.fn(), quizCompleted:false, contactPhone:"",
     getActiveSteps:()=>[{}], window:{scrollTo:vi.fn()}, document:{getElementById:()=>null},
     setTimeout:(fn:()=>void)=>fn(), markAnalyzeStepDone:vi.fn(), animateResultVisuals:vi.fn(),
     render:()=>actions.push(state.screen),quizPixel:(event:string)=>actions.push(event)};

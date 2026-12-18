@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import type {Summary} from "@/lib/quizProfile";
+import { ProfileDetail, ProfilePlots } from "./QuizPlots";
 import { supabase } from "@/lib/supabase";
 import { diagnoseLead, formatDiagnosis } from "@/lib/leadDiagnosis";
 import {
@@ -34,6 +36,8 @@ function diagnose(answers: Record<string, unknown> | null): string {
 }
 
 export default function LeadsTab() {
+  const [profiles,setProfiles]=useState<Record<string,Summary>>({});
+  const [profileError,setProfileError]=useState(false);
   const [leads, setLeads] = useState<Lead[]>([]);
   const [notes, setNotes] = useState<Record<string, LeadNote[]>>({});
   const [loading, setLoading] = useState(true);
@@ -50,7 +54,24 @@ export default function LeadsTab() {
       setLoading(true);
       const l = await fetchLeads();
       if (!alive) return;
-      setLeads(l);
+      const ids=l.filter(x=>x.answers?.profileV1).map(x=>x.id);
+      const saved:Record<string,Summary>={};
+      try {
+        if(ids.length){
+          const {data}=await supabase.auth.getSession();
+          for(let i=0;i<ids.length&&alive;i+=60){
+            const r=await fetch("/api/admin/quiz-profiles",{method:"POST",
+              headers:{"Content-Type":"application/json",Authorization:"Bearer "+data.session?.access_token},
+              body:JSON.stringify(ids.slice(i,i+60))});
+            if(!r.ok)throw Error();
+            Object.assign(saved,await r.json());
+          }
+        }
+      } catch {if(alive)setProfileError(true)}
+      if(!alive)return;
+      setProfiles(saved);
+      if(ids.some(id=>!saved[id]))setProfileError(true);
+      setLeads(l.map(x=>x.answers?.profileV1?{...x,answers:null,name:saved[x.id]?.name||x.name}:x));
       const n = await fetchNotesByLead(l.map((x) => x.id));
       if (!alive) return;
       setNotes(n);
@@ -134,7 +155,7 @@ export default function LeadsTab() {
         .map((r) => `${r.question} ${r.answer}`)
         .join(" | ");
       return [
-        l.name,
+        profiles[l.id] ? '' : l.name,
         l.phone,
         l.email ?? "",
         fmtDate(l.submitted_at),
@@ -142,7 +163,7 @@ export default function LeadsTab() {
         l.called ? "დიახ" : "არა",
         planLabel(l.selected_plan),
         sourceLabel(l.attribution),
-        diagnose(l.answers),
+        profiles[l.id] ? '' : diagnose(l.answers),
         answerText,
         leadNotes,
       ].map((v) => esc(v)).join(",");
@@ -205,6 +226,8 @@ export default function LeadsTab() {
         <span>ნაჩვენები — {filtered.length}</span>
       </div>
 
+      {profileError&&<p role="alert">ზოგი შეფასება ვერ ჩაიტვირთა.</p>}
+      <ProfilePlots profiles={filtered.flatMap(l=>profiles[l.id]?.details?[{...profiles[l.id],phone:l.phone}]:[])}/>
       {/* Lead list */}
       <div className="flex flex-col gap-2.5">
         {filtered.length === 0 && (
@@ -219,6 +242,7 @@ export default function LeadsTab() {
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
                 <div className="min-w-[150px]">
                   <p className="font-body text-[15px] text-ink font-medium">{lead.name}</p>
+                  {profiles[lead.id]?.details&&<p className="text-sm text-oxblood">{profiles[lead.id].details?.age} წლის {profiles[lead.id].viewed?'· ნახა შეთავაზება':''} {profiles[lead.id].booked?'· დაჯავშნა':''}</p>}
                   <p className="font-body text-[13px] text-muted">{fmtDateShort(lead.submitted_at)}</p>
                 </div>
 
@@ -283,7 +307,7 @@ export default function LeadsTab() {
               {/* Expanded detail */}
               {isOpen && (
                 <div className="border-t border-gold/15 px-4 py-4 grid md:grid-cols-2 gap-6">
-                  {/* Profile + answers */}
+                  {profiles[lead.id]?<ProfileDetail profile={profiles[lead.id]}/>:!lead.answers||!Object.keys(lead.answers).length?<p>შეფასება არ შენახულა.</p>:
                   <div>
                     <p className="font-body text-[11px] uppercase tracking-[0.12em] text-muted mb-1">დიაგნოზი</p>
                     <p className="font-body text-[14px] text-ink mb-4">{diagnose(lead.answers)}</p>
@@ -292,6 +316,7 @@ export default function LeadsTab() {
                     <AnswersList answers={lead.answers} />
                   </div>
 
+                  }
                   {/* Notes / call log */}
                   <div>
                     <p className="font-body text-[11px] uppercase tracking-[0.12em] text-muted mb-2">კომენტარები</p>
