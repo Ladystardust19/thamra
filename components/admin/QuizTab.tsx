@@ -47,7 +47,7 @@ export default function QuizTab({ range }: { range: DateRange }) {
   if (runs.length) {
     const rows = progress(runs);
     return <section className="space-y-5">
-      <QuizPlots rows={rows}/>
+      <QuizPlots rows={rows} starts={new Set(runs.filter(e=>e.question_index===1).map(e=>e.session_id)).size}/>
       <h2 className="text-2xl text-oxblood">სად წყვეტენ ქვიზს?</h2>
       <p className="text-sm">თითოეული მცდელობა ეტაპზე ერთხელ ითვლება. შეწყვეტად ითვლება ბოლო ეტაპი, თუ შედეგი არ გახსნილა და 30 წუთი გავიდა აქტივობის გარეშე. ზოგი კითხვა პირობითია.</p>
       <table className="w-full text-sm text-left">

@@ -213,7 +213,7 @@
       {
         id: 'q2',
         type: 'single',
-        title: 'რამდენი წლის ხარ?',
+        title: 'რომელ ასაკობრივ ჯგუფს მიეკუთვნები?',
         subtitle: '',
         options: [
           { value: '18-25', label: '18-25 წელი' },
@@ -397,9 +397,9 @@
     // 2. NAVIGATION & FLOW HELPERS
     // =========================================================================
     function getActiveSteps() {
-      // Keep the original saved answer order. Only move the goal question on screen.
-      const [goal, ...questions] = STEPS;
-      return [...questions, goal].filter(step => !step.condition || step.condition(state.answers));
+      // The storage order must remain stable for previously saved reports.
+      const order = ['q8','q9','q10','q11','interstitial2','q2','q3','q3b','q4','q5','q6','q7','interstitial1','methods','q12','q1'];
+      return order.map(id => STEPS.find(step => step.id === id)).filter(step => !step.condition || step.condition(state.answers));
     }
 
     function startQuiz() {
@@ -1002,27 +1002,6 @@
         progressTrack.classList.remove('hidden');
         progressFill.style.width = `${pct}%`;
 
-        if (step.id === 'q2') {
-          root.innerHTML = '<form id="age-form"><h2 class="question-title"><label for="quiz-age">'+step.title+'</label></h2><input id="quiz-age" type="number" inputmode="numeric" min="18" max="120" required></form>';
-          const input = root.querySelector('input');
-          input.value = state.age || '';
-          stickyFooter.classList.remove('hidden');
-          stickyBtn.textContent = 'გაგრძელება';
-          const validate = () => {
-            stickyBtn.disabled = !input.validity.valid;
-          };
-          input.oninput = validate;
-          validate();
-          input.form.onsubmit = e => {
-            e.preventDefault();
-            if (!input.reportValidity()) return;
-            state.age = input.valueAsNumber;
-            state.answers.q2 = step.options[ageGroup(state.age)].value;
-            goNext();
-          };
-          stickyBtn.onclick = () => input.form.requestSubmit();
-          return;
-        }
         root.innerHTML = renderQuizStep(step);
 
         if (step.type === 'multi') {

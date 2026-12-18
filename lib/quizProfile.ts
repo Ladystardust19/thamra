@@ -1,7 +1,7 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 
 export type Profile = {name:string; details:null|{
-  run:string; age:number; hairAge:number; concerns:string[]; goals:string[];
+  run:string; age?:number; ageBand?:string; hairAge:number; concerns:string[]; goals:string[];
   factors:{name:string;score:number}[]; consentAt:string
 }};
 export type Summary = Profile & {viewed:boolean|null; checkout:boolean; booked:boolean};
@@ -13,12 +13,13 @@ export function profileFrom(body:Record<string,unknown>):Profile|null {
   const p = body.profile as NonNullable<Profile["details"]>;
   const labels = (v:string[],max:number)=>Array.isArray(v)&&v.length>0&&v.length<=max&&
     v.every(t=>typeof t==="string"&&t.length>0&&t.length<=150);
+  const base = p?.ageBand != null ? new Map([['18-25',22],['26-34',32],['35-44',40],['45-54',50],['55+',60]]).get(p.ageBand) : p?.age;
   if (!p || typeof p.run!=="string" || !uuid.test(p.run) ||
-    !Number.isInteger(p.age)||p.age<18||p.age>120||
-    !Number.isInteger(p.hairAge)||Math.abs(p.hairAge-p.age)>15||
+    base==null||!Number.isInteger(base)||base<18||base>120||
+    !Number.isInteger(p.hairAge)||Math.abs(p.hairAge-base)>15||
     !labels(p.concerns,4)||!labels(p.goals,6)||!Array.isArray(p.factors)||p.factors.length!==6||
     !p.factors.every(f=>f&&labels([f.name],1)&&Number.isFinite(f.score)&&f.score>=0&&f.score<=100)) return null;
-  return {name,details:{run:p.run,age:p.age,hairAge:p.hairAge,concerns:p.concerns,goals:p.goals,
+  return {name,details:{run:p.run,...(p.ageBand?{ageBand:p.ageBand}:{age:p.age}),hairAge:p.hairAge,concerns:p.concerns,goals:p.goals,
     factors:p.factors.map(({name,score})=>({name,score})),consentAt:new Date().toISOString()}};
 }
 

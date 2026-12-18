@@ -16,10 +16,10 @@ function Bars({items,base,rose=false}:{items:Bar[];base:number;rose?:boolean}){
 }
 const card="rounded-3xl border border-[#e7d6cc] bg-[#fffcf9] p-5 md:p-7 text-[#491b28] min-w-0";
 const title="font-display text-2xl leading-snug mb-5";
-export function QuizPlots({rows}:{rows:{id:string;reached:number;stopped:number}[]}){
+export function QuizPlots({rows,starts}:{starts:number;rows:{id:string;reached:number;stopped:number}[]}){
   const count=(id:string)=>rows.find(r=>r.id===id)?.reached??0;
-  const flow=['q2','q1','contact','saved','results','consult','checkout'].filter(id=>rows.some(r=>r.id===id)).map((id,i)=>({
-    label:i===0?'დაიწყო ქვიზი':i===1?'ბოლო კითხვა':stages[id],value:count(id)}));
+  const flow=['q8','q1','contact','saved','results','consult','checkout'].filter(id=>rows.some(r=>r.id===id)).map((id,i)=>({
+    label:i===0?'დაიწყო ქვიზი':i===1?'ბოლო კითხვა':stages[id],value:i===0?starts:count(id)}));
   const exits=rows.filter(r=>r.stopped).sort((a,b)=>b.stopped-a.stopped).map(r=>({
     label:stages[r.id],value:r.stopped,note:' / '+r.reached+' ('+Math.round(100*r.stopped/r.reached)+'%)'}));
   return <div className="grid gap-4">
@@ -54,7 +54,7 @@ export function ProfilePlots({profiles}:{profiles:(Summary & {phone:string})[]})
   const people=unique.map(p=>p.details!);
   const total=people.length;
   const ages=[18,26,35,45,55].map((a,i,all)=>({label:all[i+1]?a+'–'+(all[i+1]-1):'55+',
-    value:people.filter(p=>p.age>=a&&p.age<(all[i+1]??121)).length}));
+    value:people.filter(p=>p.ageBand ? p.ageBand===(all[i+1]?a+'-'+(all[i+1]-1):'55+') : p.age!=null&&p.age>=a&&p.age<(all[i+1]??121)).length}));
   function rank(field:'concerns'|'goals'){
     const counts=new Map<string,number>();
     for(const p of people)for(const label of Array.from(new Set(p[field])))counts.set(label,(counts.get(label)||0)+1);
@@ -86,7 +86,7 @@ export function ProfileDetail({profile}:{profile:Summary}){
   const d=profile.details;
   if(!d)return <p>შეფასება არ შენახულა.</p>;
   return <section className="text-sm space-y-4">
-    <p>ასაკი <b>{d.age}</b> · თმის სავარაუდო ასაკი <b>{d.hairAge}</b></p>
+    <p>ასაკი <b>{d.ageBand?.replace('-', '–') ?? d.age}</b> · თმის სავარაუდო ასაკი <b>{d.hairAge}</b></p>
     <p><b>თმის ცვლილებები</b><br/>{d.concerns.join(' • ')}</p>
     <p><b>სასურველი შედეგი</b><br/>{d.goals.join(' • ')}</p>
     <Bars base={100} items={d.factors.map(f=>({label:f.name,value:f.score,note:f.score>=70?'მაღალი გავლენა':f.score>=45?'საშუალო გავლენა':'სტაბილური'}))}/>

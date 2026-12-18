@@ -16,3 +16,12 @@ it("validates consented data and authenticates the contact binding",()=>{
   expect(()=>openProfile("another",token)).toThrow();
   expect(profileFrom({profile:{...profile,age:17},consent:true})).toBeNull();
 });
+
+it("stores the chosen age bracket without a guessed exact age",()=>{
+  for(const [ageBand,hairAge] of [["18-25",22],["26-34",32],["35-44",40],["45-54",50],["55+",60]]){
+    const p=profileFrom({consent:true,profile:{...profile,ageBand,hairAge}});
+    expect(p?.details?.ageBand).toBe(ageBand);
+    expect(p?.details).not.toHaveProperty("age");
+  }
+  expect(profileFrom({consent:true,profile:{...profile,ageBand:"invalid"}})).toBeNull();
+});
