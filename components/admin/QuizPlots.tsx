@@ -57,7 +57,7 @@ export function ProfilePlots({profiles}:{profiles:(Summary & {phone:string})[]})
     value:people.filter(p=>p.age>=a&&p.age<(all[i+1]??121)).length}));
   function rank(field:'concerns'|'goals'){
     const counts=new Map<string,number>();
-    for(const p of people)for(const label of new Set(p[field]))counts.set(label,(counts.get(label)||0)+1);
+    for(const p of people)for(const label of Array.from(new Set(p[field])))counts.set(label,(counts.get(label)||0)+1);
     return Array.from(counts,([label,value])=>({label,value})).sort((a,b)=>b.value-a.value);
   }
   const charts=[
