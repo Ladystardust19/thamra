@@ -53,3 +53,12 @@ it("registers once after a saved contact reaches results, never on the last answ
   run();
   expect(actions.filter(x=>x==="CompleteRegistration")).toHaveLength(1);
 });
+
+it("keeps the results form email-only without submitting a profile",()=>{
+  const flow=readFileSync("lib/quizFlow.js","utf8");
+  const form=flow.slice(flow.indexOf("function renderContact"),flow.indexOf("function ageGroup"));
+  expect(form.match(/<input /g)).toHaveLength(1);
+  expect(form).toContain('id="quiz-email"');
+  expect(form).toContain('href="/privacy"');
+  expect(form).not.toMatch(/quiz-consent|contactProfile|consent:true/);
+});
