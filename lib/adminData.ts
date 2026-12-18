@@ -215,6 +215,7 @@ export function fetchEvents(range: DateRange): Promise<QuizEvent[]> {
     supabase
       .from("quiz_events")
       .select("*")
+      .neq("event_type","quiz_totals_v1")
       .gte("created_at", range.from.toISOString())
       .lte("created_at", range.to.toISOString())
       .order("created_at", { ascending: true })

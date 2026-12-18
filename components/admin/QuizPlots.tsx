@@ -1,3 +1,4 @@
+import { categories, fields, type Totals } from "@/lib/quizTotals";
 import { stages } from "@/lib/quizProgress";
 import type {Summary} from "@/lib/quizProfile";
 
@@ -43,6 +44,27 @@ export function QuizPlots({rows,starts}:{starts:number;rows:{id:string;reached:n
 }
 
 
+export function AnswerPlots({stats}:{stats:Totals}){
+  const headings={age:'ასაკის განაწილება',concerns:'თმის პრობლემები',goals:'სასურველი შედეგები'};
+  return <section className="space-y-4 mb-8">
+    <div className="rounded-3xl bg-[#541927] text-[#fff7ef] p-6">
+      <h2 className="text-xl">დასრულებული კითხვარები · {stats.total}</h2>
+      <p className="text-sm mt-2">ყველა ახალი შეფასება. ერთ კითხვარში შესაძლებელია რამდენიმე პრობლემისა და მიზნის მონიშვნა. კონტაქტების ფილტრი ამ გრაფიკებზე არ მოქმედებს.</p>
+    </div>
+    <div className="grid gap-4 xl:grid-cols-3">
+      {fields.map(k=>{
+        const items=categories[k].map((label,i)=>{
+          const value=stats.counts[k]?.[i]??0;
+          return {label,value,note:stats.total?Number((100*value/stats.total).toFixed(1))+'%':'0%'};
+        });
+        if(k!=='age')items.sort((a,b)=>b.value-a.value);
+        return <section className={card} key={k}><h2 className={title}>{headings[k]}</h2>
+          <Bars items={items} base={stats.total} rose={k==='concerns'}/></section>;
+      })}
+    </div>
+  </section>;
+}
+
 export function ProfilePlots({profiles}:{profiles:(Summary & {contactKey:string})[]}){
   // Leads arrive newest first. Count the latest consented submission per contact.
   const seen=new Set<string>();
@@ -53,6 +75,7 @@ export function ProfilePlots({profiles}:{profiles:(Summary & {contactKey:string}
   });
   const people=unique.map(p=>p.details!);
   const total=people.length;
+  if (!total) return null;
   const ages=[18,26,35,45,55].map((a,i,all)=>({label:all[i+1]?a+'–'+(all[i+1]-1):'55+',
     value:people.filter(p=>p.ageBand ? p.ageBand===(all[i+1]?a+'-'+(all[i+1]-1):'55+') : p.age!=null&&p.age>=a&&p.age<(all[i+1]??121)).length}));
   function rank(field:'concerns'|'goals'){
@@ -71,7 +94,7 @@ export function ProfilePlots({profiles}:{profiles:(Summary & {contactKey:string}
         ['დაიწყო გადახდა',unique.filter(p=>p.checkout).length],['დაჯავშნა',unique.filter(p=>p.booked).length]].map(([label,n])=>
         <div key={label}><strong className="text-3xl block tabular-nums">{n}</strong><span className="text-sm">{label}</span></div>)}
     </div>
-    <p className="text-sm">თითო კონტაქტზე ითვლება თანხმობით შენახული ბოლო შეფასება. პრობლემებისა და მიზნების არჩევისას რამდენიმე პასუხის მონიშვნა შეიძლება.</p>
+    <p className="text-sm">ადრე შენახული შეფასებები. თითო კონტაქტზე ითვლება თანხმობით შენახული ბოლო შეფასება. პრობლემებისა და მიზნების არჩევისას რამდენიმე პასუხის მონიშვნა შეიძლება.</p>
     <div className="grid gap-4 xl:grid-cols-3">
       {charts.map(({heading,items},i)=><section key={heading} className={card}>
         <h2 className={title}>{heading}</h2>

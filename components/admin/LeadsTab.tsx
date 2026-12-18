@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type {Summary} from "@/lib/quizProfile";
-import { ProfileDetail, ProfilePlots } from "./QuizPlots";
+import { totalsId, type Totals } from "@/lib/quizTotals";
+import { AnswerPlots, ProfileDetail, ProfilePlots } from "./QuizPlots";
 import { supabase } from "@/lib/supabase";
 import { diagnoseLead, formatDiagnosis } from "@/lib/leadDiagnosis";
 import {
@@ -36,6 +37,18 @@ function diagnose(answers: Record<string, unknown> | null): string {
 }
 
 export default function LeadsTab() {
+  const [stats,setStats]=useState<Totals|null>(null);
+  const [statsError,setStatsError]=useState(false);
+  useEffect(()=>{
+    let active=true;
+    supabase.from("quiz_events").select("question_index,meta").eq("id",totalsId)
+      .eq("event_type","quiz_totals_v1").maybeSingle().then(({data,error})=>{
+        if(!active)return;
+        if(error)setStatsError(true);
+        else setStats({total:data?.question_index??0,counts:data?.meta??{age:[],concerns:[],goals:[]}});
+      });
+    return ()=>{active=false};
+  },[]);
   const [profiles,setProfiles]=useState<Record<string,Summary>>({});
   const [profileError,setProfileError]=useState(false);
   const [leads, setLeads] = useState<Lead[]>([]);
@@ -226,6 +239,8 @@ export default function LeadsTab() {
         <span>ნაჩვენები — {filtered.length}</span>
       </div>
 
+      {stats&&<AnswerPlots stats={stats}/>}
+      {statsError&&<p role="alert">სტატისტიკა ვერ ჩაიტვირთა.</p>}
       {profileError&&<p role="alert">ზოგი შეფასება ვერ ჩაიტვირთა.</p>}
       <ProfilePlots profiles={filtered.flatMap(l=>profiles[l.id]?.details?[{...profiles[l.id],contactKey:l.email?.trim().toLowerCase() || l.phone || l.id}]:[])}/>
       {/* Lead list */}
