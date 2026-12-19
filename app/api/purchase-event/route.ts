@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readQuiz } from "@/lib/quizAccess";
 import { receipt, receiptCookie } from "@/lib/purchaseReceipt";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
+import { purchaseId } from "@/lib/metaPurchase";
 
 export const dynamic = "force-dynamic";
 export async function GET(req: NextRequest) {
@@ -23,10 +24,10 @@ export async function GET(req: NextRequest) {
   if (data?.status !== "completed" || !data.bog_order_id || detail?.code !== "100" ||
       data.currency !== "GEL" || detail.paidCurrency !== "GEL" ||
       !Number.isFinite(value) || value <= 0) return empty(204);
-  const eventID = createHash("sha256").update("Purchase:" + id).digest("hex");
-  if (data.program_id === "nano-collagen" || data.program_id === "nano-collagen-3m") {
+  const eventID = purchaseId(id,data.program_id);
+  if (eventID === id) {
     // Retain the original browser key so previously counted receipts stay counted.
-    return NextResponse.json({ eventID: id, storageKey: eventID, value, currency: "GEL" }, { headers });
+    return NextResponse.json({ eventID, storageKey: createHash("sha256").update("Purchase:" + id).digest("hex"), value, currency: "GEL" }, { headers });
   }
   return NextResponse.json({ eventID, value, currency: "GEL" }, { headers });
 }

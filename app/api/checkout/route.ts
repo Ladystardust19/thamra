@@ -114,6 +114,11 @@ export async function POST(req: NextRequest) {
 
     // Record the intended order BEFORE redirecting, so the callback can match it.
     const ticket = quiz ? sealQuiz(externalOrderId, payload.answers!) : null;
+    const cookie = (key:string) => {
+      const v = req.cookies.get(key)?.value;
+      return v && /^fb\.\d+\.\d{10,13}\.[\w.-]{1,400}$/.test(v) ? v : undefined;
+    };
+    const metaBrowser = {fbp:cookie("_fbp"), fbc:cookie("_fbc")};
     const { error: insertErr } = await admin.from("orders").insert({
       external_order_id: externalOrderId,
       program_id: product.id,
@@ -127,7 +132,7 @@ export async function POST(req: NextRequest) {
       city: city || null,
       address: address || null,
       session_id: sessionId,
-      ...(attribution ? { payment_detail: { attribution } } : {}),
+      ...(attribution || metaBrowser.fbp || metaBrowser.fbc ? { payment_detail: { attribution,metaBrowser } } : {}),
     });
     if (insertErr) {
       console.error("checkout: order insert failed:", insertErr);

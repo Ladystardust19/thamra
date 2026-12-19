@@ -14,6 +14,35 @@ import {
   fmtGel,
 } from "@/lib/adminData";
 import { formatSlot } from "@/lib/consultation";
+import {supabase} from "@/lib/supabase";
+
+type Delivery = {state:string;received?:number;value?:number;trace?:string;code?:number;http?:number};
+function MetaStatus({order}:{order:Order}) {
+  const [result,setResult]=useState(order.payment_detail?.metaPurchase as Delivery|undefined);
+  const [busy,setBusy]=useState(false);
+  async function submit(){
+    setBusy(true);
+    try {
+      const {data:{session}}=await supabase.auth.getSession();
+      const res=await fetch("/api/admin/purchase",{method:"POST",
+        headers:{Authorization:"Bearer "+session?.access_token,"Content-Type":"application/json"},
+        body:JSON.stringify(order.external_order_id)});
+      if(!res.ok) throw Error();
+      setResult(await res.json());
+    } catch {setResult({state:"unknown"});}
+    finally {setBusy(false);}
+  }
+  if(result?.state==="accepted") return <div className="text-emerald-800 break-all">
+    Meta Purchase ✓ მიღებულია · {result.value} GEL · events_received={result.received} · {result.trace}
+  </div>;
+  return <div className="text-oxblood">
+    Meta Purchase · {result?.state || "მიღება არ დასტურდება"} {result?.http} {result?.code}
+    {Date.now()-Date.parse(order.updated_at)<48*3600000 &&
+      <button type="button" className="ml-2 underline" disabled={busy} onClick={submit}>
+        {busy?"იგზავნება…":"Meta-ში გაგზავნა"}
+      </button>}
+  </div>;
+}
 
 const STATUSES = [
   { key: "completed", label: "გადახდილი", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
@@ -250,6 +279,7 @@ export default function OrdersTab({ range }: { range: DateRange }) {
                     <Field label="დადასტურების ელ.წერილი">
                       {o.confirmation_email_sent ? "გაგზავნილია" : "არა"}
                     </Field>
+                    {o.status==="completed" && <MetaStatus order={o}/>}
                     {bookingsByOrder[o.external_order_id] && (
                       <Field label="კონსულტაციის დრო">
                         {formatSlot(bookingsByOrder[o.external_order_id].slot_start)}

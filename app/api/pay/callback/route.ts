@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyBogSignature } from "@/lib/bog";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { sendOrderEmails } from "@/lib/email";
+import { sendPurchase } from "@/lib/metaPurchase";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -46,14 +47,23 @@ export async function POST(req: NextRequest) {
 
   // Reconcile the matching order row by external_order_id.
   if (externalOrderId) {
-    const status =
-      statusKey === "completed" && paymentCode === "100"
-        ? "completed"
-        : statusKey === "completed"
-        ? "completed"
-        : "failed";
+    if (statusKey === "processing" || statusKey === "created") return NextResponse.json({ok:true});
+    if (statusKey === "completed" && paymentCode !== "100") return NextResponse.json({ok:false},{status:400});
+    const status = statusKey === "completed" ? "completed" : "failed";
     try {
       const admin = getSupabaseAdmin();
+      const {data: prior,error: readError} = await admin.from("orders")
+        .select("payment_detail,bog_order_id,status").eq("external_order_id",externalOrderId).maybeSingle();
+      if (readError || !prior?.bog_order_id) return NextResponse.json({ok:false},{status:503});
+      if (prior.bog_order_id !== body.order_id) return NextResponse.json({ok:false},{status:400});
+      const track = async () => {
+        try { await sendPurchase(externalOrderId); }
+        catch { console.error("[Meta Purchase] persistence failed"); }
+      };
+      if (prior.status === "completed") {
+        if (status === "completed") await track();
+        return NextResponse.json({ok:true});
+      }
       let attribution = null;
       if (externalOrderId.startsWith("quiz-")) {
         const {data: expected, error: lookup} = await admin.from("orders")
@@ -72,17 +82,16 @@ export async function POST(req: NextRequest) {
         ? { ...body.payment_detail, paidAmount: body.purchase_units.transfer_amount,
             paidCurrency: body.purchase_units.currency_code ?? body.purchase_units.currency }
         : body.payment_detail ?? null;
-      const { error } = await admin
+      const { error, data: changed } = await admin
         .from("orders")
         .update({
           status,
           bog_order_id: body.order_id ?? null,
-          payment_detail: attribution ? { ...detail, attribution } : detail,
+          payment_detail: { ...detail, ...(attribution ? {attribution} : {}), metaBrowser:prior.payment_detail?.metaBrowser },
           updated_at: new Date().toISOString(),
         })
-        .eq("external_order_id", externalOrderId);
-      if (error && externalOrderId.startsWith("quiz-")) return NextResponse.json({ok:false},{status:503});
-      if (error) console.error("[BOG callback] order update failed:", error);
+        .eq("external_order_id", externalOrderId).eq("status",prior.status).select("id").maybeSingle();
+      if (error || !changed) return NextResponse.json({ok:false},{status:503});
 
       // Consultation slot: confirm it on success, free it on failure. No-op for
       // physical orders (they hold no booking).
@@ -117,7 +126,7 @@ export async function POST(req: NextRequest) {
           )
           .maybeSingle();
         if (claimErr) console.error("[BOG callback] email claim failed:", claimErr);
-        if (claimed) await sendOrderEmails({ ...claimed, slot_start: slotStart });
+        await Promise.all([track(), claimed ? sendOrderEmails({ ...claimed, slot_start: slotStart }) : null]);
       }
     } catch (e) {
       console.error("[BOG callback] order update threw:", e);
