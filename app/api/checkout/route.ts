@@ -76,7 +76,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({error:"existing quiz order"},{status:409});
     }
     const catalog = getProduct(clean(payload.planId));
-    const product = quiz ? quizOffer : catalog && priceForVisitor(catalog, payload.expectedPrice === catalog.price ? undefined : req.cookies.get(nanoCookie)?.value);
+    const product = quiz ? quizOffer : catalog && priceForVisitor(catalog, req.cookies.get(nanoCookie)?.value);
     if (product?.id === "nano-collagen" && payload.expectedPrice !== product.price) {
       return NextResponse.json({ error: "price_changed" }, { status: 409 });
     }

@@ -16,6 +16,6 @@ export default function CheckoutPage({
   searchParams: { plan?: string; offer?: string };
 }) {
   const initial = getProduct(searchParams.plan ?? "") ?? PRODUCTS[1];
-  const token = searchParams.offer === "1" ? cookies().get(nanoCookie)?.value : undefined;
+  const token = cookies().get(nanoCookie)?.value;
   return <CheckoutForm products={PRODUCTS.map(p => priceForVisitor(p, token))} initialPlanId={initial.id} />;
 }

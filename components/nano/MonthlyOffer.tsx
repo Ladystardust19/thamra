@@ -9,6 +9,30 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(false);
   const [discount, setDiscount] = useState(false);
+  const [expiresAt, setExpiresAt] = useState(0);
+  const [seconds, setSeconds] = useState(0);
+  const clock = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+
+  useEffect(() => {
+    if (!expiresAt) return;
+    function tick() {
+      const left = Math.max(0, Math.ceil((expiresAt - Date.now()) / 1000));
+      setSeconds(left);
+      if (!left) {
+        setDiscount(false);
+        setExpiresAt(0);
+        onUnlock(false);
+      }
+    }
+    tick();
+    const interval = window.setInterval(tick, 1000);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", tick);
+    };
+  }, [expiresAt, onUnlock]);
+
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -45,8 +69,14 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
         if (!res.ok) throw new Error();
         const data = await res.json();
         if (signal.aborted) return;
-        if (!claim) start = data.start;
-        if (claim && data.active) {
+        if (!claim && data.start) start = data.start;
+        if (data.active && data.expiresAt > Date.now()) {
+          setSeconds(Math.ceil((data.expiresAt - Date.now()) / 1000));
+          setExpiresAt(data.expiresAt);
+          if (!claim) {
+            ready = true;
+            setShown(true);
+          }
           setDiscount(true);
           onUnlock(true);
         }
@@ -57,7 +87,7 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
           if (claim) {
             ready = true;
             show();
-          } else {
+          } else if (!ready) {
             document.addEventListener("visibilitychange", update, { signal });
             update();
           }
@@ -90,6 +120,13 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
 
   return (
     <>
+    {discount && !open && (
+      <a href="/checkout?plan=nano-collagen&offer=1"
+        className="fixed bottom-[calc(88px+env(safe-area-inset-bottom))] left-3 z-40 rounded-2xl bg-oxblood px-4 py-2 text-cream shadow-lg lg:bottom-6">
+        <span className="block text-sm font-semibold">ერთი თვე · შეუკვეთე {NANO_OFFER_PRICE} ₾-ად</span>
+        <span className="text-xs tabular-nums">ფასდაკლების დასრულებამდე {clock}</span>
+      </a>
+    )}
     {shown && !open && (
       <button type="button" aria-label="ჩატის გახსნა" aria-haspopup="dialog"
         onClick={() => { setOpen(true); dialog.current?.showModal(); }}
@@ -112,6 +149,7 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
           <del className="text-muted">{NANO_REGULAR_PRICE} ₾</del>
           <strong className="font-display text-4xl">{NANO_OFFER_PRICE} ₾</strong>
         </p>
+        <p className="mb-2 text-sm tabular-nums">ფასდაკლების დასრულებამდე {clock}</p>
         <a href="/checkout?plan=nano-collagen&offer=1" className="block rounded-full bg-oxblood px-4 py-4 text-cream">
           შეუკვეთე {NANO_OFFER_PRICE} ₾-ად
         </a>

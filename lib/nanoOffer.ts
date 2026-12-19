@@ -2,7 +2,7 @@ import { createHmac } from "node:crypto";
 import { NANO_OFFER_PRICE, type Product } from "./products";
 
 export const nanoCookie = "thamra-nano-offer";
-export const lifetime = 3600;
+export const lifetime = 30 * 60;
 
 export function signOffer(stage: "start" | "active", time = Date.now()) {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.BOG_SECRET_KEY;
