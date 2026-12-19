@@ -295,7 +295,7 @@ function Hero({
 /* ==================== 4. PRODUCT COMPARISON ==================== */
 function Compare() {
   return (
-    <section id="nano-comparison" aria-labelledby="nano-comparison-title" className="border-y border-gold/60 bg-gradient-to-br from-[#f6e7e3] to-[#f1deda] px-4 py-20 sm:px-5 md:px-8 md:py-28">
+    <section id="nano-comparison" aria-labelledby="nano-comparison-title" className="px-4 py-20 sm:px-5 md:px-8 md:py-28">
       <div className="mx-auto max-w-5xl">
         <h2 id="nano-comparison-title" className="text-balance text-center font-display text-[2rem] leading-tight text-oxblood md:text-[2.75rem]">
           {COMPARE.title}
@@ -316,7 +316,7 @@ function Compare() {
                   <th
                     key={id}
                     scope="col"
-                    className={`break-words px-2 py-5 text-center font-body text-[13px] font-semibold leading-snug md:px-4 md:text-[15px] ${featured ? "bg-oxblood/15 text-oxblood-dark" : "bg-surface/65 text-ink"}`}
+                    className={`break-words px-2 py-5 text-center font-body text-[13px] font-semibold leading-snug md:px-4 md:text-[15px] ${featured ? "bg-oxblood-dark text-cream-soft" : "bg-surface/65 text-ink"}`}
                   >
                     {label}
                   </th>
@@ -412,7 +412,7 @@ function Ingredients() {
   const [titleStart, titleFocus, titleEnd] = INGREDIENTS.title;
 
   return (
-    <section aria-labelledby="active-ingredients-heading" className="relative border-t border-gold/60 bg-surface px-5 py-14 md:px-8 md:py-20">
+    <section aria-labelledby="active-ingredients-heading" className="relative border-t border-gold/60 bg-cream px-5 py-14 md:px-8 md:py-20">
       <div aria-hidden="true" className="absolute left-1/2 top-0 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-gold/60 bg-paper text-oxblood">
         <Sparkle size={18} strokeWidth={1.4} />
       </div>
@@ -502,7 +502,7 @@ function IngredientOrigins() {
   ];
 
   return (
-    <section id="nano-origin" aria-labelledby="nano-origin-title" className="scroll-mt-16 border-y border-gold/50 bg-paper px-5 py-16 md:px-8 md:py-24">
+    <section id="nano-origin" aria-labelledby="nano-origin-title" className="scroll-mt-16 bg-surface px-5 py-16 md:px-8 md:py-24">
       <div className="mx-auto max-w-6xl">
         <div className="grid items-center gap-7 lg:grid-cols-[5fr_6fr] lg:gap-12">
           <div>
@@ -569,9 +569,9 @@ const CURVE_BASELINE = 80; // y% where connectors end / month labels sit
 
 function Timeline() {
   return (
-    <section id="nano-timeline" aria-labelledby="nano-timeline-title" className="bg-gradient-to-br from-cream via-cream to-gold/25 px-5 py-20 md:px-8 md:py-28">
+    <section id="nano-timeline" aria-labelledby="nano-timeline-title" className="bg-cream px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-5xl">
-        <h2 id="nano-timeline-title" className="inline-block max-w-2xl rounded-[1.5rem] bg-paper/80 px-6 py-4 font-display text-[1.95rem] font-normal leading-[1.15] text-oxblood sm:text-[2.2rem] md:text-[2.75rem]">
+        <h2 id="nano-timeline-title" className="inline-block max-w-2xl rounded-[1.5rem] bg-surface/70 px-6 py-4 font-display text-[1.95rem] font-normal leading-[1.15] text-oxblood sm:text-[2.2rem] md:text-[2.75rem]">
           {TIMELINE.title}
         </h2>
 
@@ -617,7 +617,7 @@ function Timeline() {
               return (
                 <li
                   key={description}
-                  className={`min-w-0 break-words rounded-[1.25rem] bg-paper/80 p-3 md:p-4 lg:px-5 ${alignment}`}
+                  className={`min-w-0 break-words rounded-[1.25rem] bg-surface/65 p-3 md:p-4 lg:px-5 ${alignment}`}
                   style={{ marginBottom: `calc(var(--timeline-chart-height) * ${(100 - cardY) / 100})` }}
                 >
                   <h3 className="sr-only">{index + 1} თვე</h3>
@@ -657,7 +657,7 @@ function Ritual() {
     <section
       id="morning-ritual"
       aria-labelledby="morning-ritual-title"
-      className="scroll-mt-12 bg-cream-soft px-5 py-20 md:px-8 md:py-28"
+      className="scroll-mt-12 bg-surface px-5 py-20 md:px-8 md:py-28"
     >
       <div className="mx-auto max-w-5xl">
         <h2
@@ -711,7 +711,7 @@ function Experts() {
   const enlargedExpert = hoveredExpert ?? selectedExpert;
 
   return (
-    <section id="nano-experts" aria-labelledby="nano-experts-title" className="border-y border-gold/60 bg-gradient-to-br from-[#f3e7d3] to-[#efded6] px-5 py-20 md:px-8 md:py-28">
+    <section id="nano-experts" aria-labelledby="nano-experts-title" className="px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
         <h2 id="nano-experts-title" className="text-center font-display text-[2rem] leading-tight text-oxblood md:text-[2.65rem]">
           {EXPERTS.title}
