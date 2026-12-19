@@ -1,5 +1,25 @@
 import { createHash, randomUUID } from "node:crypto";
 import { getSupabaseAdmin } from "./supabaseAdmin";
+import { request } from "node:https";
+
+const endpoint = "https://graph.facebook.com/v25.0/1993962957923733/events";
+// Use a fresh IPv4 connection if the pooled request times out.
+function retryPost(body:string, token:string) {
+  return new Promise<Response>((resolve,reject)=>{
+    const req=request(endpoint,{method:"POST",family:4,agent:false,
+      signal:AbortSignal.timeout(15000),
+      headers:{"Content-Type":"application/json",Authorization:"Bearer "+token,
+        "Content-Length":Buffer.byteLength(body)}},res=>{
+      let data="";
+      res.setEncoding("utf8");
+      res.on("data",chunk=>{data+=chunk});
+      res.on("error",reject);
+      res.on("end",()=>resolve(new Response(data,{status:res.statusCode || 502})));
+    });
+    req.on("error",reject);
+    req.end(body);
+  });
+}
 
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 export function purchaseId(id: string, plan: string) {
@@ -34,7 +54,8 @@ export async function sendPurchase(id: string) {
   if (!won.data) return {state:"busy"};
 
   const result = {...claim, state:"failed", received:0, trace:"", code:0, http:0, value};
-  const token = process.env.META_CAPI_ACCESS_TOKEN;
+  const token = process.env.META_CAPI_ACCESS_TOKEN?.trim();
+  if (!token) console.error("[Meta Purchase] missing configuration");
   const event = {
     event_name:"Purchase", event_id:purchaseId(id,row.program_id), event_time:time,
     action_source:"website", event_source_url:"https://thamra.ge/pay/success",
@@ -47,9 +68,10 @@ export async function sendPurchase(id: string) {
   };
   if (token) for (let attempt=0; attempt<2; attempt++) {
     try {
-      const res = await fetch("https://graph.facebook.com/v25.0/1993962957923733/events", {
+      const body=JSON.stringify({data:[event]});
+      const res = attempt ? await retryPost(body,token) : await fetch(endpoint, {
         method:"POST", headers:{"Content-Type":"application/json", Authorization:"Bearer "+token},
-        body:JSON.stringify({data:[event]}), signal:AbortSignal.timeout(3500), cache:"no-store"
+        body, signal:AbortSignal.timeout(8500), cache:"no-store"
       });
       result.http = res.status;
       const json = await res.json();
@@ -58,7 +80,10 @@ export async function sendPurchase(id: string) {
       result.code = json.error?.code ?? 0;
       if (res.ok && result.received === 1) result.state="accepted";
       if (res.status < 500 && !json.error?.is_transient) break;
-    } catch { /* Retry with the identical event ID. */ }
+    } catch (err) {
+      const e=err as {name?:string;code?:string;cause?:{code?:string}};
+      console.warn("[Meta Purchase] transport",attempt,e.name,e.code,e.cause?.code);
+    }
   }
   console.info("[Meta Purchase]",hash(id).slice(0,12),result.state,result.http,result.received,result.code,result.trace);
   const saved = await update(result).eq(field,claim.key).select("id").maybeSingle();

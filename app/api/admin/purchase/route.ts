@@ -1,5 +1,6 @@
 import {getSupabaseAdmin} from "@/lib/supabaseAdmin";
 import {sendPurchase} from "@/lib/metaPurchase";
+export const maxDuration = 60;
 
 export async function POST(req:Request) {
   const token=req.headers.get("authorization")?.match(/^Bearer (.+)$/)?.[1];

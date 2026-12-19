@@ -6,6 +6,7 @@ import { sendOrderEmails } from "@/lib/email";
 import { sendPurchase } from "@/lib/metaPurchase";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 export const dynamic = "force-dynamic";
 
 // BOG posts payment status here (server-to-server). We MUST verify the
