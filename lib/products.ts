@@ -25,6 +25,8 @@ export interface Product {
 }
 
 export const NANO_REGULAR_PRICE = 129;
+export const NANO_OFFER_PRICE = 97;
+export const NANO_WAIT_MS = 15_000;
 
 export const PRODUCTS: Product[] = [
   {
@@ -40,7 +42,7 @@ export const PRODUCTS: Product[] = [
     id: "nano-collagen",
     name: "NANO COLLAGEN HAIR ACTIVE DA-1",
     duration: "ერთთვიანი პროგრამა",
-    price: 97,
+    price: NANO_REGULAR_PRICE,
     regularPrice: NANO_REGULAR_PRICE,
     productPage: "/product/nano-collagen",
     features: [],

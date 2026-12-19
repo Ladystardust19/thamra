@@ -103,20 +103,25 @@ function Conversation({ room, staff = false }: { room: string; staff?: boolean }
   );
 }
 
+function visitorRoom() {
+  const key = "thamra.nano.chat";
+  const secret = Array.from(crypto.getRandomValues(new Uint8Array(32)), n => n.toString(16).padStart(2, "0")).join("");
+  try {
+    const saved = sessionStorage.getItem(key);
+    const next = saved && /^[a-f0-9]{64}$/.test(saved) ? saved : secret;
+    sessionStorage.setItem(key, next);
+    return next;
+  } catch { return secret; }
+}
+
+export function VisitorChat() {
+  const [room] = useState(visitorRoom);
+  return <Conversation room={room} />;
+}
+
 export default function ProductChat() {
   const [open, setOpen] = useState(false);
-  const [room, setRoom] = useState("");
   function toggle() {
-    if (!room) {
-      const key = "thamra.nano.chat";
-      const secret = Array.from(crypto.getRandomValues(new Uint8Array(32)), n => n.toString(16).padStart(2, "0")).join("");
-      try {
-        const saved = sessionStorage.getItem(key);
-        const next = saved && /^[a-f0-9]{64}$/.test(saved) ? saved : secret;
-        sessionStorage.setItem(key, next);
-        setRoom(next);
-      } catch { setRoom(secret); }
-    }
     setOpen(!open);
   }
   return (
@@ -130,7 +135,7 @@ export default function ProductChat() {
         <ChevronDown className={`shrink-0 text-oxblood transition-transform ${open ? "rotate-180" : ""}`} size={19} />
       </button>
       <div id="nano-chat-panel" hidden={!open} className="mt-5">
-        {open && <Conversation room={room} />}
+        {open && <VisitorChat />}
       </div>
     </div>
   );

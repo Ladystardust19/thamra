@@ -4,6 +4,7 @@ import { getBogToken, createBogOrder } from "@/lib/bog";
 import { quizOffer, readQuiz, quizOrder, quizCookie, cookieOptions, sealQuiz, validAnswers } from "@/lib/quizAccess";
 import { receipt, receiptCookie } from "@/lib/purchaseReceipt";
 import { randomUUID } from "node:crypto";
+import { nanoCookie, priceForVisitor } from "@/lib/nanoOffer";
 import { getProduct } from "@/lib/products";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { isValidTemplateSlot } from "@/lib/consultation";
@@ -56,6 +57,7 @@ export async function POST(req: NextRequest) {
 
     const payload = (await req.json().catch(() => ({}))) as {
       planId?: string;
+      expectedPrice?: number;
       answers?: number[][];
       sessionId?: string;
       attribution?: unknown;
@@ -73,7 +75,11 @@ export async function POST(req: NextRequest) {
     if (prior?.status === "completed") {
       return NextResponse.json({error:"existing quiz order"},{status:409});
     }
-    const product = quiz ? quizOffer : getProduct(clean(payload.planId));
+    const catalog = getProduct(clean(payload.planId));
+    const product = quiz ? quizOffer : catalog && priceForVisitor(catalog, payload.expectedPrice === catalog.price ? undefined : req.cookies.get(nanoCookie)?.value);
+    if (product?.id === "nano-collagen" && payload.expectedPrice !== product.price) {
+      return NextResponse.json({ error: "price_changed" }, { status: 409 });
+    }
     if (!product) {
       return NextResponse.json({ error: "invalid plan" }, { status: 400 });
     }

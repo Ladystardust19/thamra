@@ -48,6 +48,7 @@ export default function CheckoutForm({
   const [error, setError] = useState("");
 
   const product = products.find((p) => p.id === planId) ?? products[0];
+  const backToNano = products.find(p => p.id === initialPlanId)?.productPage === "/product/nano-collagen";
   const isService = !!product.service;
   const needsAddress = !isService && !product.addressOnFile;
   // Hidden products (reached via a direct product-page link) show a fixed title
@@ -72,6 +73,7 @@ export default function CheckoutForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           planId,
+          expectedPrice: product.price,
           // Link this order to the originating quiz lead (empty when the buyer
           // didn't come through the quiz in this tab).
           sessionId: peekSessionId(),
@@ -83,8 +85,9 @@ export default function CheckoutForm({
         window.location.href = data.redirect;
         return;
       }
-      setError(
-        "გადახდის დაწყება ვერ მოხერხდა. გთხოვ სცადე თავიდან ან დაგვიკავშირდი."
+      setError(data.error === "price_changed"
+        ? "ფასი შეიცვალა. განაახლე გვერდი და გადაამოწმე თანხა გადახდამდე."
+        : "გადახდის დაწყება ვერ მოხერხდა. გთხოვ სცადე თავიდან ან დაგვიკავშირდი."
       );
       console.error("checkout error:", data);
     } catch (err) {
@@ -98,7 +101,7 @@ export default function CheckoutForm({
     <main style={{ background: "#F2EBE3", minHeight: "100vh", padding: "112px 24px 96px" }}>
       <div style={{ maxWidth: 880, margin: "0 auto" }}>
         <Link
-          href="/programs"
+          href={backToNano ? "/product/nano-collagen" : "/programs"}
           style={{
             fontFamily: FB,
             fontSize: 13,
@@ -110,7 +113,7 @@ export default function CheckoutForm({
             marginBottom: 36,
           }}
         >
-          ← პროგრამები
+          ← {backToNano ? "უკან დაბრუნება" : "პროგრამები"}
         </Link>
 
         <h1

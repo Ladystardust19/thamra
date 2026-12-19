@@ -1,8 +1,9 @@
 "use client";
 
 import { ArrowUp, Check, ChevronDown, Clock3, Factory, FlaskConical, Leaf, Maximize2, Minimize2, Sparkle, X } from "lucide-react";
-import { getProduct } from "@/lib/products";
-import { useId, useState } from "react";
+import MonthlyOffer from "./MonthlyOffer";
+import { getProduct, NANO_OFFER_PRICE } from "@/lib/products";
+import { useEffect, useId, useRef, useState } from "react";
 import morningHero from "@/public/nano-collagen/hero-morning-da1.webp";
 import ProductGallery from "@/components/ProductGallery";
 import ProductChat from "./ProductChat";
@@ -38,14 +39,17 @@ import {
 
 type Prices = Record<string, number | null>;
 
-export default function NanoLanding({ prices }: { prices: Prices }) {
+export default function NanoLanding({ prices: basePrices }: { prices: Prices }) {
+  const [active, setActive] = useState(false);
+  const prices = active ? { ...basePrices, [BUNDLES[0].id]: NANO_OFFER_PRICE } : basePrices;
   // Default to the "most popular" 3-month bundle — standard high-intent default.
   const [selected, setSelected] = useState(BUNDLES[1].id);
   const selectedPrice = prices[selected] ?? null;
-  const checkoutHref = `/checkout?plan=${selected}`;
+  const checkoutHref = `/checkout?plan=${selected}${active && selected === BUNDLES[0].id ? "&offer=1" : ""}`;
 
   return (
     <>
+      <MonthlyOffer onUnlock={setActive} />
       <main className="bg-cream pb-[calc(76px+env(safe-area-inset-bottom,0px))] lg:pb-0">
         <Hero
           prices={prices}
@@ -86,12 +90,12 @@ export default function NanoLanding({ prices }: { prices: Prices }) {
               </div>
             )}
           </div>
-          <Link
+          <a
             href={checkoutHref}
             className="shrink-0 rounded-full bg-oxblood px-6 py-3.5 font-body text-[15px] text-cream-soft transition-colors hover:bg-oxblood-dark"
           >
             {STICKY_CTA}
-          </Link>
+          </a>
         </div>
       </div>
     </>
@@ -115,7 +119,7 @@ function Hero({
 
 
   return (
-    <section className="px-5 pt-24 md:px-8 lg:pt-32">
+    <section className="px-5 pb-12 pt-24 md:px-8 lg:pb-16 lg:pt-32">
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
         {/* Packaging */}
         <div className="mx-auto w-full min-w-0 max-w-md">
@@ -267,12 +271,12 @@ function Hero({
             )}
           </div>
 
-          <Link
+          <a
             href={checkoutHref}
             className="mt-5 flex w-full items-center justify-center rounded-full bg-oxblood px-6 py-4 font-body text-[16px] tracking-wide text-cream-soft transition-colors hover:bg-oxblood-dark sm:w-auto sm:px-12"
           >
             {HERO.cta}
-          </Link>
+          </a>
           <p className="mt-4 flex max-w-md items-start gap-2.5 font-body text-[13px] font-light leading-relaxed text-muted">
             <Clock3 aria-hidden size={15} strokeWidth={1.4} className="mt-0.5 shrink-0 text-gold-ink" />
             <span>
@@ -291,7 +295,7 @@ function Hero({
 /* ==================== 4. PRODUCT COMPARISON ==================== */
 function Compare() {
   return (
-    <section id="nano-comparison" aria-labelledby="nano-comparison-title" className="px-4 py-20 sm:px-5 md:px-8 md:py-28">
+    <section id="nano-comparison" aria-labelledby="nano-comparison-title" className="border-y border-gold/60 bg-gradient-to-br from-[#f6e7e3] to-[#f1deda] px-4 py-20 sm:px-5 md:px-8 md:py-28">
       <div className="mx-auto max-w-5xl">
         <h2 id="nano-comparison-title" className="text-balance text-center font-display text-[2rem] leading-tight text-oxblood md:text-[2.75rem]">
           {COMPARE.title}
@@ -312,7 +316,7 @@ function Compare() {
                   <th
                     key={id}
                     scope="col"
-                    className={`break-words px-2 py-5 text-center font-body text-[13px] font-semibold leading-snug md:px-4 md:text-[15px] ${featured ? "bg-oxblood-dark text-cream-soft" : "bg-surface/65 text-ink"}`}
+                    className={`break-words px-2 py-5 text-center font-body text-[13px] font-semibold leading-snug md:px-4 md:text-[15px] ${featured ? "bg-oxblood/15 text-oxblood-dark" : "bg-surface/65 text-ink"}`}
                   >
                     {label}
                   </th>
@@ -381,11 +385,34 @@ function ComparisonMark({ included, featured }: { included: boolean | "ზოგ
 }
 
 /* ==================== 2. ACTIVE INGREDIENTS ==================== */
+function IngredientOrbit() {
+  const orbit = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = orbit.current;
+    if (!el || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      el.style.animationPlayState = entry.isIntersecting ? "running" : "paused";
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <span ref={orbit} className="absolute inset-0 rounded-full border border-gold/40 motion-safe:animate-spin"
+      style={{ animationDuration: "24s", animationPlayState: "paused" }}>
+      <span className="absolute inset-[8%] rounded-full border border-dashed border-gold/50" />
+      <span className="absolute left-1/2 top-0 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold" />
+      <span className="absolute bottom-0 left-1/2 size-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-gold" />
+      <span className="absolute right-[8%] top-1/2 size-1.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-gold" />
+    </span>
+  );
+}
+
 function Ingredients() {
   const [titleStart, titleFocus, titleEnd] = INGREDIENTS.title;
 
   return (
-    <section aria-labelledby="active-ingredients-heading" className="relative border-t border-gold/60 bg-cream px-5 py-14 md:px-8 md:py-20">
+    <section aria-labelledby="active-ingredients-heading" className="relative border-t border-gold/60 bg-surface px-5 py-14 md:px-8 md:py-20">
       <div aria-hidden="true" className="absolute left-1/2 top-0 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-gold/60 bg-paper text-oxblood">
         <Sparkle size={18} strokeWidth={1.4} />
       </div>
@@ -407,10 +434,7 @@ function Ingredients() {
 
           <div aria-hidden className="relative isolate mx-auto grid aspect-square w-full max-w-[10rem] place-items-center sm:max-w-[16rem] lg:max-w-[17rem]">
             <span className="absolute inset-0 -z-10 rounded-full bg-gold/15 blur-3xl" />
-            <span className="absolute inset-0 rounded-full border border-gold/25" />
-            <span className="absolute inset-[8%] rounded-full border border-dashed border-gold/35" />
-            <span className="absolute right-[14%] top-[14%] h-1.5 w-1.5 rounded-full bg-gold" />
-            <span className="absolute bottom-[14%] left-[14%] h-1.5 w-1.5 rounded-full bg-gold" />
+            <IngredientOrbit />
             <Image
               src={INGREDIENTS.overview}
               alt=""
@@ -478,7 +502,7 @@ function IngredientOrigins() {
   ];
 
   return (
-    <section id="nano-origin" aria-labelledby="nano-origin-title" className="scroll-mt-16 bg-surface px-5 py-16 md:px-8 md:py-24">
+    <section id="nano-origin" aria-labelledby="nano-origin-title" className="scroll-mt-16 border-y border-gold/50 bg-paper px-5 py-16 md:px-8 md:py-24">
       <div className="mx-auto max-w-6xl">
         <div className="grid items-center gap-7 lg:grid-cols-[5fr_6fr] lg:gap-12">
           <div>
@@ -545,9 +569,9 @@ const CURVE_BASELINE = 80; // y% where connectors end / month labels sit
 
 function Timeline() {
   return (
-    <section id="nano-timeline" aria-labelledby="nano-timeline-title" className="bg-cream px-5 py-20 md:px-8 md:py-28">
+    <section id="nano-timeline" aria-labelledby="nano-timeline-title" className="bg-gradient-to-br from-cream via-cream to-gold/25 px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-5xl">
-        <h2 id="nano-timeline-title" className="inline-block max-w-2xl rounded-[1.5rem] bg-surface/70 px-6 py-4 font-display text-[1.95rem] font-normal leading-[1.15] text-oxblood sm:text-[2.2rem] md:text-[2.75rem]">
+        <h2 id="nano-timeline-title" className="inline-block max-w-2xl rounded-[1.5rem] bg-paper/80 px-6 py-4 font-display text-[1.95rem] font-normal leading-[1.15] text-oxblood sm:text-[2.2rem] md:text-[2.75rem]">
           {TIMELINE.title}
         </h2>
 
@@ -593,7 +617,7 @@ function Timeline() {
               return (
                 <li
                   key={description}
-                  className={`min-w-0 break-words rounded-[1.25rem] bg-surface/65 p-3 md:p-4 lg:px-5 ${alignment}`}
+                  className={`min-w-0 break-words rounded-[1.25rem] bg-paper/80 p-3 md:p-4 lg:px-5 ${alignment}`}
                   style={{ marginBottom: `calc(var(--timeline-chart-height) * ${(100 - cardY) / 100})` }}
                 >
                   <h3 className="sr-only">{index + 1} თვე</h3>
@@ -633,7 +657,7 @@ function Ritual() {
     <section
       id="morning-ritual"
       aria-labelledby="morning-ritual-title"
-      className="scroll-mt-12 bg-surface px-5 py-20 md:px-8 md:py-28"
+      className="scroll-mt-12 bg-cream-soft px-5 py-20 md:px-8 md:py-28"
     >
       <div className="mx-auto max-w-5xl">
         <h2
@@ -687,7 +711,7 @@ function Experts() {
   const enlargedExpert = hoveredExpert ?? selectedExpert;
 
   return (
-    <section id="nano-experts" aria-labelledby="nano-experts-title" className="px-5 py-20 md:px-8 md:py-28">
+    <section id="nano-experts" aria-labelledby="nano-experts-title" className="border-y border-gold/60 bg-gradient-to-br from-[#f3e7d3] to-[#efded6] px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
         <h2 id="nano-experts-title" className="text-center font-display text-[2rem] leading-tight text-oxblood md:text-[2.65rem]">
           {EXPERTS.title}
@@ -717,11 +741,16 @@ function Experts() {
                 <div className="relative aspect-[5/3] overflow-hidden rounded-2xl bg-surface lg:aspect-[5/4]">
                   <Image
                     src={expert.image}
+                    unoptimized={expert.lossless}
                     alt=""
                     fill
                     sizes="(min-width: 1216px) 243px, (min-width: 1024px) calc(25vw - 61px), (min-width: 768px) calc(50vw - 72px), (min-width: 640px) calc(50vw - 60px), calc(100vw - 70px)"
                     className="object-cover"
-                    style={{ objectPosition: expert.imagePosition }}
+                    style={{
+                      objectPosition: expert.imagePosition,
+                      transform: expert.imageScale ? "scale(" + expert.imageScale + ")" : undefined,
+                      transformOrigin: "50% 35%",
+                    }}
                   />
                 </div>
                 <button
@@ -752,19 +781,18 @@ function ExpertQuote({ expert }: { expert: (typeof EXPERTS.items)[number] }) {
   const id = useId();
   const { beforeProduct, afterProduct } = expert.quote;
   const product = <strong className="font-semibold text-oxblood-dark">{expert.quote.productName ?? EXPERTS.productName}</strong>;
-  const startsWithSentence = beforeProduct.trimEnd().endsWith(".");
-  const split = afterProduct.search(/[.:]\s/) + 1;
 
   return (
     <div className="mx-1 mt-3 border-t border-hairline pt-4 font-body">
       <blockquote className="text-[15px] leading-relaxed text-read">
         „{beforeProduct}
-        {!startsWithSentence && <>{product}{afterProduct.slice(0, split)}</>}
         <span id={id} aria-hidden={!open}
           className={`grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-300 ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
           <span className="min-h-0 overflow-hidden">
-            <span className="block pt-2">
-              {startsWithSentence ? <>{expert.quote.intro}{product}{afterProduct}</> : afterProduct.slice(split)}“
+            <span className="block whitespace-pre-line pt-2">
+              {product}{afterProduct.split("**").map((part, index) =>
+                index % 2 ? <strong key={index} className="font-semibold text-oxblood-dark">{part}</strong> : part
+              )}“
             </span>
           </span>
         </span>
@@ -858,12 +886,12 @@ function FinalCta({ href }: { href: string }) {
           <p className="mx-auto mt-4 max-w-md font-body text-[15px] leading-relaxed text-read md:text-[16px] lg:mx-0">
             {FINAL_CTA.subhead}
           </p>
-          <Link
+          <a
             href={href}
             className="mt-7 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-oxblood px-4 py-3.5 font-body text-[15px] text-cream-soft transition-colors hover:bg-oxblood-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oxblood sm:w-auto sm:px-9"
           >
             {FINAL_CTA.cta}
-          </Link>
+          </a>
         </div>
       </div>
     </section>

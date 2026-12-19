@@ -1,3 +1,5 @@
+import { POST as offer } from "../app/api/nano-offer/route";
+import { nanoCookie } from "./nanoOffer";
 import { GET as purchase } from "../app/api/purchase-event/route";
 import {receipt, receiptCookie} from "./purchaseReceipt";
 import {it,expect,vi} from "vitest";
@@ -118,3 +120,45 @@ it.each([["nano-collagen", 97], ["nano-collagen-3m", 258]] as const)(
     }
   }
 );
+
+it("only charges the monthly offer after 15 seconds on the Nano page", async () => {
+  vi.useFakeTimers();
+  vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "test-only");
+  try {
+    const origin = "https://thamra.ge";
+    let cookie = "";
+    const request = (path: string, body = {}, page = "/product/nano-collagen") =>
+      new NextRequest(origin + path, {method:"POST", body:typeof body === "string" ? body : JSON.stringify(body),
+        headers:{cookie, origin, host:"thamra.ge", referer:origin + page}});
+    const buy = (expectedPrice: number, planId = "nano-collagen") => checkout(request("/api/checkout", {
+      planId, expectedPrice, customer:{name:"Test",phone:"555111111",city:"Test",address:"Test"}
+    }));
+    const start = "/api/nano-offer";
+    const claim = start + "?claim";
+    expect((await offer(request(start, {}, "/quiz"))).status).toBe(403);
+    expect((await offer(request(claim))).status).toBe(403);
+    expect((await buy(97)).status).toBe(409);
+    expect((await buy(129)).status).toBe(200);
+    expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({amount:129}));
+    const visit = (await (await offer(request(start))).json()).start;
+    vi.advanceTimersByTime(14999);
+    expect((await offer(request(claim, visit))).status).toBe(403);
+    vi.advanceTimersByTime(1);
+    expect((await buy(97)).status).toBe(409);
+    cookie = nanoCookie + "=" + (await offer(request(claim, visit))).cookies.get(nanoCookie)!.value;
+    expect((await buy(97)).status).toBe(200);
+    expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({amount:97}));
+    expect((await buy(258,"nano-collagen-3m")).status).toBe(200);
+    expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({amount:258}));
+    const nextVisit = await (await offer(request(start))).json();
+    expect(nextVisit.active).toBeFalsy();
+    expect((await offer(request(claim, nextVisit.start))).status).toBe(403);
+    expect((await buy(129)).status).toBe(200);
+    expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({amount:129}));
+    vi.advanceTimersByTime(3600000);
+    expect((await buy(97)).status).toBe(409);
+  } finally {
+    vi.useRealTimers();
+    vi.unstubAllEnvs();
+  }
+});

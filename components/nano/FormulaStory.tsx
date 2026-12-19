@@ -2,6 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 
+function loadStory(video: HTMLVideoElement) {
+  if (video.hasAttribute("src")) return;
+  video.preload = "auto";
+  video.src = "/nano-collagen/follicle-720.mp4";
+}
+
 function StoryVideo() {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -9,21 +15,40 @@ function StoryVideo() {
 
   useEffect(() => {
     const video = ref.current;
-    if (!video || !window.IntersectionObserver) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let visible = false;
-    function sync() {
-      if (!visible || document.hidden) video!.pause();
-      else if (!pausedByUser.current && !reduced.matches) void video!.play().catch(() => {});
+    if (!video) return;
+    if (!window.IntersectionObserver) {
+      video.poster = "/nano-collagen/follicle-cover.webp";
+      return;
     }
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let nearby = false;
+    let visible = false;
+
+    const sync = () => {
+      if (document.hidden || !visible) video.pause();
+      if (document.hidden || (!nearby && !visible)) return;
+      if (!video.hasAttribute("poster")) video.poster = "/nano-collagen/follicle-cover.webp";
+      if (reduced.matches || pausedByUser.current) return;
+      // Don't compete with the initial page assets for speculative buffering.
+      if (visible || document.readyState === "complete") loadStory(video);
+      if (visible && video.paused) void video.play().catch(() => {});
+    };
+    const approach = new IntersectionObserver(([entry]) => {
+      nearby = entry.isIntersecting;
+      sync();
+    }, { rootMargin: "600px 0px" });
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.intersectionRatio >= 0.1;
       sync();
     }, { threshold: 0.1 });
+    approach.observe(video);
     observer.observe(video);
+    window.addEventListener("load", sync);
     document.addEventListener("visibilitychange", sync);
     return () => {
+      approach.disconnect();
       observer.disconnect();
+      window.removeEventListener("load", sync);
       document.removeEventListener("visibilitychange", sync);
       video.pause();
     };
@@ -32,6 +57,7 @@ function StoryVideo() {
   function toggle() {
     const video = ref.current;
     if (!video) return;
+    loadStory(video);
     pausedByUser.current = !video.paused;
     if (video.paused) void video.play().catch(() => {});
     else video.pause();
@@ -41,8 +67,6 @@ function StoryVideo() {
     <div className="relative mt-7 aspect-video overflow-hidden rounded-[1.5rem] bg-burgundy">
       <video
         ref={ref}
-        src="/nano-collagen/story.mp4"
-        poster="/nano-collagen/story-poster.webp"
         aria-label="Nano-Collagen Hair Active Da-1-ის ინგრედიენტები და თმის ფოლიკულები"
         className="h-full w-full"
         muted
