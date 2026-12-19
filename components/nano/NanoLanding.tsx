@@ -403,9 +403,11 @@ function IngredientOrbit() {
     <span ref={orbit} className="absolute inset-0 rounded-full border border-gold/40 motion-safe:animate-spin"
       style={{ animationDuration: "24s", animationPlayState: "paused" }}>
       <span className="absolute inset-[8%] rounded-full border border-dashed border-gold/50" />
-      <span className="absolute left-1/2 top-0 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold" />
-      <span className="absolute bottom-0 left-1/2 size-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-gold" />
-      <span className="absolute right-[8%] top-1/2 size-1.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-gold" />
+      {Array.from({ length: 9 }, (_, i) => (
+        <span key={i} className="absolute inset-0" style={{ transform: `rotate(${i * 40}deg)` }}>
+          <span className={`absolute left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold ${i % 3 === 1 ? "top-[8%] size-1.5" : "top-0 size-2"}`} />
+        </span>
+      ))}
     </span>
   );
 }
