@@ -7,7 +7,7 @@ import { useRef, useState, type KeyboardEvent, type TouchEvent, type UIEvent } f
 const ARROW_CLASS = "absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-hairline bg-paper/95 text-oxblood-dark shadow-sm transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oxblood disabled:opacity-50 motion-reduce:transition-none";
 
 export default function ProductGallery({ photos, sizes, square = false }: {
-  photos: readonly { src: string; alt: string; unoptimized?: boolean; deferred?: boolean }[];
+  photos: readonly { src: string; alt: string; unoptimized?: boolean; deferred?: boolean; afterHero?: boolean; blurDataURL?: string }[];
   sizes: string;
   square?: boolean;
 }) {
@@ -15,6 +15,7 @@ export default function ProductGallery({ photos, sizes, square = false }: {
   const touchStart = useRef(0);
   const [active, setActive] = useState(0);
 
+  const [heroReady, setHeroReady] = useState(false);
   const [browsing, setBrowsing] = useState(false);
 
   function showPhoto(index: number) {
@@ -67,12 +68,17 @@ export default function ProductGallery({ photos, sizes, square = false }: {
             aria-hidden={index !== active}
             className={`relative w-full shrink-0 snap-start snap-always bg-surface ${square ? "aspect-square" : "aspect-[1122/1402]"}`}
           >
-            {(!photo.deferred || browsing || index === 0) && (
+            {(index === 0 || browsing || (!photo.deferred && (!photo.afterHero || heroReady))) && (
               <Image
                 src={photo.src}
                 alt={photo.alt}
                 fill
                 priority={index === 0}
+                fetchPriority={index === 0 ? "high" : photo.afterHero && !browsing ? "low" : undefined}
+                placeholder={photo.blurDataURL ? "blur" : "empty"}
+                blurDataURL={photo.blurDataURL}
+                onLoad={index === 0 && photos.some(p => p.afterHero) ? () => setHeroReady(true) : undefined}
+                onError={index === 0 ? () => setHeroReady(true) : undefined}
                 loading={photo.deferred ? "eager" : undefined}
                 unoptimized={photo.unoptimized}
                 quality={index === 0 ? undefined : 94}
