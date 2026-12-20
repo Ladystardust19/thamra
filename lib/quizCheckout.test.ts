@@ -16,6 +16,7 @@ vi.mock("./email",()=>({sendOrderEmails:vi.fn()}));
 type Row=Record<string,unknown>;
 const db:Record<string,Row[]>={orders:[],consultation_bookings:[]};
 vi.mock("./supabaseAdmin",()=>({getSupabaseAdmin:()=>({
+  storage: { from: () => ({ upload: async () => ({ error: null }) }) },
   from(table:string){
     let rows=db[table],update:Row={};
     function run(){return rows.map(r=>Object.assign(r,update))}
@@ -121,7 +122,7 @@ it.each([["nano-collagen", 97], ["nano-collagen-3m", 258]] as const)(
   }
 );
 
-it("only charges the monthly offer after 15 seconds on the Nano page", async () => {
+it("only charges the monthly offer after 30 seconds and contact submission on the Nano page", async () => {
   vi.useFakeTimers();
   vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "test-only");
   try {
@@ -141,21 +142,21 @@ it("only charges the monthly offer after 15 seconds on the Nano page", async () 
     expect((await buy(129)).status).toBe(200);
     expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({amount:129}));
     const visit = (await (await offer(request(start))).json()).start;
-    vi.advanceTimersByTime(14999);
-    expect((await offer(request(claim, visit))).status).toBe(403);
+    const contact = { start: visit, name: "Test", phone: "555111111" };
+    vi.advanceTimersByTime(29999);
+    expect((await offer(request(claim, contact))).status).toBe(403);
     vi.advanceTimersByTime(1);
     expect((await buy(97)).status).toBe(409);
-    cookie = nanoCookie + "=" + (await offer(request(claim, visit))).cookies.get(nanoCookie)!.value;
+    expect((await offer(request(claim, { ...contact, phone: "" }))).status).toBe(400);
+    cookie = nanoCookie + "=" + (await offer(request(claim, contact))).cookies.get(nanoCookie)!.value;
     expect((await buy(97)).status).toBe(200);
     expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({amount:97}));
     expect((await buy(258,"nano-collagen-3m")).status).toBe(200);
     expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({amount:258}));
     const nextVisit = await (await offer(request(start))).json();
-    expect(nextVisit.active).toBeFalsy();
-    expect((await offer(request(claim, nextVisit.start))).status).toBe(403);
-    expect((await buy(129)).status).toBe(200);
-    expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({amount:129}));
-    vi.advanceTimersByTime(3600000);
+    expect(nextVisit.active).toBe(true);
+    expect((await buy(129)).status).toBe(409);
+    vi.advanceTimersByTime(1800000);
     expect((await buy(97)).status).toBe(409);
   } finally {
     vi.useRealTimers();

@@ -23,7 +23,6 @@ import {
   EXPERTS,
   FAQ,
   FINAL_CTA,
-  STICKY_CTA,
 
 } from "@/lib/nanoCollagen";
 
@@ -44,13 +43,13 @@ export default function NanoLanding({ prices: basePrices }: { prices: Prices }) 
   const prices = active ? { ...basePrices, [BUNDLES[0].id]: NANO_OFFER_PRICE } : basePrices;
   // Default to the "most popular" 3-month bundle — standard high-intent default.
   const [selected, setSelected] = useState(BUNDLES[1].id);
-  const selectedPrice = prices[selected] ?? null;
+
   const checkoutHref = `/checkout?plan=${selected}${active && selected === BUNDLES[0].id ? "&offer=1" : ""}`;
 
   return (
     <>
       <MonthlyOffer onUnlock={setActive} />
-      <main className="bg-cream pb-[calc(76px+env(safe-area-inset-bottom,0px))] lg:pb-0">
+      <main className="bg-cream">
         <Hero
           prices={prices}
           selected={selected}
@@ -73,31 +72,6 @@ export default function NanoLanding({ prices: basePrices }: { prices: Prices }) 
         </div>
         <FinalCta href={checkoutHref} />
       </main>
-
-      {/* ---- Mobile sticky purchase bar (hidden on desktop) ---- */}
-      <div
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-paper/95 backdrop-blur lg:hidden"
-        style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
-      >
-        <div className="mx-auto flex h-[76px] max-w-2xl items-center gap-3 px-4">
-          <div className="min-w-0 flex-1">
-            <div className="truncate font-body text-[12px] uppercase tracking-[0.14em] text-muted">
-              NANO COLLAGEN
-            </div>
-            {selectedPrice !== null && (
-              <div className="font-display text-[1.5rem] leading-none text-oxblood">
-                {selectedPrice} ₾
-              </div>
-            )}
-          </div>
-          <a
-            href={checkoutHref}
-            className="shrink-0 rounded-full bg-oxblood px-6 py-3.5 font-body text-[15px] text-cream-soft transition-colors hover:bg-oxblood-dark"
-          >
-            {STICKY_CTA}
-          </a>
-        </div>
-      </div>
     </>
   );
 }

@@ -26,7 +26,7 @@ export interface Product {
 
 export const NANO_REGULAR_PRICE = 129;
 export const NANO_OFFER_PRICE = 97;
-export const NANO_WAIT_MS = 15_000;
+export const NANO_WAIT_MS = 30_000;
 
 export const PRODUCTS: Product[] = [
   {
