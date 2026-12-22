@@ -19,7 +19,10 @@ export const stages: Record<string,string> = {
   "saved": "კონტაქტი შენახულია",
   "results": "შედეგი გაიხსნა",
   "consult": "კონსულტაცია ნახა",
-  "checkout":"გადახდა დაიწყო"
+  "checkout":"გადახდა დაიწყო",
+  "product_view":"პროდუქტის რეკომენდაცია ნახა",
+  "product_click":"პროდუქტის ბმულს დააჭირა",
+  "product_landing":"პროდუქტის გვერდზე გადავიდა"
 };
 
 type Visit = {session_id:string; screen:string|null; created_at:string; question_index:number|null};

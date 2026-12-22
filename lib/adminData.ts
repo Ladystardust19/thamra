@@ -216,6 +216,7 @@ export function fetchEvents(range: DateRange): Promise<QuizEvent[]> {
       .from("quiz_events")
       .select("*")
       .neq("event_type","quiz_totals_v1")
+      .neq("event_type","nano_visit_v1")
       .gte("created_at", range.from.toISOString())
       .lte("created_at", range.to.toISOString())
       .order("created_at", { ascending: true })

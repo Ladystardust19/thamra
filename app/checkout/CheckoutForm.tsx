@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import type { Product } from "@/lib/products";
 import { peekSessionId } from "@/lib/analytics";
+import { readRecommendationReferral } from "@/lib/quizRecommendation";
 
 const FD = "LariSerif, var(--font-cormorant), var(--font-ge-serif), Georgia, serif";
 const FB = "var(--font-jost), var(--font-ge-sans), sans-serif";
@@ -77,6 +78,7 @@ export default function CheckoutForm({
           // Link this order to the originating quiz lead (empty when the buyer
           // didn't come through the quiz in this tab).
           sessionId: peekSessionId(),
+          ...(product.productPage === "/product/nano-collagen" ? {quizRecommendationId: readRecommendationReferral()?.id} : {}),
           customer: { name, phone, email, city, address },
         }),
       });

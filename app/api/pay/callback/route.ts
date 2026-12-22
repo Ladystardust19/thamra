@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
         .update({
           status,
           bog_order_id: body.order_id ?? null,
-          payment_detail: { ...detail, ...(attribution ? {attribution} : {}), metaBrowser:prior.payment_detail?.metaBrowser },
+          payment_detail: { ...detail, ...(attribution ? {attribution} : {}), metaBrowser:prior.payment_detail?.metaBrowser, ...(prior.payment_detail?.quizRecommendationId ? {quizRecommendationId:prior.payment_detail.quizRecommendationId} : {}) },
           updated_at: new Date().toISOString(),
         })
         .eq("external_order_id", externalOrderId).eq("status",prior.status).select("id").maybeSingle();

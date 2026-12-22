@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/quiz",
   "თმის შეფასება | Thamra",
-  "გაიარე უფასო შეფასება. ღრმა შეფასება, 90 დღიანი გეგმა და ვიდეოკონსულტაცია · 90 ₾.",
+  "გაიარე უფასო თმის შეფასება და მიიღე რეკომენდაცია შენი თმის პროფილის მიხედვით.",
 );
 
 export default function QuizPage({searchParams}: {searchParams:{payment?:string;sample?:string}}) {

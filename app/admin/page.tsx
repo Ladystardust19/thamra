@@ -11,15 +11,19 @@ import LeadsTab from "@/components/admin/LeadsTab";
 import { ChatInbox } from "@/components/nano/ProductChat";
 import NanoContactsTab from "@/components/admin/NanoContactsTab";
 import OrdersTab from "@/components/admin/OrdersTab";
+import NanoVisitsTab from "@/components/admin/NanoVisitsTab";
+import QuizRecommendations from "@/components/admin/QuizRecommendations";
 
 const ADMIN_EMAIL = "nino.jakeli270@gmail.com";
 
-type Tab = "quiz" | "result" | "leads" | "orders" | "chat" | "nano-contacts";
+type Tab = "quiz" | "result" | "leads" | "orders" | "chat" | "nano-contacts" | "nano-visits" | "quiz-recommendations";
 
 const TABS: { key: Tab; label: string }[] = [
   { key: "quiz", label: "ქვიზი" },
   { key: "result", label: "შედეგის გვერდი" },
+  { key: "quiz-recommendations", label: "6 პროფილის შედეგები" },
   { key: "leads", label: "ლიდები" },
+  { key: "nano-visits", label: "ნანო კოლაგენის ვიზიტები" },
   { key: "nano-contacts", label: "ფასდაკლების აქტივაციები" },
   { key: "chat", label: "ჩატი" },
   { key: "orders", label: "შეკვეთები" },
@@ -42,11 +46,12 @@ export default function AdminPage() {
   );
 
   useEffect(() => {
-    const contactsRequested = new URLSearchParams(window.location.search).get("tab") === "nano-contacts";
-    if (contactsRequested) setTab("nano-contacts");
+    const requested = new URLSearchParams(window.location.search).get("tab");
+    const initialTab = TABS.find(t => t.key === requested)?.key;
+    if (initialTab) setTab(initialTab);
     supabase.auth.getUser().then(({ data }) => {
       if (!data.user) {
-        router.replace("/cabinet/login?next=" + encodeURIComponent(contactsRequested ? "/admin?tab=nano-contacts" : "/admin"));
+        router.replace("/cabinet/login?next=" + encodeURIComponent(initialTab ? "/admin?tab=" + initialTab : "/admin"));
         return;
       }
       if (data.user.email !== ADMIN_EMAIL) {
@@ -116,10 +121,12 @@ export default function AdminPage() {
 
         {tab === "quiz" && <QuizTab range={range} />}
         {tab === "result" && <ResultTab range={range} />}
+        {tab === "quiz-recommendations" && <QuizRecommendations range={range} />}
         {tab === "leads" && <LeadsTab />}
         {tab === "chat" && <ChatInbox />}
         {tab === "nano-contacts" && <NanoContactsTab />}
         {tab === "orders" && <OrdersTab range={range} />}
+        {tab === "nano-visits" && <NanoVisitsTab range={range} />}
       </div>
     </main>
   );

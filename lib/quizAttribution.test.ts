@@ -23,7 +23,7 @@ it.each(["thinning","hair_age","vitamins","three_signs"])("links %s to the saved
   expect(fbq).toHaveBeenCalledTimes(1);
   expect(fbq).toHaveBeenCalledWith("track","Lead",{},{eventID:"lead-test-id"});
   await runInNewContext("startPayment({})",context);
-  expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({id:"test-id",attribution:tags,email:"a@example.org"});
+  expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({id:"test-id",attribution:tags,email:"a@example.org",phone:""});
   expect(JSON.parse(fetch.mock.calls[2][1].body)).toMatchObject({sessionId:"test-id",attribution:tags});
   expect(JSON.parse(fetch.mock.calls[2][1].body).attribution).toEqual(tags);
 });
@@ -54,11 +54,31 @@ it("registers once after a saved contact reaches results, never on the last answ
   expect(actions.filter(x=>x==="CompleteRegistration")).toHaveLength(1);
 });
 
-it("keeps the results form email-only without submitting a profile",()=>{
+it("keeps email required and phone optional without submitting a profile",()=>{
   const flow=readFileSync("lib/quizFlow.js","utf8");
   const form=flow.slice(flow.indexOf("function renderContact"),flow.indexOf("function ageGroup"));
-  expect(form.match(/<input /g)).toHaveLength(1);
+  expect(form.match(/<input /g)).toHaveLength(2);
+  expect(form).toMatch(/id="quiz-phone" type="tel"[^>]*>/);
+  expect(form.match(/<input[^>]*id="quiz-phone"[^>]*>/)?.[0]).not.toContain("required");
   expect(form).toContain('id="quiz-email"');
   expect(form).toContain('href="/privacy"');
   expect(form).not.toMatch(/quiz-consent|contactProfile|consent:true/);
+});
+
+it("gives each quiz conversion a stable per-attempt identifier and emits it once",()=>{
+  const fbq=vi.fn();
+  const context={parent:{location:{search:""},fbq},window:{},URLSearchParams,
+    crypto:{randomUUID:()=>"attempt-123"},sessionStorage:{removeItem:vi.fn()}};
+  const source=readFileSync("lib/quizFlow.js","utf8").replace("/* ACCESS */ null","{}");
+  runInNewContext(source+`\nbeginProgress(); contactId='contact-123';
+    for (const event of ['QuizStart','Lead','CompleteRegistration','QuizProductViewed','QuizProductClicked']) {
+      quizPixel(event); quizPixel(event);
+    }`,context);
+  expect(fbq.mock.calls).toEqual([
+    ['trackCustom','QuizStart',{}, {eventID:'QuizStart-attempt-123'}],
+    ['track','Lead',{}, {eventID:'lead-contact-123'}],
+    ['track','CompleteRegistration',{}, {eventID:'registration-contact-123'}],
+    ['trackCustom','QuizProductViewed',{}, {eventID:'QuizProductViewed-attempt-123'}],
+    ['trackCustom','QuizProductClicked',{}, {eventID:'QuizProductClicked-attempt-123'}],
+  ]);
 });

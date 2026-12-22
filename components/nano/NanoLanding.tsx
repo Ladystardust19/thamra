@@ -2,11 +2,12 @@
 
 import { ArrowUp, Check, ChevronDown, Clock3, Factory, FlaskConical, Leaf, Maximize2, Minimize2, Sparkle, X } from "lucide-react";
 import MonthlyOffer from "./MonthlyOffer";
+import NanoVisitTracker from "./NanoVisitTracker";
 import { getProduct, NANO_OFFER_PRICE } from "@/lib/products";
 import { useEffect, useId, useRef, useState } from "react";
 import morningHero from "@/public/nano-collagen/hero-morning-da1.webp";
 import ProductGallery from "@/components/ProductGallery";
-import ProductChat from "./ProductChat";
+import MessengerLink from "./MessengerLink";
 import FormulaStory from "./FormulaStory";
 import TimelineHair from "./TimelineHair";
 import Testimonials from "./Testimonials";
@@ -49,7 +50,8 @@ export default function NanoLanding({ prices: basePrices }: { prices: Prices }) 
   return (
     <>
       <MonthlyOffer onUnlock={setActive} />
-      <main className="bg-cream">
+      <NanoVisitTracker />
+      <main data-nano-landing className="bg-cream">
         <Hero
           prices={prices}
           selected={selected}
@@ -65,7 +67,7 @@ export default function NanoLanding({ prices: basePrices }: { prices: Prices }) 
         <Ritual />
         <Experts />
         <Faq />
-        <div className="border-y border-gold/20 bg-cream px-5 py-7 text-center">
+        <div data-nano-section="article" className="border-y border-gold/20 bg-cream px-5 py-7 text-center">
           <Link href={MENOPAUSE_HAIR_ARTICLE} className="text-oxblood underline decoration-gold underline-offset-4">
             რატომ კარგავს თმა მოცულობას მენოპაუზის დროს?
           </Link>
@@ -93,7 +95,7 @@ function Hero({
 
 
   return (
-    <section className="px-5 pb-12 pt-24 md:px-8 lg:pb-16 lg:pt-32">
+    <section data-nano-section="hero" className="px-5 pb-12 pt-24 md:px-8 lg:pb-16 lg:pt-32">
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
         {/* Packaging */}
         <div className="mx-auto w-full min-w-0 max-w-md">
@@ -145,7 +147,7 @@ function Hero({
                 ],
               },
             ].map(({ title, items }, index) => (
-              <details key={title} open={index === 0} className="group border-b border-oxblood/20">
+              <details key={title} open={index === 0} data-nano-benefits={index === 0 ? "true" : undefined} className="group border-b border-oxblood/20">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-body text-[16px] font-medium text-oxblood outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-oxblood [&::-webkit-details-marker]:hidden">
                   {title}
                   <ChevronDown aria-hidden size={18} strokeWidth={1.5} className="shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
@@ -390,7 +392,7 @@ function Ingredients() {
   const [titleStart, titleFocus, titleEnd] = INGREDIENTS.title;
 
   return (
-    <section aria-labelledby="active-ingredients-heading" className="relative border-t border-gold/60 bg-cream px-5 py-14 md:px-8 md:py-20">
+    <section data-nano-section="ingredients" aria-labelledby="active-ingredients-heading" className="relative border-t border-gold/60 bg-cream px-5 py-14 md:px-8 md:py-20">
       <div aria-hidden="true" className="absolute left-1/2 top-0 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-gold/60 bg-paper text-oxblood">
         <Sparkle size={18} strokeWidth={1.4} />
       </div>
@@ -824,7 +826,7 @@ function Faq() {
             </details>
           ))}
         </div>
-        <ProductChat />
+        <MessengerLink />
       </div>
     </section>
   );

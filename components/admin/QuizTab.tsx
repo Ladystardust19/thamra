@@ -55,7 +55,7 @@ export default function QuizTab({ range }: { range: DateRange }) {
         <tbody>{rows.map(({id,reached,stopped})=>
           <tr key={id} className="border-t border-gold/25">
             <td className="py-3">{stages[id]}</td><td>{reached}</td>
-            <td className="text-oxblood">{['results','consult','checkout'].includes(id) ? '—' :
+            <td className="text-oxblood">{['results','consult','checkout','product_view','product_click','product_landing'].includes(id) ? '—' :
               reached ? stopped+' ('+Math.round(stopped*100/reached)+'%)' : '0'}</td>
           </tr>)}</tbody>
       </table>

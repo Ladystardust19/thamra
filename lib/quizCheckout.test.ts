@@ -100,7 +100,8 @@ it.each([["nano-collagen", 97], ["nano-collagen-3m", 258]] as const)(
     vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "test-only");
     try {
       const id = "ord-" + plan;
-      const row = {external_order_id:id, program_id:plan, bog_order_id:"bank", amount, currency:"GEL", status:"pending"};
+      const quizRecommendationId = "f1d677ce-3117-4c1c-9c46-9d06e50ac150";
+      const row = {external_order_id:id, program_id:plan, bog_order_id:"bank", amount, currency:"GEL", status:"pending", payment_detail:{quizRecommendationId}};
       db.orders.push(row);
       const event = () => purchase(new NextRequest("https://thamra.ge/api/purchase-event", {
         headers: {cookie: receiptCookie + "=" + receipt(id)}
@@ -111,6 +112,7 @@ it.each([["nano-collagen", 97], ["nano-collagen-3m", 258]] as const)(
       await callback(new NextRequest("https://thamra.ge/api/pay/callback", {
         method:"POST", headers:{"callback-signature":"test"}, body:JSON.stringify({body})
       }));
+      expect(row.payment_detail.quizRecommendationId).toBe(quizRecommendationId);
       const result = await (await event()).json();
       expect(result).toEqual({eventID:id, value:amount, currency:"GEL", storageKey:expect.stringMatching(/^[a-f0-9]{64}$/)});
       expect(await (await event()).json()).toEqual(result);
@@ -132,7 +134,7 @@ it("only charges the monthly offer after 30 seconds and contact submission on th
       new NextRequest(origin + path, {method:"POST", body:typeof body === "string" ? body : JSON.stringify(body),
         headers:{cookie, origin, host:"thamra.ge", referer:origin + page}});
     const buy = (expectedPrice: number, planId = "nano-collagen") => checkout(request("/api/checkout", {
-      planId, expectedPrice, customer:{name:"Test",phone:"555111111",city:"Test",address:"Test"}
+      planId, expectedPrice, quizRecommendationId:"f1d677ce-3117-4c1c-9c46-9d06e50ac150", customer:{name:"Test",phone:"555111111",city:"Test",address:"Test"}
     }));
     const start = "/api/nano-offer";
     const claim = start + "?claim";
@@ -140,6 +142,7 @@ it("only charges the monthly offer after 30 seconds and contact submission on th
     expect((await offer(request(claim))).status).toBe(403);
     expect((await buy(97)).status).toBe(409);
     expect((await buy(129)).status).toBe(200);
+    expect(db.orders.at(-1)?.payment_detail).toMatchObject({quizRecommendationId:"f1d677ce-3117-4c1c-9c46-9d06e50ac150"});
     expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({amount:129}));
     const visit = (await (await offer(request(start))).json()).start;
     const contact = { start: visit, name: "Test", phone: "555111111" };

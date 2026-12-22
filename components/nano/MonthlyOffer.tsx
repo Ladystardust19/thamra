@@ -2,18 +2,16 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { X } from "lucide-react";
-import { VisitorChat } from "./ProductChat";
+import MessengerLink from "./MessengerLink";
 import { NANO_OFFER_PRICE, NANO_WAIT_MS } from "@/lib/products";
 
 const title = "გაიაქტიურე 25% ფასდაკლება";
 
 export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean) => void }) {
   const offer = useRef<HTMLDialogElement>(null);
-  const chat = useRef<HTMLDialogElement>(null);
   const start = useRef("");
   const [eligible, setEligible] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [chatOpen, setChatOpen] = useState(false);
   const [expiresAt, setExpiresAt] = useState(0);
   const [seconds, setSeconds] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -28,7 +26,7 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
     let since: number | undefined;
     function show() {
       if (document.hidden) return;
-      if (document.querySelector('dialog[open], [role="dialog"], textarea:focus, input:not([type="radio"]):focus, #product-chat button[aria-expanded="true"]')) {
+      if (document.querySelector('dialog[open], [role="dialog"], textarea:focus, input:not([type="radio"]):focus')) {
         timeout = window.setTimeout(show, 500);
         return;
       }
@@ -117,8 +115,7 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
           <strong>შეუკვეთე {NANO_OFFER_PRICE} ₾-ად</strong><small className="block tabular-nums">ფასდაკლების დასრულებამდე {clock}</small>
         </a> : eligible && <button onClick={() => offer.current?.showModal()} className="rounded-full bg-oxblood px-3 py-2 text-sm text-cream">{title}</button>}
       </div>
-      {scrolled && <button className="pointer-events-auto ml-auto rounded-full border border-hairline bg-paper px-3 py-2 text-sm text-oxblood shadow" aria-haspopup="dialog"
-        onClick={() => { setChatOpen(true); chat.current?.showModal(); }}><span aria-hidden="true">👋 </span>კითხვები გაქვს, მოგვწერე</button>}
+      {scrolled && <MessengerLink floating />}
     </div>
     <dialog ref={offer} className={panel} aria-labelledby="nano-activate-title">
       <button aria-label="დახურვა" className={close} onClick={() => offer.current?.close()}><X size={20} /></button>
@@ -131,9 +128,6 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
         <button disabled={busy} className="w-full rounded-full bg-oxblood p-3 text-cream">{busy ? "მიმდინარეობს აქტივაცია…" : title}</button>
       </form>
     </dialog>
-    <dialog ref={chat} className={panel} aria-label="თამრას ჩატი" onClose={() => setChatOpen(false)}>
-      <button aria-label="ჩატის დახურვა" className={close} onClick={() => chat.current?.close()}><X size={20} /></button>
-      {chatOpen && <div className="mt-8"><VisitorChat /></div>}
-    </dialog>
+
   </>;
 }

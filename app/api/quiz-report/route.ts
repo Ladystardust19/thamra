@@ -45,8 +45,10 @@ export async function GET(req:NextRequest) {
       .replace(/function buildExperienceBlock[\s\S]*?(?=function render\()/,"");
     if(html.includes("function renderPaidReport")) throw Error("Unexpected report template");
   }
-  if(dev) html=html.replace("დაჯავშნე 45 წუთიანი ვიდეო კონსულტაცია · 90 ₾","სატესტო გახსნა · თანხა არ ჩამოიჭრება");
   if(ticket && !paid) html=html.replace('<main id="app-root"', '<p class="p-3 text-center">გადახდა არ დადასტურდა. ღრმა შეფასება ჯერ არ არის ხელმისაწვდომი.</p><main id="app-root"');
-  const access = {name,paid,dev,demo,contactPreview,sample:contactPreview || (dev && req.nextUrl.searchParams.get("sample")==="free"),answers:ticket?.answers};
+  const sample = dev && req.nextUrl.searchParams.get("sample")==="free";
+  const requestedProfile = req.nextUrl.searchParams.get("profile");
+  const sampleProfile = sample && requestedProfile && ["shedding","thinning","postpartum","menopause","breakage","prevention"].includes(requestedProfile) ? requestedProfile : undefined;
+  const access = {name,paid,dev,demo,contactPreview,sample:contactPreview || sample,sampleProfile,answers:ticket?.answers};
   return new Response(html.replace("/* QUIZ_FLOW */",()=>flow.replace("/* ACCESS */ null",()=>JSON.stringify(access).replaceAll("<","\\u003c"))),{headers});
 }

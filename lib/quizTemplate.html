@@ -916,7 +916,7 @@
         }
       } catch { /* Standalone reports use the local Georgian fonts. */ }
     }
-    const bookingLabel = 'დაჯავშნე კონსულტაცია · 90 ₾';
+    const bookingLabel = 'გაიცანი NANO COLLAGEN HAIR ACTIVE DA-1 →';
     const footer = document.getElementById('sticky-footer');
     const resultsRoot = document.getElementById('app-root');
     let consultationViewed = false;
@@ -926,13 +926,13 @@
           entry.intersectionRect.height > 0 && entry.intersectionRatio >= 0.01)) {
         consultationViewed = true;
         consultationObserver.disconnect();
-        recordStage('consult');
-        quizPixel('ConsultationViewed');
+        trackRecommendation('product_view');
+        quizPixel('QuizProductViewed');
       }
     }, {threshold:0.01});
     function watchConsultation() {
       consultationObserver.disconnect();
-      const title = resultsRoot.querySelector('.consult-intro');
+      const title = resultsRoot.querySelector('#product-recommendation h2');
       if (!consultationViewed && title && document.visibilityState === 'visible') {
         consultationObserver.observe(title);
       }
@@ -941,7 +941,7 @@
     function syncDock() {
       if (!document.body.classList.contains('free-results')) return;
       const steps = resultsRoot.querySelector('.habits');
-      const payment = document.getElementById('quiz-payment');
+      const payment = document.getElementById('product-recommendation');
       const edge = resultsRoot.getBoundingClientRect().bottom;
       const show = steps && payment && steps.getBoundingClientRect().bottom <= edge - footer.offsetHeight + 1 &&
         payment.getBoundingClientRect().top > edge;
@@ -954,9 +954,10 @@
     }).observe(footer);
 
     function watchBooking() {
+      consultationViewed = false;
       dockObserver.disconnect();
       watchConsultation();
-      resultsRoot.querySelectorAll('.habits, #quiz-payment').forEach(node => dockObserver.observe(node));
+      resultsRoot.querySelectorAll('.habits, #product-recommendation').forEach(node => dockObserver.observe(node));
       syncDock();
     }
 
@@ -1053,9 +1054,7 @@
         root.innerHTML = renderResultsContainer();
         root.scrollTop = 0;
         watchBooking();
-        if (freeResults) {
-          loadBooking(true);
-        } else loadBooking();
+        if (!freeResults) loadBooking();
         return;
       }
     }
@@ -1242,6 +1241,7 @@
       const analysis=computeAnalysis();
       const signals=buildBodySignals(state.answers);
       const paid=state.unlockedPaid;
+      const recommendation=productRecommendation(state.answers);
       return `<div id="initial">
         ${renderHairAge(analysis.sortedFactors)}
         <div class="folio-grid introduction">
@@ -1265,40 +1265,31 @@
         ${paid ? renderOutlook(analysis) : ''}
 
         ${state.answers.q3==='ორსულობა ან მისი დაგეგმვა'?'<p class="chapter">მნიშვნელოვანია ორსულობისას: ნებისმიერი დანამატის დაწყებამდე აუცილებელია შენს ექიმთან შეთანხმება.</p>':state.answers.q3==='მშობიარობის შემდგომი პერიოდი'?'<p class="chapter">მშობიარობის შემდეგ, განსაკუთრებით ძუძუთი კვების პერიოდში, ნებისმიერი დანამატის მიღება ექიმთან შეათანხმე.</p>':''}
-        ${paid ? renderPaidReport() : `<section class="chapter folio-grid">
-          <h2 class="consult-intro">გაიარე კონსულტაცია თამრას თმის ექსპერტთან და მიიღე შენს თმაზე მორგებული 90 დღიანი სამოქმედო გეგმა.</h2>
-          <div class="side"><h3 class="consult-subtitle">რას მოიცავს კონსულტაცია?</h3></div>
-          <div class="reading"><ol class="consult-list">
-                  <li>
-                    <h4>თმის ცვენის მიზეზების სიღრმისეული შეფასება</h4>
-                    <p>თამრას თმის ექსპერტი შენთან ერთად განიხილავს, რა შეიძლება იწვევდეს თმის ცვენასა და გათხელებას, რატომ ვერ მიიღე სასურველი შედეგი აქამდე და საიდან უნდა დაიწყო აღდგენა.</p>
-                  </li>
-                  <li>
-                    <h4>შენი თმის საჭიროებების ინდივიდუალური რუკა</h4>
-                    <p>გაიგებ, რა როლი აქვს შენს შემთხვევაში კვებას, სტრესს, ძილს, ჰორმონალურ ცვლილებებსა და ყოველდღიურ მოვლას. რა მიმართულებით სჭირდება შენს თმას მხარდაჭერა და რაზე აღარ ღირს დროისა და თანხის დახარჯვა.</p>
-                  </li>
-                  <li>
-                    <h4>შენზე მორგებული თმის აღდგენის 90 დღიანი პროტოკოლი</h4>
-                    <p>მიიღებ ეტაპობრივ გეგმას მომდევნო სამი თვისთვის, როგორ მიიღო სქელი, ძლიერი და ბზინვარე თმა.</p>
-                  </li>
-                </ol></div>
-        </section>
-        <details class="not-ready">
-          <summary>ჯერ არ ხარ მზად?</summary>
-          <a href="#free-steps">3 მარტივი ნაბიჯი ხვალიდანვე ↑</a>
-          ${renderOutlook(analysis)}
-        </details>`}
-        <section class="chapter folio-grid invitation" id="quiz-payment" tabindex="-1" aria-labelledby="payment-title">
-          <div class="side"><h2 id="payment-title">ვიდეოკონსულტაცია თამრას თმის ექსპერტთან</h2>
-          <div class="terms">${paid?'გადახდილია':'90 ₾'}</div></div>
-          <div class="reading calendar"><h3>აირჩიე შეხვედრის დრო</h3>
-          <div id="booking" aria-live="polite"></div>
-          ${paid?'':`<p id="availability" aria-live="polite"></p>
-          <label for="pay-name">სახელი და გვარი</label><input required autocomplete="name" id="pay-name" type="text">
-          <label for="pay-phone">ტელეფონის ნომერი / WhatsApp</label><input required autocomplete="tel" id="pay-phone" type="tel">
-          <p role="alert" id="pay-error"></p><button type="button" class="action" id="pay-submit" disabled onclick="startPayment(this)">დაჯავშნე 45 წუთიანი ვიდეო კონსულტაცია · 90 ₾</button>`}
+        ${paid ? renderPaidReport() : `<section class="chapter folio-grid product-recommendation" id="product-recommendation" tabindex="-1" aria-labelledby="recommendation-title">
+          <h2 class="consult-intro" id="recommendation-title">თამრას თმის კონსულტანტის რეკომენდაცია</h2>
+          ${previewProductProfiles()}
+          <figure class="recommendation-photo"><img src="/nano-collagen/quiz-recommendation.webp" alt="NANO COLLAGEN HAIR ACTIVE DA-1" width="1092" height="1440" loading="lazy" decoding="async"></figure>
+          <div class="reading recommendation-copy">
+            ${recommendation.text.map(paragraph=>`<p>${paragraph}</p>`).join("")}
+            <p class="recommendation-lead">ამიტომ შენი თმის პროფილის მიხედვით გირჩევ გაეცნო</p>
+            <a class="recommendation-button recommendation-primary" href="/product/nano-collagen?utm_source=quiz&utm_medium=referral&utm_content=result_recommendation" target="_top" onclick="trackRecommendation('product_click');quizPixel('QuizProductClicked')"><span>გაიცანი <strong>NANO COLLAGEN HAIR ACTIVE DA-1</strong></span><span aria-hidden="true">→</span></a>
           </div>
-        </section>
+          <div class="recommendation-timeline">
+            <h3>როგორ დაგეხმარება ნანო-კოლაგენის ჰეარ აქტივი</h3>
+            <ol class="consult-list">
+              <li><h4>1 თვე</h4><p>თავის კანი ხდება უფრო დატენიანებული, თმა კი ბევრად რბილია შეხებისას. სავარცხელზე სულ უფრო ნაკლებ თმას ამჩნევ.</p></li>
+              <li><h4>2 თვე</h4><p>თმის ძირები ძლიერდება. თმას უბრუნდება ბუნებრივი ბზინვარება და ჯანსაღი იერი.</p></li>
+              <li><h4>3 თვე</h4><p>სარკეში ხედავ შესამჩნევად უფრო სავსე, ხშირ და ცოცხალ თმას, რომელიც მარტივად იღებს სასურველ ფორმას.</p></li>
+            </ol>
+            <a class="recommendation-button" href="/product/nano-collagen?utm_source=quiz&utm_medium=referral&utm_content=result_recommendation" target="_top" onclick="trackRecommendation('product_click');quizPixel('QuizProductClicked')">გაიცანი NANO COLLAGEN HAIR ACTIVE DA-1 <span aria-hidden="true">→</span></a>
+          </div>
+        </section>`}
+        ${paid ? `<section class="chapter folio-grid invitation" id="quiz-payment" tabindex="-1" aria-labelledby="payment-title">
+          <div class="side"><h2 id="payment-title">ვიდეოკონსულტაცია თამრას თმის ექსპერტთან</h2>
+          <div class="terms">გადახდილია</div></div>
+          <div class="reading calendar"><h3>აირჩიე შეხვედრის დრო</h3>
+          <div id="booking" aria-live="polite"></div></div>
+        </section>` : ''}
       </div>`;
     }
     let revealObserver;
@@ -1322,7 +1313,7 @@
     }
 
     function scrollToPayment() {
-      const payment = document.getElementById('quiz-payment');
+      const payment = document.getElementById('product-recommendation');
       payment.focus({preventScroll:true});
       payment.scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
     }

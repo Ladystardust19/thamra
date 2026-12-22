@@ -1,4 +1,5 @@
 import { quizAttribution } from "@/lib/quizAttribution";
+import { validRecommendationId } from "@/lib/quizRecommendation";
 import { NextRequest, NextResponse } from "next/server";
 import { getBogToken, createBogOrder } from "@/lib/bog";
 import { quizOffer, readQuiz, quizOrder, quizCookie, cookieOptions, sealQuiz, validAnswers } from "@/lib/quizAccess";
@@ -60,6 +61,7 @@ export async function POST(req: NextRequest) {
       expectedPrice?: number;
       answers?: number[][];
       sessionId?: string;
+      quizRecommendationId?: string;
       attribution?: unknown;
       slot?: string;
       customer?: Customer;
@@ -125,6 +127,7 @@ export async function POST(req: NextRequest) {
       return v && /^fb\.\d+\.\d{10,13}\.[\w.-]{1,400}$/.test(v) ? v : undefined;
     };
     const metaBrowser = {fbp:cookie("_fbp"), fbc:cookie("_fbc")};
+    const quizRecommendationId = !quiz && catalog?.productPage === "/product/nano-collagen" && validRecommendationId(payload.quizRecommendationId) ? payload.quizRecommendationId : undefined;
     const { error: insertErr } = await admin.from("orders").insert({
       external_order_id: externalOrderId,
       program_id: product.id,
@@ -138,7 +141,7 @@ export async function POST(req: NextRequest) {
       city: city || null,
       address: address || null,
       session_id: sessionId,
-      ...(attribution || metaBrowser.fbp || metaBrowser.fbc ? { payment_detail: { attribution,metaBrowser } } : {}),
+      ...(attribution || metaBrowser.fbp || metaBrowser.fbc || quizRecommendationId ? { payment_detail: { attribution,metaBrowser, ...(quizRecommendationId ? {quizRecommendationId} : {}) } } : {}),
     });
     if (insertErr) {
       console.error("checkout: order insert failed:", insertErr);
