@@ -20,6 +20,7 @@ function notice(message:string, retry=false) {
 
 export async function GET(req:NextRequest) {
   const dev = process.env.NODE_ENV === "development";
+  const contactPreview = (dev || process.env.VERCEL_ENV === "preview") && req.nextUrl.searchParams.get("preview") === "contact";
   const demo = dev && req.nextUrl.searchParams.get("demo")==="1";
   const returned = req.nextUrl.searchParams.get("payment");
   const paymentReturn = returned === "return" || returned === "failed";
@@ -46,6 +47,6 @@ export async function GET(req:NextRequest) {
   }
   if(dev) html=html.replace("დაჯავშნე 45 წუთიანი ვიდეო კონსულტაცია · 90 ₾","სატესტო გახსნა · თანხა არ ჩამოიჭრება");
   if(ticket && !paid) html=html.replace('<main id="app-root"', '<p class="p-3 text-center">გადახდა არ დადასტურდა. ღრმა შეფასება ჯერ არ არის ხელმისაწვდომი.</p><main id="app-root"');
-  const access = {name,paid,dev,demo,sample:dev && req.nextUrl.searchParams.get("sample")==="free",answers:ticket?.answers};
+  const access = {name,paid,dev,demo,contactPreview,sample:contactPreview || (dev && req.nextUrl.searchParams.get("sample")==="free"),answers:ticket?.answers};
   return new Response(html.replace("/* QUIZ_FLOW */",()=>flow.replace("/* ACCESS */ null",()=>JSON.stringify(access).replaceAll("<","\\u003c"))),{headers});
 }
