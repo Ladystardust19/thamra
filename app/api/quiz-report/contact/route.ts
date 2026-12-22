@@ -13,11 +13,14 @@ export async function POST(req: NextRequest) {
   const email = body.email.trim();
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return invalid();
 
+  if (body.phone != null && typeof body.phone !== "string") return invalid();
+  const phone = (body.phone ?? "").trim();
+  if (phone.length > 32) return invalid();
   const profile=profileFrom({consent:body.consent,profile:body.profile});
   if (!profile) return invalid();
   if (process.env.VERCEL_ENV === "production") {
     const { error } = await getSupabaseAdmin().from("quiz_leads").upsert({
-      id: body.id, name: "", phone: "", email, answers: profile.details ? {profileV1:sealProfile(body.id,profile)} : {},
+      id: body.id, name: "", phone, email, answers: profile.details ? {profileV1:sealProfile(body.id,profile)} : {},
       session_id: body.id, attribution: quizAttribution(body.attribution),
       submitted_at: new Date().toISOString(),
     }, { onConflict: "id", ignoreDuplicates: true });
