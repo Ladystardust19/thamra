@@ -1,11 +1,5 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/seo";
-import {
-  Cormorant_Garamond,
-  Jost,
-  Noto_Serif_Georgian,
-  Noto_Sans_Georgian,
-} from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
@@ -18,34 +12,14 @@ import SiteFooter from "@/components/SiteFooter";
  *   display (headings) → Cormorant Garamond → Noto Serif Georgian
  *   body / labels      → Jost              → Noto Sans Georgian
  */
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-cormorant",
-});
-
-const jost = Jost({
-  subsets: ["latin"],
-  weight: ["300", "400"],
-  display: "swap",
-  variable: "--font-jost",
-});
-
-const notoSerifGeorgian = Noto_Serif_Georgian({
-  subsets: ["georgian"],
-  display: "swap",
-  variable: "--font-ge-serif",
-});
-
-const notoSansGeorgian = Noto_Sans_Georgian({
-  subsets: ["georgian"],
-  display: "swap",
-  variable: "--font-ge-sans",
-});
-
-const fontVars = `${cormorant.variable} ${jost.variable} ${notoSerifGeorgian.variable} ${notoSansGeorgian.variable}`;
+// Keep the same typefaces but load their CSS in the browser rather than
+// depending on Google's CSS response during the Next.js build.
+const fontVars = {
+  "--font-cormorant": "'Cormorant Garamond'",
+  "--font-jost": "'Jost'",
+  "--font-ge-serif": "'Noto Serif Georgian'",
+  "--font-ge-sans": "'Noto Sans Georgian'",
+} as React.CSSProperties;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -68,8 +42,11 @@ export default function RootLayout({
   // and Meta flags the (health-related) preview domains.
   const isProd = process.env.VERCEL_ENV === "production";
   return (
-    <html lang="ka" className={fontVars}>
+    <html lang="ka" style={fontVars}>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=Jost:wght@300;400&amp;family=Noto+Sans+Georgian:wght@100..900&amp;family=Noto+Serif+Georgian:wght@100..900&amp;display=swap" />
         {isProd && (
           <>
             {/* eslint-disable-next-line @next/next/no-script-component-in-head */}
