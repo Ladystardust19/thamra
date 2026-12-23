@@ -447,16 +447,8 @@
         render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        // Results are available without collecting contact details.
-        if (!quizCompleted && !access.answers && !state.unlockedPaid) {
-          quizCompleted = true;
-          try { countQuizAnswers(); } catch { /* Statistics never block results. */ }
-          recordStage('results');
-        }
-        state.screen = 'results';
-        render();
-        window.scrollTo(0,0);
-        animateResultVisuals();
+        // Show the existing analysis animation without a contact gate.
+        startAnalyzing();
       }
     }
 
@@ -544,11 +536,11 @@
       setTimeout(() => {
         state.screen = 'results';
         render();
-        // Only a fresh, saved quiz reaches this transition. Bank returns render separately.
-        if (contactSaved && !quizCompleted && !access.answers && !state.unlockedPaid) {
+        // Track actual result views, without treating anonymous visitors as leads.
+        if (!quizCompleted && !access.answers && !state.unlockedPaid) {
           quizCompleted = true;
+          try { countQuizAnswers(); } catch { /* Statistics never block results. */ }
           recordStage('results');
-          quizPixel('CompleteRegistration');
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
         animateResultVisuals();
