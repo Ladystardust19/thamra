@@ -13,12 +13,14 @@ import NanoContactsTab from "@/components/admin/NanoContactsTab";
 import OrdersTab from "@/components/admin/OrdersTab";
 import NanoVisitsTab from "@/components/admin/NanoVisitsTab";
 import QuizRecommendations from "@/components/admin/QuizRecommendations";
+import SalesFunnelTab from "@/components/admin/SalesFunnelTab";
 
 const ADMIN_EMAIL = "nino.jakeli270@gmail.com";
 
-type Tab = "quiz" | "result" | "leads" | "orders" | "chat" | "nano-contacts" | "nano-visits" | "quiz-recommendations";
+type Tab = "sales-funnel" | "quiz" | "result" | "leads" | "orders" | "chat" | "nano-contacts" | "nano-visits" | "quiz-recommendations";
 
 const TABS: { key: Tab; label: string }[] = [
+  { key: "sales-funnel", label: "გაყიდვების ეტაპები" },
   { key: "quiz", label: "ქვიზი" },
   { key: "result", label: "შედეგის გვერდი" },
   { key: "quiz-recommendations", label: "6 პროფილის შედეგები" },
@@ -119,6 +121,7 @@ export default function AdminPage() {
           </div>
         )}
 
+        {tab === "sales-funnel" && <SalesFunnelTab range={range} />}
         {tab === "quiz" && <QuizTab range={range} />}
         {tab === "result" && <ResultTab range={range} />}
         {tab === "quiz-recommendations" && <QuizRecommendations range={range} />}
