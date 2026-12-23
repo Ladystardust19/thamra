@@ -44,17 +44,6 @@ export default function NanoLanding({ prices: basePrices }: { prices: Prices }) 
   const prices = active ? { ...basePrices, [BUNDLES[0].id]: NANO_OFFER_PRICE } : basePrices;
   // Default to the "most popular" 3-month bundle — standard high-intent default.
   const [selected, setSelected] = useState(BUNDLES[1].id);
-  const offeredOnIntent = useRef(false);
-  function openMonthlyOffer() {
-    if (active || offeredOnIntent.current) return false;
-    offeredOnIntent.current = true;
-    window.dispatchEvent(new Event("nano-monthly-offer"));
-    return true;
-  }
-  function selectBundle(id: string) {
-    setSelected(id);
-    if (id === BUNDLES[0].id) openMonthlyOffer();
-  }
 
   const checkoutHref = `/checkout?plan=${selected}${active && selected === BUNDLES[0].id ? "&offer=1" : ""}`;
 
@@ -62,15 +51,11 @@ export default function NanoLanding({ prices: basePrices }: { prices: Prices }) 
     <>
       <MonthlyOffer onUnlock={setActive} />
       <NanoVisitTracker />
-      <main data-nano-landing className="bg-cream" onClickCapture={event => {
-        if (active || selected !== BUNDLES[0].id || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        const target = event.target;
-        if (target instanceof Element && target.closest("a")?.getAttribute("href") === checkoutHref && openMonthlyOffer()) event.preventDefault();
-      }}>
+      <main data-nano-landing className="bg-cream">
         <Hero
           prices={prices}
           selected={selected}
-          onSelect={selectBundle}
+          onSelect={setSelected}
           checkoutHref={checkoutHref}
         />
         <Testimonials />
