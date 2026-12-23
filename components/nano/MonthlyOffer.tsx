@@ -11,6 +11,7 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
   const offer = useRef<HTMLDialogElement>(null);
   const start = useRef("");
   const [eligible, setEligible] = useState(false);
+  const [ready, setReady] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [expiresAt, setExpiresAt] = useState(0);
   const [seconds, setSeconds] = useState(0);
@@ -43,6 +44,13 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
       since = performance.now();
       timeout = window.setTimeout(tick, Math.ceil(remaining));
     }
+    function showOnIntent() {
+      clearTimeout(timeout);
+      document.removeEventListener("visibilitychange", tick);
+      setEligible(true);
+      if (offer.current && !offer.current.open) offer.current.showModal();
+    }
+    window.addEventListener("nano-monthly-offer", showOnIntent, { signal });
     async function init() {
       try {
         const res = await fetch("/api/nano-offer", { method: "POST", signal });
@@ -52,10 +60,14 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
         if (data.active) {
           setExpiresAt(data.expiresAt);
           onUnlock(true);
+          offer.current?.close();
         } else {
           start.current = data.start;
-          document.addEventListener("visibilitychange", tick, { signal });
-          tick();
+          setReady(true);
+          if (!offer.current?.open) {
+            document.addEventListener("visibilitychange", tick, { signal });
+            tick();
+          }
         }
       } catch {
         if (!signal.aborted) timeout = window.setTimeout(init, 5000);
@@ -84,7 +96,7 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
 
   async function activate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy) return;
+    if (busy || !start.current) return;
     const form = new FormData(event.currentTarget);
     setBusy(true);
     setError("");
@@ -125,7 +137,7 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
         <label className="block text-sm">სახელი<input name="name" autoComplete="given-name" required maxLength={100} className={field} /></label>
         <label className="block text-sm">ტელეფონის ნომერი<input type="tel" name="phone" autoComplete="tel" required maxLength={25} className={field} /></label>
         {error && <p role="alert">{error}</p>}
-        <button disabled={busy} className="w-full rounded-full bg-oxblood p-3 text-cream">{busy ? "მიმდინარეობს აქტივაცია…" : title}</button>
+        <button disabled={busy || !ready} className="w-full rounded-full bg-oxblood p-3 text-cream">{busy ? "მიმდინარეობს აქტივაცია…" : title}</button>
       </form>
     </dialog>
 
