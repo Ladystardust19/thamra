@@ -447,12 +447,16 @@
         render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        if (contactSaved) startAnalyzing();
-        else {
-          state.screen = 'contact';
-          render();
-          window.scrollTo(0,0);
+        // Results are available without collecting contact details.
+        if (!quizCompleted && !access.answers && !state.unlockedPaid) {
+          quizCompleted = true;
+          try { countQuizAnswers(); } catch { /* Statistics never block results. */ }
+          recordStage('results');
         }
+        state.screen = 'results';
+        render();
+        window.scrollTo(0,0);
+        animateResultVisuals();
       }
     }
 
