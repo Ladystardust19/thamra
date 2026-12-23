@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { trackNanoSale } from "@/lib/salesTracking";
 import { nanoSections, type NanoSection, type NanoBenefitsTracking } from "@/lib/nanoVisits";
 import { readRecommendationReferral, recommendationStorageKey } from "@/lib/quizRecommendation";
 
@@ -8,6 +9,7 @@ export default function NanoVisitTracker() {
   useEffect(() => {
     const main = document.querySelector("main[data-nano-landing]");
     if (!main || !window.crypto?.randomUUID) return;
+    trackNanoSale("nano_view", undefined, "nano-collagen");
     const referral = readRecommendationReferral();
     const tags = new URLSearchParams(location.search);
     if (referral && !referral.landed && tags.get("utm_source") === "quiz" && tags.get("utm_content") === "result_recommendation") {
