@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { trackNanoSale } from "@/lib/salesTracking";
 import Link from "next/link";
 import type { Product } from "@/lib/products";
 import { peekSessionId } from "@/lib/analytics";
@@ -52,6 +53,9 @@ export default function CheckoutForm({
 
   const product = products.find((p) => p.id === planId) ?? products[0];
   const backToNano = products.find(p => p.id === initialPlanId)?.productPage === "/product/nano-collagen";
+  useEffect(() => {
+    if (backToNano) trackNanoSale("nano_checkout", product.price, product.id);
+  }, [backToNano, product.price, product.id]);
   const isService = !!product.service;
   const needsAddress = !isService && !product.addressOnFile;
   // Hidden products (reached via a direct product-page link) show a fixed title
@@ -88,6 +92,7 @@ export default function CheckoutForm({
       });
       const data = await res.json();
       if (res.ok && data.redirect) {
+        if (product.productPage === "/product/nano-collagen") trackNanoSale("nano_payment", product.price, product.id);
         window.location.href = data.redirect;
         return;
       }
