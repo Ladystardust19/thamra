@@ -1255,7 +1255,26 @@
       const analysis=computeAnalysis();
       const signals=buildBodySignals(state.answers);
       const paid=state.unlockedPaid;
-      const recommendation=productRecommendation(state.answers);
+      const a = state.answers;
+      const concernLabels = {
+        'ცვენა': 'ჭარბი ცვენა', 'შეთხელება': 'სიმკვრივის შემცირება',
+        'მტვრევადობა': 'სიმშრალე და მტვრევადობა', 'პრევენცია': 'თმის არსებული ხარისხის შენარჩუნება'
+      };
+      const goalLabels = {
+        'სწრაფი ზრდა': 'ზრდის ციკლზე ზრუნვა',
+        'სქელი და მოცულობითი': 'ღერის სისქე და სიმკვრივე',
+        'გრძელი და ძლიერი': 'სიგრძისა და სიმტკიცის შენარჩუნება',
+        'ბზინვარე და ელასტიკური': 'ღერის ხარისხი და ელასტიკურობა',
+        'ახალგაზრდული თმის შენარჩუნება': 'თმის ბუნებრივი ხარისხის შენარჩუნება',
+        'ცვენის შეჩერება': 'ჭარბი ცვენის შემცირება'
+      };
+      const concerns = a.q8.map(v => concernLabels[v]).filter(Boolean);
+      const goals = a.q1.map(v => goalLabels[v]).filter(Boolean);
+      const recommendationText = [
+        ...(concerns.length ? ['შენი პასუხების მიხედვით, შენთვის მნიშვნელოვანი საკითხებია: ' + concerns.join(', ') + '.'] : []),
+        ...(goals.length ? ['შენი მიზნებია: ' + goals.join(', ') + '.'] : []),
+        'NANO COLLAGEN HAIR ACTIVE DA-1 აერთიანებს კოლაგენს, კერატინს, ბიოტინსა და სხვა ნუტრიენტებს თმის კვებითი მხარდაჭერისთვის. ქვიზი ვერ ადგენს თმის ცვლილების ზუსტ მიზეზს ან დანამატის ინდივიდუალურ ეფექტს.'
+      ];
       return `<div id="initial">
         ${renderHairAge(analysis.sortedFactors)}
         <div class="folio-grid introduction">
@@ -1284,7 +1303,7 @@
           ${previewProductProfiles()}
           <figure class="recommendation-photo"><img src="/nano-collagen/quiz-recommendation.webp" alt="NANO COLLAGEN HAIR ACTIVE DA-1" width="1092" height="1440" loading="lazy" decoding="async"></figure>
           <div class="reading recommendation-copy">
-            ${recommendation.text.map(paragraph=>`<p>${paragraph}</p>`).join("")}
+            ${recommendationText.map(paragraph=>`<p>${paragraph}</p>`).join("")}
             <p class="recommendation-lead">ამიტომ შენი თმის პროფილის მიხედვით გირჩევ გაეცნო</p>
             <a class="recommendation-button recommendation-primary" href="/product/nano-collagen?utm_source=quiz&utm_medium=referral&utm_content=result_recommendation" target="_top" onclick="trackRecommendation('product_click');quizPixel('QuizProductClicked')"><span>გაიცანი <strong>NANO COLLAGEN HAIR ACTIVE DA-1</strong></span><span aria-hidden="true">→</span></a>
           </div>
