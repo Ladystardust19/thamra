@@ -34,9 +34,11 @@ const inputStyle: React.CSSProperties = {
 export default function CheckoutForm({
   products,
   initialPlanId,
+  checkoutOffer,
 }: {
   products: Product[];
   initialPlanId: string;
+  checkoutOffer?: string;
 }) {
   const [planId, setPlanId] = useState(initialPlanId);
   const [name, setName] = useState("");
@@ -54,6 +56,7 @@ export default function CheckoutForm({
   const needsAddress = !isService && !product.addressOnFile;
   // Hidden products (reached via a direct product-page link) show a fixed title
   // instead of the program dropdown — they aren't in the dropdown's option list.
+  const nanoChoices = initialPlanId === "nano-collagen-3m" || initialPlanId === "nano-collagen";
   const showFixedTitle = isService || !!product.hidden;
 
   const canSubmit =
@@ -75,6 +78,7 @@ export default function CheckoutForm({
         body: JSON.stringify({
           planId,
           expectedPrice: product.price,
+          ...(checkoutOffer ? { checkoutOffer } : {}),
           // Link this order to the originating quiz lead (empty when the buyer
           // didn't come through the quiz in this tab).
           sessionId: peekSessionId(),
@@ -142,7 +146,25 @@ export default function CheckoutForm({
               alignSelf: "start",
             }}
           >
-            {showFixedTitle ? (
+            {nanoChoices ? (
+              <fieldset style={{ border: 0, padding: 0, margin: "0 0 20px", minWidth: 0 }}>
+                <legend style={{ ...labelStyle, marginBottom: 12 }}>აირჩიე კურსი</legend>
+                {["nano-collagen-3m", "nano-collagen"].map(id => {
+                  const option = products.find(p => p.id === id);
+                  if (!option) return null;
+                  const selected = planId === id;
+                  const discounted = !!option.regularPrice && option.regularPrice > option.price;
+                  return <label key={id} style={{ display: "flex", gap: 10, alignItems: "flex-start", border: selected ? "1.5px solid #8B2F3A" : "1px solid rgba(201,169,110,0.45)", borderRadius: 8, padding: 14, marginBottom: 10, cursor: loading ? "default" : "pointer", background: selected ? "#F8F0EC" : "#FDFBF8", fontFamily: FB }}>
+                    <input type="radio" name="nano-plan" checked={selected} disabled={loading} onChange={() => setPlanId(id)} style={{ accentColor: "#8B2F3A", marginTop: 4 }} />
+                    <span style={{ flex: 1 }}>
+                      <strong style={{ display: "block", fontSize: 15, color: "#3D3335" }}>{id === "nano-collagen-3m" ? "3-თვიანი კურსი — 90 პორცია" : "1-თვიანი კურსი — 30 პორცია"}</strong>
+                      <span style={{ display: "flex", alignItems: "baseline", gap: 10, margin: "7px 0", flexWrap: "wrap" }}>{discounted && <del style={{ color: "#6B5F5A", fontSize: 15 }}>{option.regularPrice} ₾</del>}<strong style={{ fontSize: 25, color: "#8B2F3A" }}>{option.price} ₾</strong></span>
+                      {discounted && <span style={{ fontSize: 12, color: "#8B2F3A" }}>{id === "nano-collagen-3m" ? "დაზოგე 129 ₾ · ერთი თვე საჩუქრად" : "−25% პირველ შენაძენზე"}</span>}
+                    </span>
+                  </label>;
+                })}
+              </fieldset>
+            ) : showFixedTitle ? (
               <div
                 style={{
                   fontFamily: FD,
@@ -186,6 +208,7 @@ export default function CheckoutForm({
                 margin: "6px 0 2px",
               }}
             >
+              {product.regularPrice && product.regularPrice > product.price ? <del style={{ fontSize: "1.1rem", color: "#6B5F5A", marginRight: 10 }}>{product.regularPrice} ₾</del> : null}
               {product.price} ₾
             </div>
             <div style={{ fontFamily: FB, fontSize: 12, color: "#6B5F5A" }}>
