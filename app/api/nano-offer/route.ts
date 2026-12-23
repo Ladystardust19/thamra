@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { nanoCookie, offerAge, signOffer, lifetime } from "@/lib/nanoOffer";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
-import { NANO_WAIT_MS } from "@/lib/products";
 
 export async function POST(req: NextRequest) {
   const origin = req.headers.get("origin");
@@ -18,7 +17,7 @@ export async function POST(req: NextRequest) {
   }
   const body = await req.json().catch(() => null);
   const age = offerAge(typeof body?.start === "string" ? body.start : undefined, "start");
-  if (age === null || age < NANO_WAIT_MS) return new NextResponse(null, { status: 403 });
+  if (age === null) return new NextResponse(null, { status: 403 });
 
   const name = typeof body?.name === "string" ? body.name.trim() : "";
   const phone = typeof body?.phone === "string" ? body.phone.trim().replace(/[ ()-]/g, "") : "";
