@@ -541,6 +541,8 @@
           quizCompleted = true;
           try { countQuizAnswers(); } catch { /* Statistics never block results. */ }
           recordStage('results');
+          // Preserve the existing Meta campaign optimization signal for completed quizzes.
+          quizPixel('CompleteRegistration');
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
         animateResultVisuals();
