@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
-import { nanoCookie, priceForVisitor } from "@/lib/nanoOffer";
+import { nanoCookie, priceForVisitor, signOffer } from "@/lib/nanoOffer";
 import type { Metadata } from "next";
-import { PRODUCTS, getProduct } from "@/lib/products";
+import { PRODUCTS, getProduct, NANO_OFFER_PRICE } from "@/lib/products";
 import CheckoutForm from "./CheckoutForm";
 
 export const metadata: Metadata = {
@@ -17,5 +17,7 @@ export default function CheckoutPage({
 }) {
   const initial = getProduct(searchParams.plan ?? "") ?? PRODUCTS[1];
   const token = cookies().get(nanoCookie)?.value;
-  return <CheckoutForm products={PRODUCTS.map(p => priceForVisitor(p, token))} initialPlanId={initial.id} />;
+  const checkoutOffer = initial.id === "nano-collagen-3m" ? signOffer("active") : undefined;
+  const products = PRODUCTS.map(p => checkoutOffer && p.id === "nano-collagen" ? { ...p, price: NANO_OFFER_PRICE } : priceForVisitor(p, token));
+  return <CheckoutForm products={products} initialPlanId={initial.id} checkoutOffer={checkoutOffer} />;
 }
