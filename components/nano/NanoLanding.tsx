@@ -126,7 +126,7 @@ function Hero({
 
         {/* Copy + purchase */}
         <div className="min-w-0">
-          <h1 className="mt-3 whitespace-pre-line font-display text-[clamp(1.5rem,8vw,2.1rem)] font-normal leading-[1.08] text-oxblood md:text-[2.9rem]">
+          <h1 className="mt-3 whitespace-pre-line font-display text-[clamp(1.8rem,8.2vw,2.6rem)] font-semibold leading-[1.08] text-oxblood md:text-[3.3rem]">
             {HERO.title}
           </h1>
 
