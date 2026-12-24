@@ -18,9 +18,9 @@ export default function QuizPage({searchParams}: {searchParams:{payment?:string;
     : preview === "paid" ? "/api/quiz-report?demo=1" : "/api/quiz-report";
   const prices = {[CATALOG_ID]:getProduct(CATALOG_ID)?.price ?? null,[BUNDLE_3M_ID]:getProduct(BUNDLE_3M_ID)?.price ?? null};
   return (
-    <main className="bg-[#FBF6F2]">
+    <div className="bg-[#FBF6F2]">
       {returned && <PurchasePixel quiz />}
       <QuizProductJourney source={source + (source.includes("?") ? "&" : "?") + "embedded=1"} prices={prices} />
-    </main>
+    </div>
   );
 }
