@@ -5,6 +5,7 @@ import { getBogToken, createBogOrder } from "@/lib/bog";
 import { quizOffer, readQuiz, quizOrder, quizCookie, cookieOptions, sealQuiz, validAnswers } from "@/lib/quizAccess";
 import { receipt, receiptCookie } from "@/lib/purchaseReceipt";
 import { randomUUID } from "node:crypto";
+import { isIP } from "node:net";
 import { nanoCookie, priceForVisitor, offerAge } from "@/lib/nanoOffer";
 import { getProduct, NANO_OFFER_PRICE } from "@/lib/products";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
@@ -66,6 +67,7 @@ export async function POST(req: NextRequest) {
       attribution?: unknown;
       slot?: string;
       customer?: Customer;
+      metaConsent?: boolean;
     };
 
     // Price is derived from the catalog server-side — never trust a client amount.
@@ -128,7 +130,15 @@ export async function POST(req: NextRequest) {
       const v = req.cookies.get(key)?.value;
       return v && /^fb\.\d+\.\d{10,13}\.[\w.-]{1,400}$/.test(v) ? v : undefined;
     };
-    const metaBrowser = {fbp:cookie("_fbp"), fbc:cookie("_fbc")};
+    const metaConsent = payload.metaConsent === true && catalog?.productPage === "/product/nano-collagen";
+    // Vercel's own forwarding header is used, not a bank callback or client-supplied IP.
+    const ip = req.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim();
+    const ua = req.headers.get("user-agent")?.trim();
+    const metaBrowser = {
+      fbp:cookie("_fbp"), fbc:cookie("_fbc"),
+      ...(metaConsent && ip && isIP(ip) ? {clientIp:ip} : {}),
+      ...(metaConsent && ua ? {userAgent:ua.slice(0,1024)} : {}),
+    };
     const quizRecommendationId = !quiz && catalog?.productPage === "/product/nano-collagen" && validRecommendationId(payload.quizRecommendationId) ? payload.quizRecommendationId : undefined;
     const { error: insertErr } = await admin.from("orders").insert({
       external_order_id: externalOrderId,
@@ -143,7 +153,7 @@ export async function POST(req: NextRequest) {
       city: city || null,
       address: address || null,
       session_id: sessionId,
-      ...(attribution || metaBrowser.fbp || metaBrowser.fbc || quizRecommendationId ? { payment_detail: { attribution,metaBrowser, ...(quizRecommendationId ? {quizRecommendationId} : {}) } } : {}),
+      payment_detail: { attribution,metaBrowser,metaConsent, ...(quizRecommendationId ? {quizRecommendationId} : {}) },
     });
     if (insertErr) {
       console.error("checkout: order insert failed:", insertErr);
