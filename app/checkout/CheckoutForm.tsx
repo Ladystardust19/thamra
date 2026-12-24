@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { readCampaign, campaignRun } from "@/lib/campaignAttribution";
 import { trackNanoSale } from "@/lib/salesTracking";
 import Link from "next/link";
 import type { Product } from "@/lib/products";
@@ -86,6 +87,8 @@ export default function CheckoutForm({
           // Link this order to the originating quiz lead (empty when the buyer
           // didn't come through the quiz in this tab).
           sessionId: peekSessionId(),
+          attribution: readCampaign(),
+          salesRun: readRecommendationReferral()?.run || campaignRun(),
           ...(product.productPage === "/product/nano-collagen" ? {quizRecommendationId: readRecommendationReferral()?.id} : {}),
           customer: { name, phone, email, city, address },
         }),
