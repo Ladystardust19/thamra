@@ -48,6 +48,7 @@ export default function CheckoutForm({
   const [city, setCity] = useState("");
   const [address, setAddress] = useState("");
   const [terms, setTerms] = useState(false);
+  const [metaConsent, setMetaConsent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -88,6 +89,7 @@ export default function CheckoutForm({
           sessionId: peekSessionId(),
           ...(product.productPage === "/product/nano-collagen" ? {quizRecommendationId: readRecommendationReferral()?.id} : {}),
           customer: { name, phone, email, city, address },
+          metaConsent: backToNano && metaConsent,
         }),
       });
       const data = await res.json();
@@ -325,6 +327,13 @@ export default function CheckoutForm({
                 .
               </span>
             </label>
+
+            {backToNano && (
+              <label style={{ display: "flex", alignItems: "flex-start", gap: 8, fontFamily: FB, fontSize: 12, lineHeight: 1.5 }}>
+                <input type="checkbox" checked={metaConsent} onChange={(e) => setMetaConsent(e.target.checked)} style={{ marginTop: 3 }} />
+                <span>თანახმა ვარ, რეკლამის ეფექტურობის გასაზომად Meta-ს გადაეცეს დაშიფრული ჰეშით დამუშავებული ტელეფონი და ელფოსტა (თუ მივუთითე), ბრაუზერის მონაცემები და შეძენის ინფორმაცია. თანხმობა არჩევითია.</span>
+              </label>
+            )}
 
             {error && (
               <p style={{ fontFamily: FB, fontSize: 14, color: "#b00020", margin: 0 }}>{error}</p>
