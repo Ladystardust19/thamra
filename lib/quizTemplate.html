@@ -105,6 +105,7 @@
 .consult-price{border-top:1px solid #ffdfb238;text-align:center;padding:18px 0}
 .consult-price strong{font-size:24px;color:#ffe3b5;white-space:nowrap}
 @media(max-width:480px){.consult-offer ol>li{padding-left:0}.consult-offer ol>li::before{position:static;display:block;margin-bottom:8px}}
+body.inline-results{min-height:0!important;height:auto!important;overflow:visible!important} body.inline-results #app-root{flex:none!important;height:auto!important;max-height:none!important;overflow:visible!important;padding-bottom:0!important} body.inline-results #app-header{position:relative!important} body.inline-results #sticky-footer{display:none!important}
 </style>
   <link rel="stylesheet" href="/quiz-layout.css" />
 </head>
@@ -914,6 +915,29 @@
         }
       } catch { /* Standalone reports use the local Georgian fonts. */ }
     }
+    const inlineProduct = parent !== window && new URLSearchParams(location.search).get("embedded") === "1";
+    let inlineResize;
+    function notifyInlineResults(active) {
+      if (!inlineProduct) return;
+      inlineResize?.disconnect();
+      document.body.classList.toggle("inline-results", active);
+      if (!active) { parent.postMessage({type:"thamra-quiz-reset"}, location.origin); return; }
+      const report = document.getElementById("initial");
+      const measure = () => { if (report?.isConnected) parent.postMessage({type:"thamra-quiz-results",height:Math.ceil(report.getBoundingClientRect().bottom + 28)},location.origin); };
+      inlineResize = new ResizeObserver(measure);
+      if(report) inlineResize.observe(report);
+      requestAnimationFrame(measure);
+    }
+    window.addEventListener("message", event => {
+      if (!inlineProduct || event.origin !== location.origin || event.source !== parent || state.screen !== "results" || state.unlockedPaid) return;
+      if(event.data?.type === "thamra-product-enter") { trackRecommendation("product_landing"); parent.postMessage({type:"thamra-product-ready"},location.origin); }
+    });
+    function openInlineProduct(event) {
+      if (!inlineProduct) return;
+      event.preventDefault();
+      trackRecommendation("product_click"); quizPixel("QuizProductClicked");
+      parent.postMessage({type:"thamra-product-scroll"},location.origin);
+    }
     const bookingLabel = 'გაიცანი NANO COLLAGEN HAIR ACTIVE DA-1 →';
     const footer = document.getElementById('sticky-footer');
     const resultsRoot = document.getElementById('app-root');
@@ -977,6 +1001,7 @@
       document.body.classList.toggle('free-results',freeResults);
       stickyFooter.classList.remove('concealed');
       stickyFooter.classList.add('hidden');
+      if (!freeResults) notifyInlineResults(false);
 
       if (state.screen === 'welcome') {
         backBtn.classList.add('hidden');
@@ -1052,6 +1077,7 @@
         root.innerHTML = renderResultsContainer();
         root.scrollTop = 0;
         watchBooking();
+        if (freeResults && inlineProduct) { stickyFooter.classList.add("hidden"); notifyInlineResults(true); }
         if (!freeResults) loadBooking();
         return;
       }
@@ -1211,15 +1237,7 @@
             ${signals.map((s,i)=>`<details class="signal" ${i===0?'open':''}><summary>${s.lead}</summary><p>${s.tip}</p></details>`).join('')}
           </div>
         </section>` : ''}
-        <section id="free-steps" class="chapter folio-grid routines" tabindex="-1">
-          <div class="side">
-            <h2>3 მარტივი ნაბიჯი ხვალიდანვე</h2>
-          </div>
-          <div class="reading"><ol class="habits"><li><strong>ცილით დაწყებული საუზმე ყოველ დილით</strong><p>დილით 20 გრამიდან 25 გრამამდე ცილის მიღება (მაგალითად, კვერცხი ან ხაჭო) თმის ძირს აძლევს სიგნალს, რომ ორგანიზმს საკმარისი ძალა აქვს.</p></li>
-<li><strong>თბილი და არა ცხელი წყლით დაბანა</strong><p>ზედმეტად ცხელი წყალი აშრობს თავის კანს და ასუსტებს მის ბუნებრივ დამცავ ფენას.</p></li>
-<li><strong>დაძინებამდე 45 წუთით ადრე ეკრანების გამორთვა</strong><p>ეს მარტივი ნაბიჯი დაგიმშვიდებს ნერვულ სისტემას და დაგეხმარება ძილის გამოსწორებაში.<br>გაგიუმჯობესებს თავის კანში სისხლის მიმოქცევას და თმის ფოლიკულებს აღდგენის სივრცეს გაუჩენს.</p></li></ol>
-          </div>
-        </section>
+
         `;
     }
 
@@ -1270,7 +1288,7 @@
           <div class="reading recommendation-copy">
             ${recommendation.text.map(paragraph=>`<p>${paragraph}</p>`).join("")}
             <p class="recommendation-lead">ამიტომ შენი თმის პროფილის მიხედვით გირჩევ გაეცნო</p>
-            <a class="recommendation-button recommendation-primary" href="/product/nano-collagen?utm_source=quiz&utm_medium=referral&utm_content=result_recommendation" target="_top" onclick="trackRecommendation('product_click');quizPixel('QuizProductClicked')"><span>გაიცანი <strong>NANO COLLAGEN HAIR ACTIVE DA-1</strong></span><span aria-hidden="true">→</span></a>
+            <a class="recommendation-button recommendation-primary" href="/product/nano-collagen?utm_source=quiz&utm_medium=referral&utm_content=result_recommendation" target="_top" onclick="if(inlineProduct) openInlineProduct(event); else {trackRecommendation('product_click');quizPixel('QuizProductClicked')}"><span>გაიცანი <strong>NANO COLLAGEN HAIR ACTIVE DA-1</strong></span><span aria-hidden="true">→</span></a>
           </div>
           <div class="recommendation-timeline">
             <h3>როგორ დაგეხმარება ნანო-კოლაგენის ჰეარ აქტივი</h3>
@@ -1279,7 +1297,7 @@
               <li><h4>2 თვე</h4><p>თმის ძირები ძლიერდება. თმას უბრუნდება ბუნებრივი ბზინვარება და ჯანსაღი იერი.</p></li>
               <li><h4>3 თვე</h4><p>სარკეში ხედავ შესამჩნევად უფრო სავსე, ხშირ და ცოცხალ თმას, რომელიც მარტივად იღებს სასურველ ფორმას.</p></li>
             </ol>
-            <a class="recommendation-button" href="/product/nano-collagen?utm_source=quiz&utm_medium=referral&utm_content=result_recommendation" target="_top" onclick="trackRecommendation('product_click');quizPixel('QuizProductClicked')">გაიცანი NANO COLLAGEN HAIR ACTIVE DA-1 <span aria-hidden="true">→</span></a>
+            <a class="recommendation-button" href="/product/nano-collagen?utm_source=quiz&utm_medium=referral&utm_content=result_recommendation" target="_top" onclick="if(inlineProduct) openInlineProduct(event); else {trackRecommendation('product_click');quizPixel('QuizProductClicked')}">გაიცანი NANO COLLAGEN HAIR ACTIVE DA-1 <span aria-hidden="true">→</span></a>
           </div>
         </section>`}
         ${paid ? `<section class="chapter folio-grid invitation" id="quiz-payment" tabindex="-1" aria-labelledby="payment-title">
