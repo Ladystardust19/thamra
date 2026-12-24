@@ -72,6 +72,7 @@ export default function RootLayout({
           }}
         />
 
+        <script dangerouslySetInnerHTML={{__html: "(function(){try{var p=new URLSearchParams(location.search),t={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','ad_id','adset_id','campaign_id','fbclid'].forEach(function(k){var v=p.get(k);if(v)t[k]=v.slice(0,256)});if(Object.keys(t).length&&t.utm_source!=='quiz')sessionStorage.setItem('thamra_campaign_v1',JSON.stringify(t))}catch(e){}})();"}} />
         <SiteHeader />
         {children}
         <SiteFooter />
