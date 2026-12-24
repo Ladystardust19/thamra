@@ -6,12 +6,16 @@ const sent = new Set<string>();
 
 export default function PurchasePixel({ quiz = false }: { quiz?: boolean }) {
   useEffect(() => {
-    const pixel = (window as Window & { fbq?: (...args: unknown[]) => void }).fbq;
-    if (!pixel) return;
+
     const controller = new AbortController();
     const { signal } = controller;
     let timer: number;
     async function check(attempt: number) {
+      const pixel = (window as Window & { fbq?: (...args: unknown[]) => void }).fbq;
+      if (!pixel) {
+        if (!signal.aborted && attempt < 30) timer = window.setTimeout(() => check(attempt + 1), 3000);
+        return;
+      }
       try {
         const response = await fetch("/api/purchase-event" + (quiz ? "?quiz=1" : ""), {
           cache: "no-store", signal,
