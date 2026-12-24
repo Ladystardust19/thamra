@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { trackNanoSale } from "@/lib/salesTracking";
 import Link from "next/link";
 import type { Product } from "@/lib/products";
@@ -56,6 +56,42 @@ export default function CheckoutForm({
   useEffect(() => {
     if (backToNano) trackNanoSale("nano_checkout", product.price, product.id);
   }, [backToNano, product.price, product.id]);
+  const detail = useRef<{run:string;visit:string;referralId?:string;seq:number;visibleSince:number|null;elapsed:number}|null>(null);
+  const selected = useRef({plan:product.id,price:product.price});
+  selected.current={plan:product.id,price:product.price};
+  function detailEvent(action:string,field?:string,choice=selected.current) {
+    try {
+      const d=detail.current;if(!d)return;
+      const elapsed=Math.round(d.elapsed+(d.visibleSince===null?0:performance.now()-d.visibleSince));
+      void fetch("/api/sales-progress",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({run:d.run,stage:"checkout_detail",visit:d.visit,referralId:d.referralId,action,field,plan:choice.plan,price:choice.price,elapsed,seq:++d.seq})}).catch(()=>{});
+    }catch{/* Analytics never interrupt checkout. */}
+  }
+  useEffect(()=>{
+    if(!backToNano)return;
+    try {
+      const referral=readRecommendationReferral();
+      let run=referral?.run||sessionStorage.getItem("thamra_sales_run");
+      if(!run){run=crypto.randomUUID();sessionStorage.setItem("thamra_sales_run",run);}
+      detail.current={run,visit:crypto.randomUUID(),referralId:referral?.id,seq:0,elapsed:0,visibleSince:document.visibilityState==="visible"?performance.now():null};
+      detailEvent("open");
+      const visibility=()=>{
+        const d=detail.current;if(!d)return;
+        if(document.visibilityState==="hidden"){if(d.visibleSince!==null){d.elapsed+=performance.now()-d.visibleSince;d.visibleSince=null;}detailEvent("hidden");}
+        else if(d.visibleSince===null)d.visibleSince=performance.now();
+      };
+      const hide=()=>{const d=detail.current;if(d?.visibleSince!==null&&d?.visibleSince!==undefined){d.elapsed+=performance.now()-d.visibleSince;d.visibleSince=null;}detailEvent("hidden");};
+      const show=()=>{const d=detail.current;if(d&&document.visibilityState==="visible"&&d.visibleSince===null)d.visibleSince=performance.now();};
+      document.addEventListener("visibilitychange",visibility);
+      window.addEventListener("pagehide",hide);window.addEventListener("pageshow",show);
+      const timer=window.setInterval(()=>{if(document.visibilityState==="visible")detailEvent("heartbeat");},15000);
+      return()=>{clearInterval(timer);document.removeEventListener("visibilitychange",visibility);window.removeEventListener("pagehide",hide);window.removeEventListener("pageshow",show);detailEvent("hidden");detail.current=null;};
+    }catch{/* Analytics never interrupt checkout. */}
+  },[backToNano]);
+  function changeField(field:string,oldValue:string,newValue:string,setter:(v:string)=>void){
+    setter(newValue);
+    if(!oldValue.trim()&&newValue.trim())detailEvent("field_filled",field);
+    else if(oldValue.trim()&&!newValue.trim())detailEvent("field_cleared",field);
+  }
   const isService = !!product.service;
   const needsAddress = !isService && !product.addressOnFile;
   // Hidden products (reached via a direct product-page link) show a fixed title
@@ -73,6 +109,7 @@ export default function CheckoutForm({
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!canSubmit) return;
+    detailEvent("submit");
     setLoading(true);
     setError("");
     try {
@@ -93,15 +130,18 @@ export default function CheckoutForm({
       const data = await res.json();
       if (res.ok && data.redirect) {
         if (product.productPage === "/product/nano-collagen") trackNanoSale("nano_payment", product.price, product.id);
+        detailEvent("payment_redirect");
         window.location.href = data.redirect;
         return;
       }
+      detailEvent("payment_error");
       setError(data.error === "price_changed"
         ? "ფასი შეიცვალა. განაახლე გვერდი და გადაამოწმე თანხა გადახდამდე."
         : "გადახდის დაწყება ვერ მოხერხდა. გთხოვ სცადე თავიდან ან დაგვიკავშირდი."
       );
       console.error("checkout error:", data);
     } catch (err) {
+      detailEvent("payment_error");
       setError("კავშირის შეცდომა. გთხოვ სცადე თავიდან.");
       console.error(err);
     }
@@ -113,6 +153,7 @@ export default function CheckoutForm({
       <div style={{ maxWidth: 880, margin: "0 auto" }}>
         <Link
           href={backToNano ? "/product/nano-collagen" : "/programs"}
+          onClick={()=>detailEvent("back")}
           style={{
             fontFamily: FB,
             fontSize: 13,
@@ -160,7 +201,7 @@ export default function CheckoutForm({
                   const selected = planId === id;
                   const discounted = !!option.regularPrice && option.regularPrice > option.price;
                   return <label key={id} style={{ display: "flex", gap: 10, alignItems: "flex-start", border: selected ? "1.5px solid #8B2F3A" : "1px solid rgba(201,169,110,0.45)", borderRadius: 8, padding: 14, marginBottom: 10, cursor: loading ? "default" : "pointer", background: selected ? "#F8F0EC" : "#FDFBF8", fontFamily: FB }}>
-                    <input type="radio" name="nano-plan" checked={selected} disabled={loading} onChange={() => setPlanId(id)} style={{ accentColor: "#8B2F3A", marginTop: 4 }} />
+                    <input type="radio" name="nano-plan" checked={selected} disabled={loading} onChange={() => {setPlanId(id);detailEvent("plan_change",undefined,{plan:id,price:option.price});}} style={{ accentColor: "#8B2F3A", marginTop: 4 }} />
                     <span style={{ flex: 1 }}>
                       <strong style={{ display: "block", fontSize: 15, color: "#3D3335" }}>{id === "nano-collagen-3m" ? "3-თვიანი კურსი — 90 პორცია" : "1-თვიანი კურსი — 30 პორცია"}</strong>
                       <span style={{ display: "flex", alignItems: "baseline", gap: 10, margin: "7px 0", flexWrap: "wrap" }}>{discounted && <del style={{ color: "#6B5F5A", fontSize: 15 }}>{option.regularPrice} ₾</del>}<strong style={{ fontSize: 25, color: "#8B2F3A" }}>{option.price} ₾</strong></span>
@@ -254,14 +295,14 @@ export default function CheckoutForm({
           <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             <div>
               <label style={labelStyle}>სახელი და გვარი *</label>
-              <input style={inputStyle} value={name} onChange={(e) => setName(e.target.value)} />
+              <input style={inputStyle} value={name} onFocus={()=>detailEvent("field_focus","name")} onChange={(e) => changeField("name",name,e.target.value,setName)} />
             </div>
             <div>
               <label style={labelStyle}>ტელეფონი *</label>
               <input
                 style={inputStyle}
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onFocus={()=>detailEvent("field_focus","phone")} onChange={(e) => changeField("phone",phone,e.target.value,setPhone)}
                 inputMode="tel"
                 placeholder="5xx xx xx xx"
               />
@@ -271,7 +312,7 @@ export default function CheckoutForm({
               <input
                 style={inputStyle}
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onFocus={()=>detailEvent("field_focus","email")} onChange={(e) => changeField("email",email,e.target.value,setEmail)}
                 inputMode="email"
               />
             </div>
@@ -279,14 +320,14 @@ export default function CheckoutForm({
               <>
                 <div>
                   <label style={labelStyle}>ქალაქი *</label>
-                  <input style={inputStyle} value={city} onChange={(e) => setCity(e.target.value)} />
+                  <input style={inputStyle} value={city} onFocus={()=>detailEvent("field_focus","city")} onChange={(e) => changeField("city",city,e.target.value,setCity)} />
                 </div>
                 <div>
                   <label style={labelStyle}>მისამართი *</label>
                   <input
                     style={inputStyle}
                     value={address}
-                    onChange={(e) => setAddress(e.target.value)}
+                    onFocus={()=>detailEvent("field_focus","address")} onChange={(e) => changeField("address",address,e.target.value,setAddress)}
                     placeholder="ქუჩა, ბინა, სადარბაზო..."
                   />
                 </div>
@@ -310,7 +351,7 @@ export default function CheckoutForm({
               <input
                 type="checkbox"
                 checked={terms}
-                onChange={(e) => setTerms(e.target.checked)}
+                onChange={(e) => {setTerms(e.target.checked);detailEvent(e.target.checked?"terms_checked":"terms_unchecked");}}
                 style={{ marginTop: 3 }}
               />
               <span>
