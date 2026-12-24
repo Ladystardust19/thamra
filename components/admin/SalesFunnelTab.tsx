@@ -36,7 +36,7 @@ export default function SalesFunnelTab({range}:{range:DateRange}) {
     ["ბანკის გადახდაზე გადავიდა",count("nano_payment",true),count("nano_payment")],
     ["წარმატებული შეკვეთები",data.quizPaid,data.paid]
   ];
-  const campaign=(a:unknown)=>{const t=a as Record<string,unknown>|null;return [t?.utm_source,t?.utm_campaign||t?.campaign_id,t?.utm_content||t?.ad_id].filter(Boolean).join(" / ")||"უცნობი წყარო";};
+  const campaign=(a:unknown)=>{const t=a as Record<string,unknown>|null;return [t?.utm_source,t?.utm_campaign||t?.campaign_id,t?.utm_term||t?.adset_id,t?.utm_content||t?.ad_id].filter(Boolean).join(" / ")||"უცნობი წყარო";};
   const groups=new Map<string,{visits:Set<string>;buyers:Set<string>;orders:number;revenue:number}>();
   const group=(k:string)=>{if(!groups.has(k))groups.set(k,{visits:new Set(),buyers:new Set(),orders:0,revenue:0});return groups.get(k)!;};
   for(const r of data.rows)if(r.screen==="nano_view")group(campaign(r.attribution)).visits.add(r.session_id);
@@ -50,7 +50,7 @@ export default function SalesFunnelTab({range}:{range:DateRange}) {
       </tbody></table>
     </div>
     <h3 className="font-display text-2xl text-oxblood">კამპანიები და რეკლამები</h3>
-    <p className="text-sm text-muted">წყარო / კამპანია / რეკლამა. კონვერსია ითვლის მხოლოდ იმავე პერიოდში დაფიქსირებულ ვიზიტებთან დაკავშირებულ მყიდველებს. ძველი შეკვეთების დაკარგული UTM მონაცემები არ აღდგება.</p>
+    <p className="text-sm text-muted">წყარო / კამპანია / აუდიტორია / რეკლამა. კონვერსია ითვლის მხოლოდ იმავე პერიოდში დაფიქსირებულ ვიზიტებთან დაკავშირებულ მყიდველებს. ძველი შეკვეთების დაკარგული UTM მონაცემები არ აღდგება.</p>
     <div className="overflow-x-auto rounded-xl border border-gold/25 bg-white/60"><table className="w-full text-sm text-left"><thead><tr><th className="p-3">კამპანია / რეკლამა</th><th className="p-3">ვიზიტები</th><th className="p-3">შეკვეთები</th><th className="p-3">შემოსავალი</th><th className="p-3">კონვერსია</th></tr></thead><tbody>{Array.from(groups.entries()).sort((a,b)=>b[1].revenue-a[1].revenue).map(([k,g])=><tr key={k} className="border-t border-gold/10"><td className="p-3 break-words">{k}</td><td className="p-3">{g.visits.size}</td><td className="p-3">{g.orders}</td><td className="p-3">{g.revenue} ₾</td><td className="p-3">{g.visits.size?(100*g.buyers.size/g.visits.size).toFixed(1)+"%":"—"}</td></tr>)}</tbody></table></div>
     <p className="text-oxblood font-semibold">ნანო კოლაგენის შემოსავალი: {data.revenue.toLocaleString("ka-GE")} ₾</p>
   </section>;
