@@ -1,3 +1,6 @@
+import QuizProductJourney from "@/components/quiz/QuizProductJourney";
+import { getProduct } from "@/lib/products";
+import { CATALOG_ID, BUNDLE_3M_ID } from "@/lib/nanoCollagen";
 import PurchasePixel from "@/components/PurchasePixel";
 import { pageMetadata } from "@/lib/seo";
 
@@ -13,11 +16,11 @@ export default function QuizPage({searchParams}: {searchParams:{payment?:string;
   const source = returned ? "/api/quiz-report?payment=" + searchParams.payment
     : preview === "free" ? "/api/quiz-report?sample=free"
     : preview === "paid" ? "/api/quiz-report?demo=1" : "/api/quiz-report";
+  const prices = {[CATALOG_ID]:getProduct(CATALOG_ID)?.price ?? null,[BUNDLE_3M_ID]:getProduct(BUNDLE_3M_ID)?.price ?? null};
   return (
     <main className="bg-[#FBF6F2]">
       {returned && <PurchasePixel quiz />}
-      <iframe src={source}
-        title="THAMRA · თმის მდგომარეობის შეფასება" className="block h-[100dvh] w-full border-0" />
+      <QuizProductJourney source={source + (source.includes("?") ? "&" : "?") + "embedded=1"} prices={prices} />
     </main>
   );
 }
