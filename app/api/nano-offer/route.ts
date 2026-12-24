@@ -7,7 +7,7 @@ export async function POST(req: NextRequest) {
   const origin = req.headers.get("origin");
   const page = req.headers.get("referer")?.split(/[?#]/)[0];
   if (!origin || origin !== (req.headers.get("x-forwarded-proto") ?? req.nextUrl.protocol.slice(0, -1)) + "://" + req.headers.get("host") ||
-      page !== origin + "/product/nano-collagen") return new NextResponse(null, { status: 403 });
+      (page !== origin + "/product/nano-collagen" && page !== origin + "/quiz")) return new NextResponse(null, { status: 403 });
 
   const existing = req.cookies.get(nanoCookie)?.value;
   if (existing && offerAge(existing, "active") !== null) {
