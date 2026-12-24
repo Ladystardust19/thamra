@@ -65,6 +65,7 @@ export async function POST(req: NextRequest) {
       sessionId?: string;
       quizRecommendationId?: string;
       attribution?: unknown;
+      salesRun?: string;
       slot?: string;
       customer?: Customer;
       metaConsent?: boolean;
@@ -93,7 +94,8 @@ export async function POST(req: NextRequest) {
     // Bank returns can lose the original landing URL. A new quiz has a fresh contact ID.
     const retry = quiz && !payload.sessionId ? prior : null;
     const sessionId = cleanSessionId(retry?.session_id ?? payload.sessionId);
-    const attribution = quiz ? quizAttribution(retry?.payment_detail?.attribution ?? payload.attribution) : null;
+    const attribution = quizAttribution(quiz ? retry?.payment_detail?.attribution ?? payload.attribution : payload.attribution);
+    const salesRun = cleanSessionId(payload.salesRun);
 
     // Consultation carries a chosen time slot. If a slot was sent it must be a
     // valid template instant; a consultation with no slot is rejected so the
@@ -153,7 +155,7 @@ export async function POST(req: NextRequest) {
       city: city || null,
       address: address || null,
       session_id: sessionId,
-      payment_detail: { attribution,metaBrowser,metaConsent, ...(quizRecommendationId ? {quizRecommendationId} : {}) },
+      payment_detail: { attribution,metaBrowser,metaConsent, ...(salesRun ? {salesRun} : {}), ...(quizRecommendationId ? {quizRecommendationId} : {}) },
     });
     if (insertErr) {
       console.error("checkout: order insert failed:", insertErr);
