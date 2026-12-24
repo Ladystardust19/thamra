@@ -19,6 +19,10 @@ function notice(message:string, retry=false) {
 }
 
 export async function GET(req:NextRequest) {
+  if (req.headers.get("sec-fetch-dest") === "document" && !req.nextUrl.searchParams.has("embedded") && !["payment","sample","preview","demo"].some(key=>req.nextUrl.searchParams.has(key))) {
+    const url = req.nextUrl.clone(); url.pathname = "/quiz";
+    return Response.redirect(url, 307);
+  }
   const dev = process.env.NODE_ENV === "development";
   const contactPreview = (dev || process.env.VERCEL_ENV === "preview") && req.nextUrl.searchParams.get("preview") === "contact";
   const demo = dev && req.nextUrl.searchParams.get("demo")==="1";
