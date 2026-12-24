@@ -22,6 +22,17 @@ function retryPost(body:string, token:string) {
 }
 
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
+// Normalize Georgian local mobile numbers to international digits. Never guess foreign prefixes.
+function normalizedPhone(input: unknown): string | undefined {
+  if (typeof input !== "string") return;
+  const raw = input.trim();
+  if (!/^[+\d\s().-]+$/.test(raw)) return;
+  let digits = raw.replace(/\D/g, "");
+  if (raw.startsWith("00")) digits = digits.slice(2);
+  else if (!raw.startsWith("+") && /^5\d{8}$/.test(digits)) digits = "995" + digits;
+  else if (!raw.startsWith("+") && !/^995\d{9}$/.test(digits)) return;
+  return /^[1-9]\d{7,14}$/.test(digits) ? digits : undefined;
+}
 export function purchaseId(id: string, plan: string) {
   return plan === "nano-collagen" || plan === "nano-collagen-3m" ? id : hash("Purchase:" + id);
 }
@@ -30,7 +41,7 @@ export async function sendPurchase(id: string) {
   if (process.env.VERCEL_ENV !== "production") return { state: "disabled" };
   const db = getSupabaseAdmin();
   const { data: row, error } = await db.from("orders")
-    .select("program_id,status,bog_order_id,payment_detail,currency,updated_at,customer_email,session_id")
+    .select("program_id,status,bog_order_id,payment_detail,currency,updated_at,customer_email,customer_phone,session_id")
     .eq("external_order_id", id).maybeSingle();
   if (error) throw Error("purchase lookup");
   const detail = row?.payment_detail;
@@ -62,7 +73,10 @@ export async function sendPurchase(id: string) {
     custom_data:{value,currency:"GEL"},
     user_data:{
       external_id:[hash(row.session_id || id)],
-      ...(row.customer_email ? {em:[hash(row.customer_email.trim().toLowerCase())]} : {}),
+      ...(detail.metaConsent === true && row.customer_email ? {em:[hash(row.customer_email.trim().toLowerCase())]} : {}),
+      ...(detail.metaConsent === true && normalizedPhone(row.customer_phone) ? {ph:[hash(normalizedPhone(row.customer_phone)!)]} : {}),
+      ...(detail.metaConsent === true && detail.metaBrowser?.clientIp ? {client_ip_address:detail.metaBrowser.clientIp} : {}),
+      ...(detail.metaConsent === true && detail.metaBrowser?.userAgent ? {client_user_agent:detail.metaBrowser.userAgent} : {}),
       fbp:detail.metaBrowser?.fbp, fbc:detail.metaBrowser?.fbc,
     }
   };
