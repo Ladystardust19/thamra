@@ -452,15 +452,7 @@ function Ingredients() {
           ))}
         </ul>
 
-        <div className="mt-8 text-center">
-          <Link
-            href="#nano-bundles"
-            className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-oxblood px-6 py-3 font-body text-[15px] text-cream-soft transition-colors hover:bg-oxblood-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oxblood"
-          >
-            {INGREDIENTS.chooseBundle}
-            <ArrowUp aria-hidden size={16} strokeWidth={1.5} />
-          </Link>
-        </div>
+
       </div>
     </section>
   );
