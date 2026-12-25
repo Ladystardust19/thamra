@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
         if (status === "completed") await track();
         return NextResponse.json({ok:true});
       }
-      let attribution = null;
+      let attribution = quizAttribution(prior.payment_detail?.attribution);
       if (externalOrderId.startsWith("quiz-")) {
         const {data: expected, error: lookup} = await admin.from("orders")
           .select("bog_order_id,payment_detail").eq("external_order_id", externalOrderId)
@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
         .update({
           status,
           bog_order_id: body.order_id ?? null,
-          payment_detail: { ...detail, ...(attribution ? {attribution} : {}), metaBrowser:prior.payment_detail?.metaBrowser, ...(prior.payment_detail?.quizRecommendationId ? {quizRecommendationId:prior.payment_detail.quizRecommendationId} : {}) },
+          payment_detail: { ...detail, ...(attribution ? {attribution} : {}), metaBrowser:prior.payment_detail?.metaBrowser, ...(prior.payment_detail?.metaConsent === true ? {metaConsent:true} : {}), ...(prior.payment_detail?.salesRun ? {salesRun:prior.payment_detail.salesRun} : {}), ...(prior.payment_detail?.quizRecommendationId ? {quizRecommendationId:prior.payment_detail.quizRecommendationId} : {}) },
           updated_at: new Date().toISOString(),
         })
         .eq("external_order_id", externalOrderId).eq("status",prior.status).select("id").maybeSingle();
