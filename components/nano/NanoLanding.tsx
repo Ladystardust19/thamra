@@ -144,7 +144,7 @@ function Hero() {
           </div>
 
           <a href="#nano-bundles" className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-oxblood px-6 py-4 font-body text-[16px] text-cream-soft sm:w-auto sm:px-12">
-            აირჩიე შენი კურსი <span aria-hidden="true">↓</span>
+            {HERO.cta} <span aria-hidden="true">↓</span>
           </a>
 
         </div>
@@ -159,7 +159,6 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
   return (
     <section id="nano-bundles" data-nano-section="bundles" className="scroll-mt-24 bg-cream px-5 py-16 md:px-8">
       <div className="mx-auto max-w-lg">
-        <h2 className="text-center font-display text-[2rem] leading-tight text-oxblood md:text-[2.5rem]">აირჩიე შენი კურსი</h2>
           {/* Bundle selector */}
           <fieldset className="mt-8 max-w-lg">
             <legend className="sr-only">შეძენის ვარიანტი</legend>
