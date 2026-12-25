@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowUp, Check, ChevronDown, Clock3, Factory, FlaskConical, Leaf, Maximize2, Minimize2, Sparkle, X } from "lucide-react";
-import MonthlyOffer from "./MonthlyOffer";
 import NanoVisitTracker from "./NanoVisitTracker";
 import { getProduct, NANO_OFFER_PRICE } from "@/lib/products";
 import { useEffect, useId, useRef, useState } from "react";
@@ -40,24 +39,17 @@ import {
 type Prices = Record<string, number | null>;
 
 export default function NanoLanding({ prices: basePrices }: { prices: Prices }) {
-  const [active, setActive] = useState(false);
-  const prices = active ? { ...basePrices, [BUNDLES[0].id]: NANO_OFFER_PRICE } : basePrices;
+  const prices = { ...basePrices, [BUNDLES[0].id]: NANO_OFFER_PRICE };
   // Default to the "most popular" 3-month bundle — standard high-intent default.
   const [selected, setSelected] = useState(BUNDLES[1].id);
 
-  const checkoutHref = `/checkout?plan=${selected}${active && selected === BUNDLES[0].id ? "&offer=1" : ""}`;
+  const checkoutHref = `/checkout?plan=${selected}${selected === BUNDLES[0].id ? "&offer=1" : ""}`;
 
   return (
     <>
-      <MonthlyOffer onUnlock={setActive} />
       <NanoVisitTracker />
       <main data-nano-landing className="bg-cream">
-        <Hero
-          prices={prices}
-          selected={selected}
-          onSelect={setSelected}
-          checkoutHref={checkoutHref}
-        />
+        <Hero />
         <Testimonials />
         <FormulaStory />
         <Ingredients />
@@ -66,34 +58,21 @@ export default function NanoLanding({ prices: basePrices }: { prices: Prices }) 
         <Compare />
         <Ritual />
         <Experts />
+        <CourseSelector prices={prices} selected={selected} onSelect={setSelected} checkoutHref={checkoutHref} />
         <Faq />
         <div data-nano-section="article" className="border-y border-gold/20 bg-cream px-5 py-7 text-center">
           <Link href={MENOPAUSE_HAIR_ARTICLE} className="text-oxblood underline decoration-gold underline-offset-4">
             რატომ კარგავს თმა მოცულობას მენოპაუზის დროს?
           </Link>
         </div>
-        <FinalCta href={checkoutHref} />
+        <FinalCta href="#nano-bundles" />
       </main>
     </>
   );
 }
 
 /* ============================ 1. HERO ============================ */
-function Hero({
-  prices,
-  selected,
-  onSelect,
-  checkoutHref,
-}: {
-  prices: Prices;
-  selected: string;
-  onSelect: (id: string) => void;
-  checkoutHref: string;
-}) {
-  const selectedRegular = getProduct(selected)?.regularPrice;
-  const selectedPrice = prices[selected] ?? null;
-
-
+function Hero() {
   return (
     <section data-nano-section="hero" className="px-5 pb-12 pt-24 md:px-8 lg:pb-16 lg:pt-32">
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -161,8 +140,25 @@ function Hero({
             ))}
           </div>
 
+          <a href="#nano-bundles" className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-oxblood px-6 py-4 font-body text-[16px] text-cream-soft sm:w-auto sm:px-12">
+            აირჩიე შენი კურსი <span aria-hidden="true">↓</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: Prices; selected: string; onSelect: (id: string) => void; checkoutHref: string }) {
+  const selectedRegular = getProduct(selected)?.regularPrice;
+  const selectedPrice = prices[selected] ?? null;
+  return (
+    <section id="nano-bundles" data-nano-section="bundles" className="scroll-mt-24 bg-cream px-5 py-16 md:px-8">
+      <div className="mx-auto max-w-lg">
+        <h2 className="text-center font-display text-[2rem] leading-tight text-oxblood md:text-[2.5rem]">აირჩიე შენი კურსი</h2>
           {/* Bundle selector */}
-          <fieldset id="nano-bundles" className="mt-8 max-w-lg scroll-mt-4">
+          <fieldset className="mt-8 max-w-lg">
             <legend className="sr-only">შეძენის ვარიანტი</legend>
             <div className="flex flex-col gap-3">
               {BUNDLES.map((b) => {
@@ -208,13 +204,13 @@ function Hero({
                         </span>
                         {b.badge && (
                           <span className="rounded-full bg-oxblood px-2.5 py-0.5 font-body text-[11px] max-sm:tracking-normal uppercase tracking-[0.08em] text-cream-soft">
-                            {b.badge}
+                            რეკომენდებული კურსი
                           </span>
                         )}
                       </span>
-                      {b.note && (
+                      {(b.note || b.id === BUNDLES[0].id) && (
                         <span className="mt-1 block font-body text-[13px] font-light text-muted">
-                          {b.note}
+                          {b.note || "−25% პირველ შენაძენზე"}
                         </span>
                       )}
                     </span>
@@ -258,11 +254,10 @@ function Hero({
           <p className="mt-4 flex max-w-md items-start gap-2.5 font-body text-[13px] font-light leading-relaxed text-muted">
             <Clock3 aria-hidden size={15} strokeWidth={1.4} className="mt-0.5 shrink-0 text-gold-ink" />
             <span>
-              {HERO.note.text}
+              უფასო მიტანა მთელ საქართველოში · ადგილზე გადახდის შესაძლებლობა
             </span>
           </p>
 
-        </div>
       </div>
     </section>
   );
