@@ -258,8 +258,6 @@ function Hero({
           <p className="mt-4 flex max-w-md items-start gap-2.5 font-body text-[13px] font-light leading-relaxed text-muted">
             <Clock3 aria-hidden size={15} strokeWidth={1.4} className="mt-0.5 shrink-0 text-gold-ink" />
             <span>
-              <strong className="font-semibold text-ink">{HERO.note.label}</strong>
-              {" | "}
               {HERO.note.text}
             </span>
           </p>
