@@ -20,17 +20,12 @@ export async function POST(req: NextRequest) {
   const age = offerAge(typeof body?.start === "string" ? body.start : undefined, "start");
   if (age === null || age < NANO_WAIT_MS) return new NextResponse(null, { status: 403 });
 
-  const name = typeof body?.name === "string" ? body.name.trim() : "";
-  const phone = typeof body?.phone === "string" ? body.phone.trim().replace(/[ ()-]/g, "") : "";
-  if (!name || name.length > 100 || !/^\+?\d{8,15}$/.test(phone)) {
-    return NextResponse.json({ error: "invalid_contact" }, { status: 400 });
-  }
   const storage = getSupabaseAdmin().storage;
   const bucket = "nano-offer-contacts";
   let issuedAt = Date.now();
   const key = body.start.split(".")[1] + ".json";
   const save = () => storage.from(bucket).upload(key,
-    JSON.stringify({ name, phone, claimedAt: new Date(issuedAt).toISOString() }),
+    JSON.stringify({ claimedAt: new Date(issuedAt).toISOString() }),
     { contentType: "application/json", upsert: false });
   let { error } = await save();
   if (error && /bucket not found/i.test(error.message)) {
