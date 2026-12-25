@@ -69,6 +69,7 @@ export async function POST(req: NextRequest) {
       slot?: string;
       customer?: Customer;
       metaConsent?: boolean;
+      paymentMethod?: "online" | "courier";
     };
 
     // Price is derived from the catalog server-side — never trust a client amount.
@@ -113,6 +114,9 @@ export async function POST(req: NextRequest) {
     const address = clean(c.address);
 
     const needsAddress = !product.service && !product.addressOnFile;
+    const courier = payload.paymentMethod === "courier";
+    if (courier && (quiz || !needsAddress || !["nano-collagen", "nano-collagen-3m"].includes(product.id))) return NextResponse.json({error:"invalid payment method"},{status:400});
+    if (courier && process.env.VERCEL_ENV !== "production") return NextResponse.json({courierAccepted:true, preview:true});
     if (!name || !phone || (needsAddress && (!city || !address))) {
       return NextResponse.json(
         { error: "missing required fields" },
@@ -155,12 +159,14 @@ export async function POST(req: NextRequest) {
       city: city || null,
       address: address || null,
       session_id: sessionId,
-      payment_detail: { attribution,metaBrowser,metaConsent, ...(salesRun ? {salesRun} : {}), ...(quizRecommendationId ? {quizRecommendationId} : {}) },
+      payment_detail: { attribution,metaBrowser,metaConsent, ...(courier ? {paymentMethod:"courier"} : {}), ...(salesRun ? {salesRun} : {}), ...(quizRecommendationId ? {quizRecommendationId} : {}) },
     });
     if (insertErr) {
       console.error("checkout: order insert failed:", insertErr);
       return NextResponse.json({ error: "could not create order" }, { status: 500 });
     }
+
+    if (courier) return NextResponse.json({courierAccepted:true, externalOrderId});
 
     // Hold the consultation slot. The partial unique index rejects a second
     // active hold on the same slot, so a race resolves to "slot_taken" here.
