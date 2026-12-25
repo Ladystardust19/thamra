@@ -85,16 +85,15 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
   async function activate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
-    const form = new FormData(event.currentTarget);
     setBusy(true);
     setError("");
     try {
       const res = await fetch("/api/nano-offer?claim", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ start: start.current, name: form.get("name"), phone: form.get("phone") }),
+        body: JSON.stringify({ start: start.current }),
       });
       if (!res.ok) {
-        setError(res.status === 400 ? "გადაამოწმე სახელი და ტელეფონის ნომერი." : res.status === 403 ? "განაახლე გვერდი შეთავაზების მისაღებად." : "გთხოვ, ხელახლა სცადე.");
+        setError(res.status === 403 ? "განაახლე გვერდი შეთავაზების მისაღებად." : "გთხოვ, ხელახლა სცადე.");
         return;
       }
       const data = await res.json();
@@ -107,7 +106,6 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
 
   const panel = "m-auto w-[calc(100%-2rem)] max-h-[90dvh] max-w-sm overflow-y-auto rounded-3xl bg-cream p-6 text-oxblood shadow-xl backdrop:bg-black/45";
   const close = "absolute right-2 top-2 grid size-11 place-items-center rounded-full";
-  const field = "mt-1 w-full rounded-xl border border-hairline bg-paper px-3 py-2.5 text-base";
   return <>
     <div className="pointer-events-none fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 flex flex-wrap items-end justify-between gap-2">
       <div className="pointer-events-auto">
@@ -122,8 +120,6 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
       <h2 id="nano-activate-title" className="mt-6 font-display text-3xl">{title}</h2>
       <p className="mt-2 text-sm">ერთი თვე · 97 ₾ · აქტივაციიდან 30 წუთი</p>
       <form onSubmit={activate} className="mt-5 space-y-3">
-        <label className="block text-sm">სახელი<input name="name" autoComplete="given-name" required maxLength={100} className={field} /></label>
-        <label className="block text-sm">ტელეფონის ნომერი<input type="tel" name="phone" autoComplete="tel" required maxLength={25} className={field} /></label>
         {error && <p role="alert">{error}</p>}
         <button disabled={busy} className="w-full rounded-full bg-oxblood p-3 text-cream">{busy ? "მიმდინარეობს აქტივაცია…" : title}</button>
       </form>
