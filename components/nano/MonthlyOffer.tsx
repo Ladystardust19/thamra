@@ -71,6 +71,35 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
         if (!signal.aborted) timeout = window.setTimeout(init, 5000);
       }
     }
+    let opening = false;
+    async function reopen() {
+      if (opening || offer.current?.open || signal.aborted) return;
+      opening = true;
+      try {
+        const res = await fetch("/api/nano-offer", { method: "POST", signal });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        if (signal.aborted) return;
+        if (data.active) {
+          setExpiresAt(data.expiresAt);
+          onUnlock(true);
+          return;
+        }
+        start.current = data.start;
+        setError("");
+        const dialog = offer.current;
+        if (dialog && !dialog.open) dialog.showModal();
+        shown = true;
+        observer?.disconnect();
+        setEligible(true);
+      } catch {
+        if (!signal.aborted) {
+          setError("გთხოვ, ხელახლა სცადე.");
+          if (offer.current && !offer.current.open) offer.current.showModal();
+        }
+      } finally { opening = false; }
+    }
+    window.addEventListener("thamra-monthly-offer", reopen, { signal });
     const checkScroll = () => setScrolled(window.scrollY > 80);
     checkScroll();
     window.addEventListener("scroll", checkScroll, { passive: true, signal });
@@ -121,7 +150,7 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
       <div className="pointer-events-auto">
         {expiresAt > 0 ? <a href="/checkout?plan=nano-collagen" className="block rounded-2xl bg-oxblood px-3 py-2 text-sm text-cream shadow">
           <strong>შეუკვეთე {NANO_OFFER_PRICE} ₾-ად</strong><small className="block tabular-nums">ფასდაკლების დასრულებამდე {clock}</small>
-        </a> : eligible && <button onClick={() => offer.current?.showModal()} className="rounded-full bg-oxblood px-3 py-2 text-sm text-cream">{title}</button>}
+        </a> : eligible && <button onClick={() => window.dispatchEvent(new Event("thamra-monthly-offer"))} className="rounded-full bg-oxblood px-3 py-2 text-sm text-cream">{title}</button>}
       </div>
       {scrolled && <MessengerLink floating />}
     </div>
