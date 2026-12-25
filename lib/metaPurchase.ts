@@ -41,14 +41,15 @@ export async function sendPurchase(id: string) {
   if (process.env.VERCEL_ENV !== "production") return { state: "disabled" };
   const db = getSupabaseAdmin();
   const { data: row, error } = await db.from("orders")
-    .select("program_id,status,bog_order_id,payment_detail,currency,updated_at,customer_email,customer_phone,session_id")
+    .select("program_id,status,bog_order_id,payment_detail,currency,amount,updated_at,customer_email,customer_phone,session_id")
     .eq("external_order_id", id).maybeSingle();
   if (error) throw Error("purchase lookup");
   const detail = row?.payment_detail;
   const value = Number(detail?.paidAmount);
-  const time = Math.floor(Date.parse(row?.updated_at) / 1000);
+  const courier = detail?.paymentMethod === "courier" && !row?.bog_order_id && typeof detail?.courierPaidAt === "string" && Number(row?.amount) === value;
+  const time = Math.floor(Date.parse(courier ? detail.courierPaidAt : row?.updated_at) / 1000);
   const now = Math.floor(Date.now() / 1000);
-  if (row?.status !== "completed" || !row.bog_order_id || detail?.code !== "100" ||
+  if (row?.status !== "completed" || (!courier && (!row.bog_order_id || detail?.code !== "100")) ||
       row.currency !== "GEL" || detail.paidCurrency !== "GEL" || !Number.isFinite(value) ||
       value <= 0 || !Number.isFinite(time) || time > now || now-time >= 48*3600)
     return { state: "unverified" };
@@ -69,7 +70,7 @@ export async function sendPurchase(id: string) {
   if (!token) console.error("[Meta Purchase] missing configuration");
   const event = {
     event_name:"Purchase", event_id:purchaseId(id,row.program_id), event_time:time,
-    action_source:"website", event_source_url:"https://thamra.ge/pay/success",
+    action_source:courier?"other":"website", ...(courier?{}:{event_source_url:"https://thamra.ge/pay/success"}),
     custom_data:{value,currency:"GEL"},
     user_data:{
       external_id:[hash(row.session_id || id)],
