@@ -121,6 +121,16 @@ export default function OrdersTab({ range }: { range: DateRange }) {
     return { revenue, completed, pending, failed };
   }, [orders]);
 
+  async function courierAction(order:Order,action:"paid"|"cancel") {
+    if(!window.confirm(action==="paid"?"ადასტურებ, რომ სრული თანხა რეალურად მიიღე?":"გსურს შეკვეთის გაუქმება?")) return;
+    try {
+      const {data:{session}}=await supabase.auth.getSession();
+      const res=await fetch("/api/admin/courier-order",{method:"POST",headers:{Authorization:"Bearer "+session?.access_token,"Content-Type":"application/json"},body:JSON.stringify({id:order.external_order_id,action})});
+      if(!res.ok) throw Error();
+      setOrders(await fetchOrders(range));
+    } catch {window.alert("სტატუსი ვერ განახლდა. გადაამოწმე და სცადე თავიდან.");}
+  }
+
   function toggleExpand(id: string) {
     setExpanded((prev) => {
       const next = new Set(prev);
@@ -138,7 +148,7 @@ export default function OrdersTab({ range }: { range: DateRange }) {
     const rows = filtered.map((o) =>
       [
         fmtDate(o.created_at),
-        statusMeta(o.status).label,
+        o.payment_detail?.paymentMethod==="courier" && o.status==="pending" ? "ადგილზე გადასახდელი" : statusMeta(o.status).label,
         o.program_name,
         `${o.amount} ${o.currency}`,
         o.customer_name ?? "",
@@ -215,6 +225,7 @@ export default function OrdersTab({ range }: { range: DateRange }) {
           const isOpen = expanded.has(o.id);
           const meta = statusMeta(o.status);
           const card = cardLine(o.payment_detail);
+          const courier = o.payment_detail?.paymentMethod==="courier";
           return (
             <div key={o.id} className="border border-gold/25 bg-white/40">
               {/* Row header */}
@@ -247,7 +258,7 @@ export default function OrdersTab({ range }: { range: DateRange }) {
 
                 <div className="ml-auto flex items-center gap-3">
                   <span className={`font-body text-[12px] uppercase tracking-[0.06em] px-2 py-1 border ${meta.cls}`}>
-                    {meta.label}
+                    {courier && o.status==="pending" ? "ადგილზე გადასახდელი" : meta.label}
                   </span>
 
                   <button
@@ -275,7 +286,8 @@ export default function OrdersTab({ range }: { range: DateRange }) {
                   </div>
 
                   <div className="flex flex-col gap-2.5">
-                    <Field label="გადახდა">{card || "—"}</Field>
+                    <Field label="გადახდა">{courier ? "კურიერთან ადგილზე" : card || "—"}</Field>
+                    {courier && o.status==="pending" && <div className="flex gap-3 flex-wrap"><button type="button" className="border border-emerald-700 text-emerald-700 px-3 py-2" onClick={()=>courierAction(o,"paid")}>თანხა მიღებულია</button><button type="button" className="border border-rose-700 text-rose-700 px-3 py-2" onClick={()=>courierAction(o,"cancel")}>გაუქმება</button></div>}
                     <Field label="დადასტურების ელ.წერილი">
                       {o.confirmation_email_sent ? "გაგზავნილია" : "არა"}
                     </Field>
