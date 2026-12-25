@@ -157,7 +157,7 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
     <section id="nano-bundles" data-nano-section="bundles" className="scroll-mt-24 bg-cream px-5 py-16 md:px-8">
       <div className="mx-auto max-w-lg">
         <h2 className="text-center font-display text-[1.85rem] font-medium leading-tight text-oxblood md:text-[2.5rem]">
-          <span className="block">Nano-Collagen Hair Active Da1</span>
+          <span className="block">Nano-Collagen Hair Active Da-1</span>
           <span className="mt-2 block text-[1.5rem] md:text-[1.8rem]">შეკვეთა</span>
         </h2>
           {/* Bundle selector */}
@@ -169,9 +169,11 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
                 const price = prices[b.id] ?? null;
                 const referencePrice = getProduct(b.id)?.regularPrice ?? null;
                 const savings = price !== null && referencePrice !== null ? referencePrice - price : 0;
+                const canActivate = b.id === BUNDLES[0].id && price !== NANO_OFFER_PRICE;
                 return (
                   <label
                     key={b.id}
+                    onClick={() => { if (canActivate) window.dispatchEvent(new Event("thamra-monthly-offer")); }}
                     className={`relative flex cursor-pointer items-center gap-2 rounded-2xl border p-3 transition-colors sm:gap-4 sm:p-4 ${
                       checked
                         ? "border-oxblood bg-paper"
@@ -211,6 +213,7 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
                           </span>
                         )}
                       </span>
+                      {canActivate && <span className="mt-1 block font-body text-[13px] font-medium text-oxblood underline underline-offset-2">გაიაქტიურე 25% ფასდაკლება · 30 წუთი</span>}
                       {(b.note || (b.id === BUNDLES[0].id && price === NANO_OFFER_PRICE)) && (
                         <span className="mt-1 block font-body text-[13px] font-light text-muted">
                           {b.note || "−25% პირველ შენაძენზე"}
