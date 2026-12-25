@@ -116,13 +116,14 @@ export async function POST(req: NextRequest) {
     const needsAddress = !product.service && !product.addressOnFile;
     const courier = payload.paymentMethod === "courier";
     if (courier && (quiz || !needsAddress || !["nano-collagen", "nano-collagen-3m"].includes(product.id))) return NextResponse.json({error:"invalid payment method"},{status:400});
-    if (courier && process.env.VERCEL_ENV !== "production") return NextResponse.json({courierAccepted:true, preview:true});
     if (!name || !phone || (needsAddress && (!city || !address))) {
       return NextResponse.json(
         { error: "missing required fields" },
         { status: 400 }
       );
     }
+
+    if (courier && process.env.VERCEL_ENV !== "production") return NextResponse.json({courierAccepted:true, preview:true});
 
     const externalOrderId = quiz ? "quiz-" + randomUUID() : `ord-${Date.now()}-${Math.random()
       .toString(36)
