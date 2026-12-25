@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { X } from "lucide-react";
 import MessengerLink from "./MessengerLink";
-import { NANO_OFFER_PRICE, NANO_WAIT_MS } from "@/lib/products";
+import { NANO_OFFER_PRICE } from "@/lib/products";
 
 const title = "გაიაქტიურე 25% ფასდაკლება";
 
@@ -22,26 +22,32 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
     const controller = new AbortController();
     const { signal } = controller;
     let timeout: number;
-    let remaining = NANO_WAIT_MS;
-    let since: number | undefined;
+    let observer: IntersectionObserver | undefined;
+    let shown = false;
     function show() {
-      if (document.hidden) return;
+      if (signal.aborted || shown || document.hidden || !start.current) return;
+      const section = document.getElementById("nano-bundles");
+      const rect = section?.getBoundingClientRect();
+      if (!rect || rect.top >= window.innerHeight || rect.bottom <= 0) return;
       if (document.querySelector('dialog[open], [role="dialog"], textarea:focus, input:not([type="radio"]):focus')) {
+        clearTimeout(timeout);
         timeout = window.setTimeout(show, 500);
         return;
       }
+      shown = true;
+      observer?.disconnect();
       setEligible(true);
       offer.current?.showModal();
-      document.removeEventListener("visibilitychange", tick);
     }
-    function tick() {
-      clearTimeout(timeout);
-      if (since !== undefined) remaining -= performance.now() - since;
-      since = undefined;
-      if (document.hidden) return;
-      if (remaining <= 0) return show();
-      since = performance.now();
-      timeout = window.setTimeout(tick, Math.ceil(remaining));
+    function watchPrices() {
+      const section = document.getElementById("nano-bundles");
+      if (section && window.IntersectionObserver) {
+        observer = new IntersectionObserver(() => show(), { threshold: 0 });
+        observer.observe(section);
+      }
+      window.addEventListener("scroll", show, { passive: true, signal });
+      document.addEventListener("visibilitychange", show, { signal });
+      show();
     }
     async function init() {
       try {
@@ -54,8 +60,7 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
           onUnlock(true);
         } else {
           start.current = data.start;
-          document.addEventListener("visibilitychange", tick, { signal });
-          tick();
+          watchPrices();
         }
       } catch {
         if (!signal.aborted) timeout = window.setTimeout(init, 5000);
@@ -66,7 +71,7 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
     window.addEventListener("scroll", checkScroll, { passive: true, signal });
     window.addEventListener("pageshow", e => { if (e.persisted) window.location.reload(); }, { signal });
     void init();
-    return () => { controller.abort(); clearTimeout(timeout); };
+    return () => { controller.abort(); observer?.disconnect(); clearTimeout(timeout); };
   }, [onUnlock]);
 
   useEffect(() => {
@@ -109,7 +114,7 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
   return <>
     <div className="pointer-events-none fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 flex flex-wrap items-end justify-between gap-2">
       <div className="pointer-events-auto">
-        {expiresAt > 0 ? <a href="/checkout?plan=nano-collagen&offer=1" className="block rounded-2xl bg-oxblood px-3 py-2 text-sm text-cream shadow">
+        {expiresAt > 0 ? <a href="/checkout?plan=nano-collagen" className="block rounded-2xl bg-oxblood px-3 py-2 text-sm text-cream shadow">
           <strong>შეუკვეთე {NANO_OFFER_PRICE} ₾-ად</strong><small className="block tabular-nums">ფასდაკლების დასრულებამდე {clock}</small>
         </a> : eligible && <button onClick={() => offer.current?.showModal()} className="rounded-full bg-oxblood px-3 py-2 text-sm text-cream">{title}</button>}
       </div>
