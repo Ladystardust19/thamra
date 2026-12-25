@@ -156,6 +156,10 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
   return (
     <section id="nano-bundles" data-nano-section="bundles" className="scroll-mt-24 bg-cream px-5 py-16 md:px-8">
       <div className="mx-auto max-w-lg">
+        <h2 className="text-center font-display text-[1.85rem] font-medium leading-tight text-oxblood md:text-[2.5rem]">
+          <span className="block">Nano-Collagen Hair Active Da1</span>
+          <span className="mt-2 block text-[1.5rem] md:text-[1.8rem]">შეკვეთა</span>
+        </h2>
           {/* Bundle selector */}
           <fieldset className="mt-8 max-w-lg">
             <legend className="sr-only">შეძენის ვარიანტი</legend>
