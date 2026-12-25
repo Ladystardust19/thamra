@@ -26,21 +26,25 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
     let shown = false;
     function show() {
       if (signal.aborted || shown || document.hidden || !start.current) return;
-      const section = document.getElementById("nano-bundles");
+      const section = document.querySelector("#nano-bundles fieldset");
       const rect = section?.getBoundingClientRect();
-      if (!rect || rect.top >= window.innerHeight || rect.bottom <= 0) return;
+      if (!rect || rect.top >= window.innerHeight - 24 || rect.bottom <= 0) return;
       if (document.querySelector('dialog[open], [role="dialog"], textarea:focus, input:not([type="radio"]):focus')) {
         clearTimeout(timeout);
         timeout = window.setTimeout(show, 500);
         return;
       }
+      const dialog = offer.current;
+      if (!dialog || !dialog.isConnected) { timeout = window.setTimeout(show, 250); return; }
+      try {
+        if (!dialog.open) dialog.showModal();
+      } catch { timeout = window.setTimeout(show, 250); return; }
       shown = true;
       observer?.disconnect();
       setEligible(true);
-      offer.current?.showModal();
     }
     function watchPrices() {
-      const section = document.getElementById("nano-bundles");
+      const section = document.querySelector("#nano-bundles fieldset");
       if (section && window.IntersectionObserver) {
         observer = new IntersectionObserver(() => show(), { threshold: 0 });
         observer.observe(section);
@@ -48,6 +52,7 @@ export default function MonthlyOffer({ onUnlock }: { onUnlock: (active: boolean)
       window.addEventListener("scroll", show, { passive: true, signal });
       document.addEventListener("visibilitychange", show, { signal });
       show();
+      window.requestAnimationFrame(show);
     }
     async function init() {
       try {
