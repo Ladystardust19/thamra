@@ -8,11 +8,16 @@ export function readCampaign() {
   try {
     const params = new URLSearchParams(window.location.search);
     const tags = quizAttribution(Object.fromEntries(params.entries()));
+    const previous = quizAttribution(JSON.parse(sessionStorage.getItem(campaignKey) || "null"));
     if (tags && tags.utm_source !== "quiz") {
-      sessionStorage.setItem(campaignKey, JSON.stringify(tags));
-      return tags;
+      // A repeat of the same Facebook click may carry fewer parameters.
+      // Never borrow campaign identifiers from a different or unknown click.
+      const sameClick = !!tags.fbclid && tags.fbclid === previous?.fbclid;
+      const resolved = sameClick ? { ...previous, ...tags } : tags;
+      sessionStorage.setItem(campaignKey, JSON.stringify(resolved));
+      return resolved;
     }
-    return quizAttribution(JSON.parse(sessionStorage.getItem(campaignKey) || "null"));
+    return previous;
   } catch { return null; }
 }
 export function campaignRun() {
