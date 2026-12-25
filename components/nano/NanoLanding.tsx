@@ -143,9 +143,6 @@ function Hero() {
             ))}
           </div>
 
-          <a href="#nano-bundles" className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-oxblood px-6 py-4 font-body text-[16px] text-cream-soft sm:w-auto sm:px-12">
-            {HERO.cta} <span aria-hidden="true">↓</span>
-          </a>
 
         </div>
       </div>
