@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUp, Check, ChevronDown, Clock3, Factory, FlaskConical, Leaf, Maximize2, Minimize2, Sparkle, X } from "lucide-react";
+import MonthlyOffer from "./MonthlyOffer";
 import NanoVisitTracker from "./NanoVisitTracker";
 import { getProduct, NANO_OFFER_PRICE } from "@/lib/products";
 import { useEffect, useId, useRef, useState } from "react";
@@ -39,14 +40,16 @@ import {
 type Prices = Record<string, number | null>;
 
 export default function NanoLanding({ prices: basePrices }: { prices: Prices }) {
-  const prices = { ...basePrices, [BUNDLES[0].id]: NANO_OFFER_PRICE };
+  const [active, setActive] = useState(false);
+  const prices = active ? { ...basePrices, [BUNDLES[0].id]: NANO_OFFER_PRICE } : basePrices;
   // Default to the "most popular" 3-month bundle — standard high-intent default.
   const [selected, setSelected] = useState(BUNDLES[1].id);
 
-  const checkoutHref = `/checkout?plan=${selected}${selected === BUNDLES[0].id ? "&offer=1" : ""}`;
+  const checkoutHref = `/checkout?plan=${selected}`;
 
   return (
     <>
+      <MonthlyOffer onUnlock={setActive} />
       <NanoVisitTracker />
       <main data-nano-landing className="bg-cream">
         <Hero />
@@ -208,7 +211,7 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
                           </span>
                         )}
                       </span>
-                      {(b.note || b.id === BUNDLES[0].id) && (
+                      {(b.note || (b.id === BUNDLES[0].id && price === NANO_OFFER_PRICE)) && (
                         <span className="mt-1 block font-body text-[13px] font-light text-muted">
                           {b.note || "−25% პირველ შენაძენზე"}
                         </span>
