@@ -51,6 +51,8 @@ export default function CheckoutForm({
   const [terms, setTerms] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<"online" | "courier">("online");
+  const [courierAccepted, setCourierAccepted] = useState(false);
 
   const product = products.find((p) => p.id === planId) ?? products[0];
   const backToNano = products.find(p => p.id === initialPlanId)?.productPage === "/product/nano-collagen";
@@ -62,6 +64,7 @@ export default function CheckoutForm({
   // Hidden products (reached via a direct product-page link) show a fixed title
   // instead of the program dropdown — they aren't in the dropdown's option list.
   const nanoChoices = initialPlanId === "nano-collagen-3m" || initialPlanId === "nano-collagen";
+  const courier = nanoChoices && paymentMethod === "courier";
   const showFixedTitle = isService || !!product.hidden;
 
   const canSubmit =
@@ -82,6 +85,7 @@ export default function CheckoutForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           planId,
+          paymentMethod: courier ? "courier" : "online",
           expectedPrice: product.price,
           ...(checkoutOffer ? { checkoutOffer } : {}),
           // Link this order to the originating quiz lead (empty when the buyer
@@ -94,6 +98,10 @@ export default function CheckoutForm({
         }),
       });
       const data = await res.json();
+      if (res.ok && data.courierAccepted && courier) {
+        setCourierAccepted(true);
+        return;
+      }
       if (res.ok && data.redirect) {
         if (product.productPage === "/product/nano-collagen") trackNanoSale("nano_payment", product.price, product.id);
         window.location.href = data.redirect;
@@ -101,7 +109,7 @@ export default function CheckoutForm({
       }
       setError(data.error === "price_changed"
         ? "ფასი შეიცვალა. განაახლე გვერდი და გადაამოწმე თანხა გადახდამდე."
-        : "გადახდის დაწყება ვერ მოხერხდა. გთხოვ სცადე თავიდან ან დაგვიკავშირდი."
+        : courier ? "შეკვეთის გაფორმება ვერ მოხერხდა. გთხოვ სცადე თავიდან." : "გადახდის დაწყება ვერ მოხერხდა. გთხოვ სცადე თავიდან ან დაგვიკავშირდი."
       );
       console.error("checkout error:", data);
     } catch (err) {
@@ -110,6 +118,14 @@ export default function CheckoutForm({
     }
     setLoading(false);
   }
+
+  if (courierAccepted) return <main style={{background:"#F2EBE3",minHeight:"100vh",padding:"120px 24px",textAlign:"center"}}>
+    <div style={{maxWidth:520,margin:"0 auto",background:"#FDFBF8",borderRadius:10,padding:32}}>
+      <h1 style={{fontFamily:FD,color:"#8B2F3A",fontSize:30}}>შეკვეთა მიღებულია!</h1>
+      <p style={{fontFamily:FB,margin:"16px 0"}}>დაგიკავშირდებით შეკვეთის დასადასტურებლად. თანხას — {product.price} ₾ — პროდუქტის მიღებისას კურიერს გადაუხდი.</p>
+      <Link href="/product/nano-collagen" style={{color:"#8B2F3A",fontFamily:FB}}>მთავარ პროდუქტზე დაბრუნება</Link>
+    </div>
+  </main>;
 
   return (
     <main style={{ background: "#F2EBE3", minHeight: "100vh", padding: "112px 24px 96px" }}>
@@ -329,6 +345,13 @@ export default function CheckoutForm({
               </span>
             </label>
 
+            {nanoChoices && <fieldset style={{border:0,padding:0,margin:0,minWidth:0}}>
+              <legend style={{...labelStyle,marginBottom:12}}>გადახდის მეთოდი</legend>
+              {(["online","courier"] as const).map(method => <label key={method} style={{display:"flex",alignItems:"center",gap:10,padding:14,marginBottom:8,border:paymentMethod===method?"1.5px solid #8B2F3A":"1px solid rgba(201,169,110,0.45)",borderRadius:8,background:paymentMethod===method?"#F8F0EC":"#FDFBF8",fontFamily:FB,cursor:"pointer"}}>
+                <input type="radio" name="payment-method" checked={paymentMethod===method} disabled={loading} onChange={()=>setPaymentMethod(method)} style={{accentColor:"#8B2F3A"}}/>
+                <span><strong style={{display:"block",fontSize:15,color:"#3D3335"}}>{method==="online"?"ონლაინ გადახდა":"ადგილზე გადახდა"}</strong><span style={{fontSize:12,color:"#6B5F5A"}}>{method==="online"?"საბანკო ბარათით":"პროდუქტის მიღებისას, კურიერთან"}</span></span>
+              </label>)}
+            </fieldset>}
             {error && (
               <p style={{ fontFamily: FB, fontSize: 14, color: "#b00020", margin: 0 }}>{error}</p>
             )}
@@ -351,7 +374,7 @@ export default function CheckoutForm({
                 transition: "opacity 0.15s",
               }}
             >
-              {loading ? "..." : `გადაიხადე ${product.price} ₾`}
+              {loading ? "..." : courier ? "შეკვეთის გაფორმება" : `გადაიხადე ${product.price} ₾`}
             </button>
 
             <p
@@ -364,7 +387,7 @@ export default function CheckoutForm({
                 lineHeight: 1.5,
               }}
             >
-              გადახდა მუშავდება საქართველოს ბანკის დაცულ გვერდზე.
+              {courier ? `წინასწარ არაფერს იხდი. კურიერთან გადასახდელია ${product.price} ₾.` : "გადახდა მუშავდება საქართველოს ბანკის დაცულ გვერდზე."}
             </p>
           </form>
         </div>
