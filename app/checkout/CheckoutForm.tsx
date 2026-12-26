@@ -37,10 +37,12 @@ export default function CheckoutForm({
   products,
   initialPlanId,
   checkoutOffer,
+  analyticsEnabled,
 }: {
   products: Product[];
   initialPlanId: string;
   checkoutOffer?: string;
+  analyticsEnabled: boolean;
 }) {
   const [planId, setPlanId] = useState(initialPlanId);
   const [name, setName] = useState("");
@@ -51,19 +53,21 @@ export default function CheckoutForm({
   const [terms, setTerms] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState<"online" | "courier">("online");
+  const nanoChoices = initialPlanId === "nano-collagen-3m" || initialPlanId === "nano-collagen";
+  const [paymentMethod, setPaymentMethod] = useState<"online" | "courier">(nanoChoices ? "courier" : "online");
+  const [changePlanOpen, setChangePlanOpen] = useState(false);
+  const [attempted, setAttempted] = useState(false);
   const [courierAccepted, setCourierAccepted] = useState(false);
 
   const product = products.find((p) => p.id === planId) ?? products[0];
   const backToNano = products.find(p => p.id === initialPlanId)?.productPage === "/product/nano-collagen";
   useEffect(() => {
-    if (backToNano) trackNanoSale("nano_checkout", product.price, product.id);
-  }, [backToNano, product.price, product.id]);
+    if (backToNano && analyticsEnabled) trackNanoSale("nano_checkout", product.price, product.id);
+  }, [backToNano, analyticsEnabled, product.price, product.id]);
   const isService = !!product.service;
   const needsAddress = !isService && !product.addressOnFile;
   // Hidden products (reached via a direct product-page link) show a fixed title
   // instead of the program dropdown — they aren't in the dropdown's option list.
-  const nanoChoices = initialPlanId === "nano-collagen-3m" || initialPlanId === "nano-collagen";
   const courier = nanoChoices && paymentMethod === "courier";
   const showFixedTitle = isService || !!product.hidden;
 
@@ -74,9 +78,29 @@ export default function CheckoutForm({
     terms &&
     !loading;
 
+  function trackStep(stage: string, selectedPlan = planId) {
+    if (!nanoChoices || !analyticsEnabled) return;
+    try {
+      let run = readRecommendationReferral()?.run || sessionStorage.getItem("thamra_sales_run");
+      if (!run) { run = crypto.randomUUID(); sessionStorage.setItem("thamra_sales_run", run); }
+      const key = `thamra_checkout_step:${run}:${stage}:${selectedPlan}`;
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+      void fetch("/api/sales-progress", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, body: JSON.stringify({run, stage, plan: selectedPlan}) }).catch(() => {});
+    } catch { /* Checkout must never depend on analytics. */ }
+  }
+  useEffect(() => { if (nanoChoices) trackStep("checkout_form_opened"); }, [nanoChoices, planId]);
+  useEffect(() => { if (canSubmit) trackStep("checkout_form_ready"); }, [canSubmit, planId]);
+  const missing = [!name.trim() && "სახელი და გვარი", !phone.trim() && "ტელეფონი", needsAddress && !city.trim() && "ქალაქი", needsAddress && !address.trim() && "მისამართი", !terms && "წესებსა და პირობებზე თანხმობა"].filter(Boolean);
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!canSubmit) return;
+    if (!canSubmit) {
+      if (nanoChoices && !loading) { setAttempted(true); trackStep("checkout_validation_missing"); }
+      return;
+    }
+    trackStep("checkout_submit");
+    trackStep(courier ? "checkout_submit_courier" : "checkout_submit_online");
     setLoading(true);
     setError("");
     try {
@@ -99,20 +123,24 @@ export default function CheckoutForm({
       });
       const data = await res.json();
       if (res.ok && data.courierAccepted && courier) {
+        trackStep("checkout_order_accepted");
         setCourierAccepted(true);
         return;
       }
       if (res.ok && data.redirect) {
-        if (product.productPage === "/product/nano-collagen") trackNanoSale("nano_payment", product.price, product.id);
+        trackStep("checkout_online_redirect");
+        if (analyticsEnabled && product.productPage === "/product/nano-collagen") trackNanoSale("nano_payment", product.price, product.id);
         window.location.href = data.redirect;
         return;
       }
+      trackStep(data.error === "price_changed" ? "checkout_error_price" : "checkout_error_server");
       setError(data.error === "price_changed"
         ? "ფასი შეიცვალა. განაახლე გვერდი და გადაამოწმე თანხა გადახდამდე."
         : courier ? "შეკვეთის გაფორმება ვერ მოხერხდა. გთხოვ სცადე თავიდან." : "გადახდის დაწყება ვერ მოხერხდა. გთხოვ სცადე თავიდან ან დაგვიკავშირდი."
       );
       console.error("checkout error:", data);
     } catch (err) {
+      trackStep("checkout_error_connection");
       setError("კავშირის შეცდომა. გთხოვ სცადე თავიდან.");
       console.error(err);
     }
@@ -171,23 +199,27 @@ export default function CheckoutForm({
             }}
           >
             {nanoChoices ? (
-              <fieldset style={{ border: 0, padding: 0, margin: "0 0 20px", minWidth: 0 }}>
-                <legend style={{ ...labelStyle, marginBottom: 12 }}>აირჩიე კურსი</legend>
-                {["nano-collagen-3m", "nano-collagen"].map(id => {
-                  const option = products.find(p => p.id === id);
-                  if (!option) return null;
-                  const selected = planId === id;
-                  const discounted = !!option.regularPrice && option.regularPrice > option.price;
-                  return <label key={id} style={{ display: "flex", gap: 10, alignItems: "flex-start", border: selected ? "1.5px solid #8B2F3A" : "1px solid rgba(201,169,110,0.45)", borderRadius: 8, padding: 14, marginBottom: 10, cursor: loading ? "default" : "pointer", background: selected ? "#F8F0EC" : "#FDFBF8", fontFamily: FB }}>
-                    <input type="radio" name="nano-plan" checked={selected} disabled={loading} onChange={() => setPlanId(id)} style={{ accentColor: "#8B2F3A", marginTop: 4 }} />
-                    <span style={{ flex: 1 }}>
-                      <strong style={{ display: "block", fontSize: 15, color: "#3D3335" }}>{id === "nano-collagen-3m" ? "3-თვიანი კურსი — 90 პორცია" : "1-თვიანი კურსი — 30 პორცია"}</strong>
-                      <span style={{ display: "flex", alignItems: "baseline", gap: 10, margin: "7px 0", flexWrap: "wrap" }}>{discounted && <del style={{ color: "#6B5F5A", fontSize: 15 }}>{option.regularPrice} ₾</del>}<strong style={{ fontSize: 25, color: "#8B2F3A" }}>{option.price} ₾</strong></span>
-                      {discounted && <span style={{ fontSize: 12, color: "#8B2F3A" }}>{id === "nano-collagen-3m" ? "დაზოგე 129 ₾ · ერთი თვე საჩუქრად" : "−25% პირველ შენაძენზე"}</span>}
-                    </span>
-                  </label>;
-                })}
-              </fieldset>
+              <div style={{fontFamily:FB}}>
+                <div style={{fontSize:12,letterSpacing:"0.06em",color:"#6B5F5A",marginBottom:6}}>NANO COLLAGEN HAIR ACTIVE DA-1</div>
+                <div style={{fontWeight:650,fontSize:18,color:"#3D3335"}}>{planId==="nano-collagen-3m" ? "3-თვიანი კურსი · 90 პორცია" : "1-თვიანი კურსი · 30 პორცია"}</div>
+                <div style={{display:"flex",gap:10,alignItems:"baseline",marginTop:12}}>
+                  {!!product.regularPrice && product.regularPrice > product.price && <del style={{color:"#6B5F5A",fontSize:16}}>{product.regularPrice} ₾</del>}
+                  <strong style={{fontSize:32,color:"#8B2F3A",lineHeight:1.15}}>{product.price} ₾</strong>
+                </div>
+                <p style={{margin:"8px 0 16px",color:"#3D3335",fontSize:14,lineHeight:1.5}}>{courier ? "წინასწარ არაფერს იხდი — თანხას კურიერთან გადაიხდი." : "სრული ღირებულება (GEL)"}</p>
+                <button type="button" onClick={()=>setChangePlanOpen(v=>!v)} aria-expanded={changePlanOpen} style={{background:"none",border:0,padding:"4px 0",textDecoration:"underline",fontFamily:FB,color:"#8B2F3A",fontSize:14,cursor:"pointer"}}>კურსის შეცვლა {changePlanOpen ? "−" : "+"}</button>
+                {changePlanOpen && <fieldset style={{border:0,padding:0,margin:"12px 0 0",minWidth:0}}>
+                  <legend style={labelStyle}>აირჩიე კურსი</legend>
+                  {["nano-collagen-3m","nano-collagen"].map(id=>{
+                    const option=products.find(p=>p.id===id);
+                    if (!option) return null;
+                    return <label key={id} style={{display:"flex",gap:10,alignItems:"center",border:planId===id?"1.5px solid #8B2F3A":"1px solid rgba(201,169,110,0.45)",borderRadius:8,padding:12,marginBottom:8,cursor:"pointer",background:planId===id?"#F8F0EC":"#FDFBF8"}}>
+                      <input type="radio" name="nano-plan" checked={planId===id} disabled={loading} onChange={()=>{setPlanId(id);trackStep("checkout_plan_selected",id);setChangePlanOpen(false);}} style={{accentColor:"#8B2F3A"}}/>
+                      <span style={{flex:1,fontSize:14}}>{id==="nano-collagen-3m"?"3 თვე · 90 პორცია":"1 თვე · 30 პორცია"}</span><strong style={{color:"#8B2F3A"}}>{option.price} ₾</strong>
+                    </label>
+                  })}
+                </fieldset>}
+              </div>
             ) : showFixedTitle ? (
               <div
                 style={{
@@ -219,6 +251,7 @@ export default function CheckoutForm({
               </>
             )}
 
+            {!nanoChoices && <>
             <div style={{ fontFamily: FB, fontSize: 13, color: "#6B5F5A" }}>
               {product.duration}
             </div>
@@ -267,45 +300,53 @@ export default function CheckoutForm({
                 </li>
               ))}
             </ul>
+            </>}
           </aside>
 
           {/* Delivery + pay */}
-          <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+          <form onSubmit={submit} noValidate={nanoChoices} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            {nanoChoices && <fieldset style={{border:0,padding:0,margin:0,minWidth:0}}>
+              <legend style={{...labelStyle,marginBottom:10}}>გადახდის მეთოდი</legend>
+              {(["courier","online"] as const).map(method => <label key={method} style={{display:"flex",alignItems:"center",gap:10,padding:14,marginBottom:8,border:paymentMethod===method?"1.5px solid #8B2F3A":"1px solid rgba(201,169,110,0.45)",borderRadius:8,background:paymentMethod===method?"#FDFBF8":"#F2EBE3",fontFamily:FB,cursor:"pointer"}}>
+                <input type="radio" name="payment-method" checked={paymentMethod===method} disabled={loading} onChange={()=>{setPaymentMethod(method);trackStep(method==="courier"?"checkout_payment_courier":"checkout_payment_online");}} style={{accentColor:"#8B2F3A"}}/>
+                <span><strong style={{display:"block",fontSize:15,color:"#3D3335"}}>{method==="courier"?"კურიერთან გადახდა":"ონლაინ გადახდა"}</strong><span style={{fontSize:13,color:"#6B5F5A"}}>{method==="courier"?"წინასწარ არაფერს იხდი":"საბანკო ბარათით"}</span></span>
+              </label>)}
+            </fieldset>}
+
             <div>
-              <label style={labelStyle}>სახელი და გვარი *</label>
-              <input style={inputStyle} value={name} onChange={(e) => setName(e.target.value)} />
+              <label htmlFor="checkout-name" style={labelStyle}>სახელი და გვარი *</label>
+              <input id="checkout-name" autoComplete="name" aria-required="true" aria-invalid={attempted&&!name.trim()} style={inputStyle} value={name} onChange={(e) => {setName(e.target.value);trackStep("checkout_form_started");}} onBlur={()=>{if(name.trim())trackStep("checkout_name_completed");}} />
             </div>
             <div>
-              <label style={labelStyle}>ტელეფონი *</label>
+              <label htmlFor="checkout-phone" style={labelStyle}>ტელეფონი *</label>
               <input
                 style={inputStyle}
+                id="checkout-phone" autoComplete="tel" aria-required="true" aria-invalid={attempted&&!phone.trim()}
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={(e) => {setPhone(e.target.value);trackStep("checkout_form_started");}}
+                onBlur={()=>{if(phone.trim())trackStep("checkout_phone_completed");}}
                 inputMode="tel"
                 placeholder="5xx xx xx xx"
               />
             </div>
-            <div>
-              <label style={labelStyle}>ელ. ფოსტა (არასავალდებულო)</label>
-              <input
-                style={inputStyle}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                inputMode="email"
-              />
-            </div>
+            {nanoChoices ? <details style={{fontFamily:FB,fontSize:14,color:"#6B5F5A"}}>
+              <summary style={{cursor:"pointer",color:"#8B2F3A"}}>ელ. ფოსტის დამატება (არასავალდებულო)</summary>
+              <input id="checkout-email" aria-label="ელ. ფოსტა" autoComplete="email" style={{...inputStyle,marginTop:8}} value={email} onChange={e=>setEmail(e.target.value)} inputMode="email"/>
+            </details> : <div><label htmlFor="checkout-email" style={labelStyle}>ელ. ფოსტა (არასავალდებულო)</label><input id="checkout-email" autoComplete="email" style={inputStyle} value={email} onChange={e=>setEmail(e.target.value)} inputMode="email"/></div>}
             {needsAddress && (
               <>
                 <div>
-                  <label style={labelStyle}>ქალაქი *</label>
-                  <input style={inputStyle} value={city} onChange={(e) => setCity(e.target.value)} />
+                  <label htmlFor="checkout-city" style={labelStyle}>ქალაქი *</label>
+                  <input id="checkout-city" autoComplete="address-level2" aria-required="true" aria-invalid={attempted&&!city.trim()} style={inputStyle} value={city} onChange={(e) => {setCity(e.target.value);trackStep("checkout_form_started");}} onBlur={()=>{if(city.trim())trackStep("checkout_city_completed");}} />
                 </div>
                 <div>
-                  <label style={labelStyle}>მისამართი *</label>
+                  <label htmlFor="checkout-address" style={labelStyle}>მისამართი *</label>
                   <input
                     style={inputStyle}
+                    id="checkout-address" autoComplete="street-address" aria-required="true" aria-invalid={attempted&&!address.trim()}
                     value={address}
-                    onChange={(e) => setAddress(e.target.value)}
+                    onChange={(e) => {setAddress(e.target.value);trackStep("checkout_form_started");}}
+                    onBlur={()=>{if(address.trim())trackStep("checkout_address_completed");}}
                     placeholder="ქუჩა, ბინა, სადარბაზო..."
                   />
                 </div>
@@ -329,7 +370,7 @@ export default function CheckoutForm({
               <input
                 type="checkbox"
                 checked={terms}
-                onChange={(e) => setTerms(e.target.checked)}
+                onChange={(e) => {setTerms(e.target.checked);if(e.target.checked)trackStep("checkout_terms_accepted");}}
                 style={{ marginTop: 3 }}
               />
               <span>
@@ -345,20 +386,14 @@ export default function CheckoutForm({
               </span>
             </label>
 
-            {nanoChoices && <fieldset style={{border:0,padding:0,margin:0,minWidth:0}}>
-              <legend style={{...labelStyle,marginBottom:12}}>გადახდის მეთოდი</legend>
-              {(["online","courier"] as const).map(method => <label key={method} style={{display:"flex",alignItems:"center",gap:10,padding:14,marginBottom:8,border:paymentMethod===method?"1.5px solid #8B2F3A":"1px solid rgba(201,169,110,0.45)",borderRadius:8,background:paymentMethod===method?"#F8F0EC":"#FDFBF8",fontFamily:FB,cursor:"pointer"}}>
-                <input type="radio" name="payment-method" checked={paymentMethod===method} disabled={loading} onChange={()=>setPaymentMethod(method)} style={{accentColor:"#8B2F3A"}}/>
-                <span><strong style={{display:"block",fontSize:15,color:"#3D3335"}}>{method==="online"?"ონლაინ გადახდა":"ადგილზე გადახდა"}</strong><span style={{fontSize:12,color:"#6B5F5A"}}>{method==="online"?"საბანკო ბარათით":"პროდუქტის მიღებისას, კურიერთან"}</span></span>
-              </label>)}
-            </fieldset>}
+            {attempted && missing.length > 0 && <p role="alert" style={{fontFamily:FB,fontSize:14,color:"#b00020",margin:0}}>გთხოვ შეავსო: {missing.join(", ")}.</p>}
             {error && (
               <p style={{ fontFamily: FB, fontSize: 14, color: "#b00020", margin: 0 }}>{error}</p>
             )}
 
             <button
               type="submit"
-              disabled={!canSubmit}
+              disabled={nanoChoices ? loading : !canSubmit}
               style={{
                 background: "#8B2F3A",
                 color: "#fff",
@@ -368,8 +403,8 @@ export default function CheckoutForm({
                 fontFamily: FB,
                 fontSize: 16,
                 letterSpacing: "0.02em",
-                cursor: canSubmit ? "pointer" : "default",
-                opacity: canSubmit ? 1 : 0.5,
+                cursor: (nanoChoices ? !loading : canSubmit) ? "pointer" : "default",
+                opacity: (nanoChoices ? !loading : canSubmit) ? 1 : 0.5,
                 marginTop: 6,
                 transition: "opacity 0.15s",
               }}
@@ -401,6 +436,8 @@ export default function CheckoutForm({
           align-items: start;
         }
         @media (max-width: 760px) {
+          .checkout-grid input:not([type="radio"]):not([type="checkbox"]):focus { outline: 2px solid rgba(139,47,58,.55) !important; outline-offset: 1px; }
+          .checkout-grid input[aria-invalid="true"] { border-color: #b00020 !important; }
           .checkout-grid { grid-template-columns: 1fr; gap: 28px; }
         }
       `}</style>
