@@ -55,13 +55,13 @@ export default function NanoLanding({ prices: basePrices }: { prices: Prices }) 
         <Hero />
         <Testimonials />
         <FormulaStory />
+        <CourseSelector prices={prices} selected={selected} onSelect={setSelected} checkoutHref={checkoutHref} />
         <Ingredients />
         <IngredientOrigins />
         <Timeline />
         <Compare />
         <Ritual />
         <Experts />
-        <CourseSelector prices={prices} selected={selected} onSelect={setSelected} checkoutHref={checkoutHref} />
         <Faq />
         <div data-nano-section="article" className="border-y border-gold/20 bg-cream px-5 py-7 text-center">
           <Link href={MENOPAUSE_HAIR_ARTICLE} className="text-oxblood underline decoration-gold underline-offset-4">
@@ -227,7 +227,7 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
                         )}
                         <span className="flex flex-col items-end gap-1">
                           {savings > 0 && <del className="text-muted">{referencePrice?.toLocaleString("ka-GE")} ₾</del>}
-                          <span className="font-display text-[1.35rem] leading-none">{price.toLocaleString("ka-GE")} ₾</span>
+                          <span data-nano-price className="font-display text-[1.35rem] leading-none">{price.toLocaleString("ka-GE")} ₾</span>
                         </span>
                       </span>
                     )}
@@ -240,7 +240,7 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
           {/* Price + CTA */}
           <div className="mt-7 flex flex-wrap items-baseline gap-3">
             {selectedPrice !== null && (
-              <span className="font-display text-[2.6rem] font-normal leading-none text-oxblood">
+              <span data-nano-price className="font-display text-[2.6rem] font-normal leading-none text-oxblood">
                 {selectedPrice} ₾
               </span>
             )}
