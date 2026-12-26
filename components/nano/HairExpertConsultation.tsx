@@ -64,8 +64,7 @@ export default function HairExpertConsultation() {
                 <input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="5XX XXX XXX" required maxLength={24} className={field} />
               </label>
               <label className="block font-body text-[14px] text-ink">როდის გირჩევნია დაგიკავშირდეთ?
-                <select name="preferredTime" className={field} defaultValue="any">
-                  <option value="any">ნებისმიერ დროს</option>
+                <select name="preferredTime" className={field} defaultValue="10-13">
                   <option value="10-13">10:00–13:00</option>
                   <option value="13-16">13:00–16:00</option>
                   <option value="16-19">16:00–19:00</option>
