@@ -2,7 +2,6 @@
 
 import { ArrowUp, Check, ChevronDown, Clock3, Factory, FlaskConical, Leaf, Maximize2, Minimize2, Sparkle, X } from "lucide-react";
 import MonthlyOffer from "./MonthlyOffer";
-import HairExpertConsultation from "./HairExpertConsultation";
 import NanoVisitTracker from "./NanoVisitTracker";
 import { getProduct, NANO_OFFER_PRICE } from "@/lib/products";
 import { useEffect, useId, useRef, useState } from "react";
@@ -257,7 +256,6 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
               უფასო მიტანა მთელ საქართველოში · კურიერთან გადახდის შესაძლებლობა
             </span>
           </p>
-          <HairExpertConsultation />
 
       </div>
     </section>
