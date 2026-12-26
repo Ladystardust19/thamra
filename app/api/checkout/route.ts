@@ -6,6 +6,7 @@ import { quizOffer, readQuiz, quizOrder, quizCookie, cookieOptions, sealQuiz, va
 import { receipt, receiptCookie } from "@/lib/purchaseReceipt";
 import { randomUUID } from "node:crypto";
 import { isIP } from "node:net";
+import { buildOrderPlaced, checkoutSource, orderPlacedConsentCookie, orderPlacedConsentValue, orderPlacedEnabled, sendOrderPlaced } from "@/lib/metaOrderPlaced";
 import { nanoCookie, priceForVisitor, offerAge } from "@/lib/nanoOffer";
 import { getProduct, NANO_OFFER_PRICE } from "@/lib/products";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
@@ -147,6 +148,24 @@ export async function POST(req: NextRequest) {
       ...(metaConsent && ua ? {userAgent:ua.slice(0,1024)} : {}),
     };
     const quizRecommendationId = !quiz && catalog?.productPage === "/product/nano-collagen" && validRecommendationId(payload.quizRecommendationId) ? payload.quizRecommendationId : undefined;
+    const orderPlacedConsent = req.cookies.get(orderPlacedConsentCookie)?.value === orderPlacedConsentValue;
+    const orderPlaced = courier ? buildOrderPlaced({
+      id: externalOrderId,
+      consent: orderPlacedConsent,
+      quizRelated: !!quizRecommendationId || !!req.cookies.get(quizCookie)?.value,
+      checkoutSource: checkoutSource(req.headers.get("referer"), req.headers.get("origin")),
+      eventTime: Math.floor(Date.now() / 1000),
+      fbc: metaBrowser.fbc,
+      fbp: metaBrowser.fbp,
+      userAgent: ua,
+    }) : null;
+    const orderPlacedState = !orderPlacedConsent ? "no_consent" :
+      !orderPlacedEnabled() ? "disabled" : !orderPlaced ? "ineligible" : "pending";
+    const paymentDetail = { attribution,metaBrowser,metaConsent, ...(courier ? {
+      paymentMethod:"courier",
+      metaOrderPlacedConsent: orderPlacedConsent,
+      metaOrderPlaced: { state: orderPlacedState },
+    } : {}), ...(salesRun ? {salesRun} : {}), ...(quizRecommendationId ? {quizRecommendationId} : {}) };
     const { error: insertErr } = await admin.from("orders").insert({
       external_order_id: externalOrderId,
       program_id: product.id,
@@ -160,14 +179,33 @@ export async function POST(req: NextRequest) {
       city: city || null,
       address: address || null,
       session_id: sessionId,
-      payment_detail: { attribution,metaBrowser,metaConsent, ...(courier ? {paymentMethod:"courier"} : {}), ...(salesRun ? {salesRun} : {}), ...(quizRecommendationId ? {quizRecommendationId} : {}) },
+      payment_detail: paymentDetail,
     });
     if (insertErr) {
       console.error("checkout: order insert failed:", insertErr);
       return NextResponse.json({ error: "could not create order" }, { status: 500 });
     }
 
-    if (courier) return NextResponse.json({courierAccepted:true, externalOrderId});
+    if (courier) {
+      // Only the successful insert can emit OrderPlaced. Delivery/payment status
+      // is unchanged. A tracking failure never prevents checkout success.
+      if (orderPlaced) {
+        try {
+          const result = await sendOrderPlaced(orderPlaced);
+          console.info("[Meta OrderPlaced]", result.state);
+          // Preserve concurrent order updates. No retry on an ambiguous receipt.
+          const { error: saveErr } = await admin.from("orders")
+            .update({payment_detail: {...paymentDetail, metaOrderPlaced: result}})
+            .eq("external_order_id", externalOrderId)
+            .eq("status", "pending")
+            .eq("payment_detail", JSON.stringify(paymentDetail));
+          if (saveErr) console.warn("[Meta OrderPlaced] receipt not saved");
+        } catch {
+          console.warn("[Meta OrderPlaced] processing failed");
+        }
+      }
+      return NextResponse.json({courierAccepted:true, externalOrderId});
+    }
 
     // Hold the consultation slot. The partial unique index rejects a second
     // active hold on the same slot, so a race resolves to "slot_taken" here.
