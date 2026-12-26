@@ -206,8 +206,7 @@ export default function CheckoutForm({
                   {!!product.regularPrice && product.regularPrice > product.price && <del style={{color:"#6B5F5A",fontSize:16}}>{product.regularPrice} ₾</del>}
                   <strong style={{fontSize:32,color:"#8B2F3A",lineHeight:1.15}}>{product.price} ₾</strong>
                 </div>
-                <p style={{margin:"8px 0 16px",color:"#3D3335",fontSize:14,lineHeight:1.5}}>{courier ? "წინასწარ არაფერს იხდი — თანხას კურიერთან გადაიხდი." : "სრული ღირებულება (GEL)"}</p>
-                <button type="button" onClick={()=>setChangePlanOpen(v=>!v)} aria-expanded={changePlanOpen} style={{background:"none",border:0,padding:"4px 0",textDecoration:"underline",fontFamily:FB,color:"#8B2F3A",fontSize:14,cursor:"pointer"}}>კურსის შეცვლა {changePlanOpen ? "−" : "+"}</button>
+                <button type="button" onClick={()=>setChangePlanOpen(v=>!v)} aria-expanded={changePlanOpen} style={{background:"none",border:0,padding:"4px 0",marginTop:12,textDecoration:"underline",fontFamily:FB,color:"#8B2F3A",fontSize:14,cursor:"pointer"}}>კურსის შეცვლა {changePlanOpen ? "−" : "+"}</button>
                 {changePlanOpen && <fieldset style={{border:0,padding:0,margin:"12px 0 0",minWidth:0}}>
                   <legend style={labelStyle}>აირჩიე კურსი</legend>
                   {["nano-collagen-3m","nano-collagen"].map(id=>{
@@ -309,7 +308,7 @@ export default function CheckoutForm({
               <legend style={{...labelStyle,marginBottom:10}}>გადახდის მეთოდი</legend>
               {(["courier","online"] as const).map(method => <label key={method} style={{display:"flex",alignItems:"center",gap:10,padding:14,marginBottom:8,border:paymentMethod===method?"1.5px solid #8B2F3A":"1px solid rgba(201,169,110,0.45)",borderRadius:8,background:paymentMethod===method?"#FDFBF8":"#F2EBE3",fontFamily:FB,cursor:"pointer"}}>
                 <input type="radio" name="payment-method" checked={paymentMethod===method} disabled={loading} onChange={()=>{setPaymentMethod(method);trackStep(method==="courier"?"checkout_payment_courier":"checkout_payment_online");}} style={{accentColor:"#8B2F3A"}}/>
-                <span><strong style={{display:"block",fontSize:15,color:"#3D3335"}}>{method==="courier"?"კურიერთან გადახდა":"ონლაინ გადახდა"}</strong><span style={{fontSize:13,color:"#6B5F5A"}}>{method==="courier"?"წინასწარ არაფერს იხდი":"საბანკო ბარათით"}</span></span>
+                <strong style={{fontSize:15,color:"#3D3335"}}>{method==="courier"?"კურიერთან გადახდა":"ონლაინ გადახდა"}</strong>
               </label>)}
             </fieldset>}
 
@@ -412,18 +411,11 @@ export default function CheckoutForm({
               {loading ? "..." : courier ? "შეკვეთის გაფორმება" : `გადაიხადე ${product.price} ₾`}
             </button>
 
-            <p
-              style={{
-                fontFamily: FB,
-                fontSize: 12,
-                fontWeight: 300,
-                color: "#6B5F5A",
-                margin: 0,
-                lineHeight: 1.5,
-              }}
-            >
-              {courier ? `წინასწარ არაფერს იხდი. კურიერთან გადასახდელია ${product.price} ₾.` : "გადახდა მუშავდება საქართველოს ბანკის დაცულ გვერდზე."}
-            </p>
+            {!nanoChoices && (
+              <p style={{fontFamily: FB,fontSize: 12,fontWeight: 300,color: "#6B5F5A",margin: 0,lineHeight: 1.5}}>
+                გადახდა მუშავდება საქართველოს ბანკის დაცულ გვერდზე.
+              </p>
+            )}
           </form>
         </div>
       </div>
