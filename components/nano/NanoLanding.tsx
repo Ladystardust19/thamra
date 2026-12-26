@@ -249,7 +249,7 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
             href={checkoutHref}
             className="mt-5 flex w-full items-center justify-center rounded-full bg-oxblood px-6 py-4 font-body text-[16px] tracking-wide text-cream-soft transition-colors hover:bg-oxblood-dark sm:w-auto sm:px-12"
           >
-            {HERO.cta}
+            შეკვეთა
           </a>
           <p className="mt-4 flex max-w-md items-start gap-2.5 font-body text-[13px] font-light leading-relaxed text-muted">
             <Clock3 aria-hidden size={15} strokeWidth={1.4} className="mt-0.5 shrink-0 text-gold-ink" />
