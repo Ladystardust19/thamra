@@ -41,7 +41,7 @@ export default function HairExpertConsultation() {
         </div>
         <div>
           <h3 id={id + "-title"} className="font-display text-[1.35rem] font-semibold leading-snug text-oxblood-dark">გაესაუბრე თმის ექსპერტს</h3>
-          <p className="mt-2 font-body text-[14px] leading-relaxed text-ink">გსურს გაიგო, როგორ უნდა მოუარო შენს თმას? გაესაუბრე თამრას თმის ექსპერტს ვიდეოზარით.</p>
+          <p className="mt-2 font-body text-[14px] leading-relaxed text-ink">გსურს გაიგო, როგორ აღიდგინო შენი თმის ჯანმრთელობა? გაესაუბრე თამრას თმის ექსპერტს ვიდეოზარით.</p>
         </div>
       </div>
       {result === "success" || result === "preview" ? (
