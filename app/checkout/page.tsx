@@ -19,5 +19,5 @@ export default function CheckoutPage({
   const token = cookies().get(nanoCookie)?.value;
   const checkoutOffer = initial.id === "nano-collagen-3m" ? signOffer("active") : undefined;
   const products = PRODUCTS.map(p => checkoutOffer && p.id === "nano-collagen" ? { ...p, price: NANO_OFFER_PRICE } : priceForVisitor(p, token));
-  return <CheckoutForm products={products} initialPlanId={initial.id} checkoutOffer={checkoutOffer} />;
+  return <CheckoutForm products={products} initialPlanId={initial.id} checkoutOffer={checkoutOffer} analyticsEnabled={process.env.VERCEL_ENV === "production"} />;
 }
