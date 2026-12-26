@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
+import MetaOrderMeasurementPreference from "@/components/MetaOrderMeasurementPreference";
 import PolicyShell, { P, PolicySection, PolicyList, ContactBlock } from "@/components/PolicyShell";
 
 export const metadata = pageMetadata(
@@ -77,6 +78,8 @@ export default function PrivacyPage() {
           ან რეკლამის მეშვეობით მოხვდი, ვინახავთ შესაბამის მარკეტინგულ (attribution) მონაცემს.
         </P>
       </PolicySection>
+
+      <MetaOrderMeasurementPreference />
 
       <PolicySection title="6. მონაცემების შენახვის ვადა">
         <P>
