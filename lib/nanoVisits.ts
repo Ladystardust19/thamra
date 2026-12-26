@@ -2,6 +2,7 @@ export const nanoSections = {
   hero: "პროდუქტი და შეკვეთა",
   testimonials: "შეფასებები",
   "nano-story": "შექმნის მიზანი",
+  bundles: "ფასები და შეკვეთა",
   ingredients: "9 ესენციური ნუტრიენტი",
   "nano-origin": "წარმოების წყარო",
   "nano-timeline": "3 თვის პროგრესი",
