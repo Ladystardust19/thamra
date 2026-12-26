@@ -33,6 +33,8 @@ export default function NanoVisitTracker() {
     let section: NanoSection = "hero";
     const reached = new Set<NanoSection>();
     let lastSent = "";
+    // Separate the section entrance from an actual visible price amount.
+    let priceSeen = false;
     const details = main.querySelector<HTMLDetailsElement>("details[data-nano-benefits]");
     const summary = details?.querySelector("summary");
     const benefits: NanoBenefitsTracking | undefined = details ? {headingSeen:false,contentSeen:false,clicked:false,opened:false} : undefined;
@@ -64,13 +66,18 @@ export default function NanoVisitTracker() {
       }
       if (main.getBoundingClientRect().bottom < y) section = "footer";
       reached.add(section);
-      return sampleBenefits();
+      const beforePrice = priceSeen;
+      if (!priceSeen && !document.querySelector("dialog[open]")) {
+        priceSeen = Array.from(main.querySelectorAll("[data-nano-price]")).some(visible);
+      }
+      const benefitsChanged = sampleBenefits();
+      return benefitsChanged || beforePrice !== priceSeen;
     };
     const send = (ended = false) => {
       sample();
       const ms = Math.round(elapsed + (visibleSince === null ? 0 : performance.now() - visibleSince));
-      const payload = {run, startedAt, seq: ++seq, ms, section, reached: Array.from(reached), ended, benefits};
-      const signature = JSON.stringify([ms, section, payload.reached, ended, benefits]);
+      const payload = {run, startedAt, seq: ++seq, ms, section, reached: Array.from(reached), ended, benefits, priceSeen};
+      const signature = JSON.stringify([ms, section, payload.reached, ended, benefits, priceSeen]);
       if (signature === lastSent) return;
       lastSent = signature;
       void fetch("/api/nano-visit", {
@@ -101,9 +108,12 @@ export default function NanoVisitTracker() {
     const onBenefitToggle = () => { if (sampleBenefits()) send(); };
     summary?.addEventListener("click",onBenefitClick);
     details?.addEventListener("toggle",onBenefitToggle);
-    const observer = new IntersectionObserver(() => { if (sampleBenefits()) send(); }, {threshold:[0,0.5]});
+    const onDialogClose = () => { if (sample()) send(); };
+    document.addEventListener("close", onDialogClose, true);
+    const observer = new IntersectionObserver(() => { if (sample()) send(); }, {threshold:[0,0.5]});
     if (summary) observer.observe(summary);
     for (const bullet of benefitItems) observer.observe(bullet);
+    for (const price of Array.from(main.querySelectorAll("[data-nano-price]"))) observer.observe(price);
     const start = setTimeout(() => send(), 0);
     const timer = setInterval(() => { if (!document.hidden) send(); }, 10000);
     window.addEventListener("scroll", scroll, {passive: true});
@@ -115,6 +125,7 @@ export default function NanoVisitTracker() {
       clearInterval(timer);
       cancelAnimationFrame(frame);
       observer.disconnect();
+      document.removeEventListener("close", onDialogClose, true);
       summary?.removeEventListener("click",onBenefitClick);
       details?.removeEventListener("toggle",onBenefitToggle);
       window.removeEventListener("scroll", scroll);
