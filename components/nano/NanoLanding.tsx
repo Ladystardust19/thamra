@@ -154,6 +154,7 @@ function Hero() {
 function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: Prices; selected: string; onSelect: (id: string) => void; checkoutHref: string }) {
   const selectedRegular = getProduct(selected)?.regularPrice;
   const selectedPrice = prices[selected] ?? null;
+  const dailyPrice = (price: number, bundleId: string) => (price / (bundleId === BUNDLES[1].id ? 90 : 30)).toFixed(2);
   return (
     <section id="nano-bundles" data-nano-section="bundles" className="scroll-mt-24 bg-cream px-5 py-16 md:px-8">
       <div className="mx-auto max-w-lg">
@@ -222,14 +223,12 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
                       )}
                     </span>
                     {price !== null && (
-                      <span className="flex shrink-0 flex-col-reverse items-end gap-1.5 whitespace-nowrap font-body text-[13px] text-oxblood sm:flex-row sm:items-center sm:gap-4">
+                      <span className="flex shrink-0 flex-col items-end gap-1.5 whitespace-nowrap text-right text-oxblood">
                         {savings > 0 && (
-                          <span className="font-medium">ზოგავ {savings.toLocaleString("ka-GE")} ₾-ს</span>
+                          <del className="font-body text-[12px] leading-none text-muted">{referencePrice?.toLocaleString("ka-GE")} ₾</del>
                         )}
-                        <span className="flex flex-col items-end gap-1">
-                          {savings > 0 && <del className="text-muted">{referencePrice?.toLocaleString("ka-GE")} ₾</del>}
-                          <span data-nano-price className="font-display text-[1.35rem] leading-none">{price.toLocaleString("ka-GE")} ₾</span>
-                        </span>
+                        <span data-nano-price className="font-display text-[1.4rem] leading-none tabular-nums">{price.toLocaleString("ka-GE")} ₾</span>
+                        <span className="font-body text-[12px] font-medium leading-tight text-oxblood sm:text-[13px]">{dailyPrice(price, b.id)} ₾ დღეში</span>
                       </span>
                     )}
                   </label>
@@ -251,6 +250,9 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
               </span>
             )}
           </div>
+          {selectedPrice !== null && (
+            <p className="mt-2 font-body text-[14px] font-medium leading-none text-oxblood">{dailyPrice(selectedPrice, selected)} ₾ დღეში</p>
+          )}
 
           <a
             href={checkoutHref}
