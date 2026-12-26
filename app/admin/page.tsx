@@ -14,10 +14,11 @@ import OrdersTab from "@/components/admin/OrdersTab";
 import NanoVisitsTab from "@/components/admin/NanoVisitsTab";
 import QuizRecommendations from "@/components/admin/QuizRecommendations";
 import SalesFunnelTab from "@/components/admin/SalesFunnelTab";
+import HairConsultationsTab from "@/components/admin/HairConsultationsTab";
 
 const ADMIN_EMAIL = "nino.jakeli270@gmail.com";
 
-type Tab = "sales-funnel" | "quiz" | "result" | "leads" | "orders" | "chat" | "nano-contacts" | "nano-visits" | "quiz-recommendations";
+type Tab = "sales-funnel" | "quiz" | "result" | "leads" | "orders" | "chat" | "nano-contacts" | "nano-visits" | "quiz-recommendations" | "hair-consultations";
 
 const TABS: { key: Tab; label: string }[] = [
   { key: "sales-funnel", label: "გაყიდვების ეტაპები" },
@@ -29,6 +30,7 @@ const TABS: { key: Tab; label: string }[] = [
   { key: "nano-contacts", label: "ფასდაკლების აქტივაციები" },
   { key: "chat", label: "ჩატი" },
   { key: "orders", label: "შეკვეთები" },
+  { key: "hair-consultations", label: "ვიდეო კონსულტაციები" },
 ];
 
 export default function AdminPage() {
@@ -106,7 +108,7 @@ export default function AdminPage() {
         </div>
 
         {/* Date filter — analytics tabs only */}
-        {tab !== "leads" && tab !== "chat" && tab !== "nano-contacts" && (
+        {tab !== "leads" && tab !== "chat" && tab !== "nano-contacts" && tab !== "hair-consultations" && (
           <div className="mb-8">
             <DateFilter
               preset={preset}
@@ -129,6 +131,7 @@ export default function AdminPage() {
         {tab === "chat" && <ChatInbox />}
         {tab === "nano-contacts" && <NanoContactsTab />}
         {tab === "orders" && <OrdersTab range={range} />}
+        {tab === "hair-consultations" && <HairConsultationsTab />}
         {tab === "nano-visits" && <NanoVisitsTab range={range} />}
       </div>
     </main>

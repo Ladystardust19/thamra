@@ -2,6 +2,7 @@
 
 import { ArrowUp, Check, ChevronDown, Clock3, Factory, FlaskConical, Leaf, Maximize2, Minimize2, Sparkle, X } from "lucide-react";
 import MonthlyOffer from "./MonthlyOffer";
+import HairExpertConsultation from "./HairExpertConsultation";
 import NanoVisitTracker from "./NanoVisitTracker";
 import { getProduct, NANO_OFFER_PRICE } from "@/lib/products";
 import { useEffect, useId, useRef, useState } from "react";
@@ -123,9 +124,9 @@ function Hero() {
                 title: "აქტიური ინგრედიენტები",
                 items: [
                   "ნანო-კოლაგენის პეპტიდები და ჰიდროლიზებული კერატინი HNS",
-                  "L-თიანინი",
                   "დაპატენტებული ბიოტინი Lustriva®, ჰიალურონის მჟავა და ვიტამინი B5",
                   "ლიპოსომური ვიტამინი C, ლიპოსომური ვიტამინი D3 და სუფთა თუთია",
+                  "L-თიანინი",
                 ],
               },
             ].map(({ title, items }, index) => (
@@ -151,8 +152,8 @@ function Hero() {
 }
 
 function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: Prices; selected: string; onSelect: (id: string) => void; checkoutHref: string }) {
-  const selectedRegular = getProduct(selected)?.regularPrice;
   const selectedPrice = prices[selected] ?? null;
+  const dailyPrice = (price: number, bundleId: string) => (price / (bundleId === BUNDLES[1].id ? 90 : 30)).toFixed(2);
   return (
     <section id="nano-bundles" data-nano-section="bundles" className="scroll-mt-24 bg-cream px-5 py-16 md:px-8">
       <div className="mx-auto max-w-lg">
@@ -221,14 +222,12 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
                       )}
                     </span>
                     {price !== null && (
-                      <span className="flex shrink-0 flex-col-reverse items-end gap-1.5 whitespace-nowrap font-body text-[13px] text-oxblood sm:flex-row sm:items-center sm:gap-4">
+                      <span className="flex shrink-0 flex-col items-end gap-1.5 whitespace-nowrap text-right text-oxblood">
                         {savings > 0 && (
-                          <span className="font-medium">ზოგავ {savings.toLocaleString("ka-GE")} ₾-ს</span>
+                          <del className="font-body text-[12px] leading-none text-muted">{referencePrice?.toLocaleString("ka-GE")} ₾</del>
                         )}
-                        <span className="flex flex-col items-end gap-1">
-                          {savings > 0 && <del className="text-muted">{referencePrice?.toLocaleString("ka-GE")} ₾</del>}
-                          <span data-nano-price className="font-display text-[1.35rem] leading-none">{price.toLocaleString("ka-GE")} ₾</span>
-                        </span>
+                        <span data-nano-price className="font-display text-[1.4rem] leading-none tabular-nums">{price.toLocaleString("ka-GE")} ₾</span>
+                        <span className="font-body text-[12px] font-medium leading-tight text-oxblood sm:text-[13px]">{dailyPrice(price, b.id)} ₾ დღეში</span>
                       </span>
                     )}
                   </label>
@@ -244,18 +243,13 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
                 {selectedPrice} ₾
               </span>
             )}
-            {selectedPrice !== null && selectedRegular !== undefined && selectedPrice < selectedRegular && (
-              <span className="font-body text-[16px] text-muted line-through">
-                {selectedRegular} ₾
-              </span>
-            )}
           </div>
 
           <a
             href={checkoutHref}
             className="mt-5 flex w-full items-center justify-center rounded-full bg-oxblood px-6 py-4 font-body text-[16px] tracking-wide text-cream-soft transition-colors hover:bg-oxblood-dark sm:w-auto sm:px-12"
           >
-            {HERO.cta}
+            შეკვეთა
           </a>
           <p className="mt-4 flex max-w-md items-start gap-2.5 font-body text-[13px] font-light leading-relaxed text-muted">
             <Clock3 aria-hidden size={15} strokeWidth={1.4} className="mt-0.5 shrink-0 text-gold-ink" />
@@ -263,6 +257,7 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
               უფასო მიტანა მთელ საქართველოში · კურიერთან გადახდის შესაძლებლობა
             </span>
           </p>
+          <HairExpertConsultation />
 
       </div>
     </section>
