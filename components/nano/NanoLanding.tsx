@@ -250,9 +250,6 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
               </span>
             )}
           </div>
-          {selectedPrice !== null && (
-            <p className="mt-2 font-body text-[14px] font-medium leading-none text-oxblood">{dailyPrice(selectedPrice, selected)} ₾ დღეში</p>
-          )}
 
           <a
             href={checkoutHref}
