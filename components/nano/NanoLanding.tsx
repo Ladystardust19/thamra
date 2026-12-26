@@ -152,7 +152,6 @@ function Hero() {
 }
 
 function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: Prices; selected: string; onSelect: (id: string) => void; checkoutHref: string }) {
-  const selectedRegular = getProduct(selected)?.regularPrice;
   const selectedPrice = prices[selected] ?? null;
   const dailyPrice = (price: number, bundleId: string) => (price / (bundleId === BUNDLES[1].id ? 90 : 30)).toFixed(2);
   return (
@@ -242,11 +241,6 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
             {selectedPrice !== null && (
               <span data-nano-price className="font-display text-[2.6rem] font-normal leading-none text-oxblood">
                 {selectedPrice} ₾
-              </span>
-            )}
-            {selectedPrice !== null && selectedRegular !== undefined && selectedPrice < selectedRegular && (
-              <span className="font-body text-[16px] text-muted line-through">
-                {selectedRegular} ₾
               </span>
             )}
           </div>
