@@ -60,8 +60,8 @@ export default function NanoLanding({ prices: basePrices }: { prices: Prices }) 
         <IngredientOrigins />
         <Timeline />
         <Compare />
-        <Ritual />
         <Experts />
+        <Ritual />
         <Faq />
         <div data-nano-section="article" className="border-y border-gold/20 bg-cream px-5 py-7 text-center">
           <Link href={MENOPAUSE_HAIR_ARTICLE} className="text-oxblood underline decoration-gold underline-offset-4">
