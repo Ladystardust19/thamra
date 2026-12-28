@@ -154,14 +154,15 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
   const selectedPrice = prices[selected] ?? null;
   const dailyPrice = (price: number, bundleId: string) => (price / (bundleId === BUNDLES[1].id ? 90 : 30)).toFixed(2);
   return (
-    <section id="nano-bundles" data-nano-section="bundles" className="scroll-mt-24 bg-cream px-5 py-16 md:px-8">
-      <div className="mx-auto max-w-lg">
-        <h2 className="text-center font-display text-[clamp(2.15rem,7.5vw,3.15rem)] font-bold leading-[1.12] text-oxblood-dark">
-          <span className="block text-balance">Nano-Collagen Hair Active Da-1</span>
-          <span className="mt-3 block text-[1.85rem] font-bold md:text-[2.15rem]">შეკვეთა</span>
+    <section id="nano-bundles" data-nano-section="bundles" aria-labelledby="nano-order-title" className="scroll-mt-20 bg-oxblood-dark bg-gradient-to-br from-oxblood to-oxblood-dark px-3 py-10 sm:px-6 sm:py-16 lg:py-20">
+      <div className="mx-auto grid max-w-5xl grid-cols-1 items-center justify-items-center gap-6 lg:grid-cols-[2fr_3fr] lg:gap-12">
+        <h2 id="nano-order-title" className="text-center font-display leading-tight text-cream-soft">
+          <span className="block text-balance text-[clamp(1.35rem,5.5vw,2.5rem)]">Nano-Collagen Hair Active Da-1</span>
+          <span className="mt-3 flex items-center justify-center gap-4 text-[1.8rem] font-bold before:h-px before:w-10 before:bg-cream/50 after:h-px after:w-10 after:bg-cream/50 lg:mt-6 lg:text-[2.25rem]">შეკვეთა</span>
         </h2>
+        <div className="w-full min-w-0 max-w-xl rounded-[1.75rem] bg-cream p-3 shadow-xl sm:p-8">
           {/* Bundle selector */}
-          <fieldset className="mt-8 max-w-lg">
+          <fieldset className="min-w-0 w-full">
             <legend className="sr-only">შეძენის ვარიანტი</legend>
             <div className="flex flex-col gap-3">
               {BUNDLES.map((b) => {
@@ -174,10 +175,10 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
                   <label
                     key={b.id}
                     onClick={() => { if (canActivate) window.dispatchEvent(new Event("thamra-monthly-offer")); }}
-                    className={`relative flex cursor-pointer items-center gap-2 rounded-2xl border p-3 transition-colors sm:gap-4 sm:p-4 ${
+                    className={`relative flex cursor-pointer items-center gap-2 rounded-2xl border p-3 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-offset-4 sm:gap-4 sm:p-4 ${
                       checked
-                        ? "border-oxblood bg-paper"
-                        : "border-hairline bg-cream hover:border-oxblood/40"
+                        ? "border-oxblood bg-paper ring-1 ring-oxblood"
+                        : "border-oxblood/25 bg-cream hover:border-oxblood/40"
                     }`}
                   >
                     <input
@@ -236,27 +237,31 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
           </fieldset>
 
           {/* Price + CTA */}
-          <div className="mt-7 flex flex-wrap items-baseline gap-3">
+          <div className="mt-5 flex items-center justify-between gap-3 border-t border-oxblood/20 pt-5">
             {selectedPrice !== null && (
-              <span data-nano-price className="font-display text-[2.6rem] font-normal leading-none text-oxblood">
-                {selectedPrice} ₾
-              </span>
+              <>
+                <span className="font-body text-base text-oxblood-dark">სულ</span>
+                <span data-nano-price className="font-display text-[2.2rem] font-normal leading-none text-oxblood">
+                  {selectedPrice} ₾
+                </span>
+              </>
             )}
           </div>
 
           <a
             href={checkoutHref}
-            className="mt-5 flex w-full items-center justify-center rounded-full bg-oxblood px-6 py-4 font-body text-[16px] tracking-wide text-cream-soft transition-colors hover:bg-oxblood-dark sm:w-auto sm:px-12"
+            className="mt-4 flex w-full items-center justify-center rounded-full bg-oxblood px-6 py-4 font-body text-[16px] tracking-wide text-cream-soft transition-colors hover:bg-oxblood-dark font-semibold"
           >
             შეკვეთა
           </a>
-          <p className="mt-4 flex max-w-md items-start gap-2.5 font-body text-[13px] font-light leading-relaxed text-muted">
+          <p className="mx-auto my-4 flex max-w-md sm:mb-0 items-start gap-2.5 font-body text-[13px] leading-relaxed text-read">
             <Clock3 aria-hidden size={15} strokeWidth={1.4} className="mt-0.5 shrink-0 text-gold-ink" />
             <span>
               უფასო მიტანა მთელ საქართველოში · კურიერთან გადახდის შესაძლებლობა
             </span>
           </p>
 
+        </div>
       </div>
     </section>
   );
