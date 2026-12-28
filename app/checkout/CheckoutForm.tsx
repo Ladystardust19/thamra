@@ -50,7 +50,6 @@ export default function CheckoutForm({
   const [email, setEmail] = useState("");
   const [city, setCity] = useState("");
   const [address, setAddress] = useState("");
-  const [terms, setTerms] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const nanoChoices = initialPlanId === "nano-collagen-3m" || initialPlanId === "nano-collagen";
@@ -75,7 +74,6 @@ export default function CheckoutForm({
     name.trim() &&
     phone.trim() &&
     (!needsAddress || (city.trim() && address.trim())) &&
-    terms &&
     !loading;
 
   function trackStep(stage: string, selectedPlan = planId) {
@@ -91,7 +89,7 @@ export default function CheckoutForm({
   }
   useEffect(() => { if (nanoChoices) trackStep("checkout_form_opened"); }, [nanoChoices, planId]);
   useEffect(() => { if (canSubmit) trackStep("checkout_form_ready"); }, [canSubmit, planId]);
-  const missing = [!name.trim() && "სახელი და გვარი", !phone.trim() && "ტელეფონი", needsAddress && !city.trim() && "ქალაქი", needsAddress && !address.trim() && "მისამართი", !terms && "წესებსა და პირობებზე თანხმობა"].filter(Boolean);
+  const missing = [!name.trim() && "სახელი და გვარი", !phone.trim() && "ტელეფონი", needsAddress && !city.trim() && "ქალაქი", needsAddress && !address.trim() && "მისამართი"].filter(Boolean);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -361,39 +359,6 @@ export default function CheckoutForm({
                 </div>
               </>
             )}
-
-            <label
-              style={{
-                display: "flex",
-                gap: 10,
-                alignItems: "flex-start",
-                fontFamily: FB,
-                fontSize: 13,
-                fontWeight: 300,
-                color: "#4A3F3C",
-                lineHeight: 1.5,
-                cursor: "pointer",
-                marginTop: 4,
-              }}
-            >
-              <input
-                type="checkbox"
-                checked={terms}
-                onChange={(e) => {setTerms(e.target.checked);if(e.target.checked)trackStep("checkout_terms_accepted");}}
-                style={{ marginTop: 3 }}
-              />
-              <span>
-                ვეთანხმები{" "}
-                <Link href="/terms" style={{ color: "#8B2F3A" }}>
-                  წესებსა და პირობებს
-                </Link>{" "}
-                და{" "}
-                <Link href="/privacy" style={{ color: "#8B2F3A" }}>
-                  კონფიდენციალურობის პოლიტიკას
-                </Link>
-                .
-              </span>
-            </label>
 
             {attempted && missing.length > 0 && <p role="alert" style={{fontFamily:FB,fontSize:14,color:"#b00020",margin:0}}>გთხოვ შეავსო: {missing.join(", ")}.</p>}
             {error && (
