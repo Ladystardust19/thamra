@@ -311,6 +311,11 @@ export default function CheckoutForm({
                 <strong style={{fontSize:15,color:"#3D3335"}}>{method==="courier"?"კურიერთან გადახდა":"ონლაინ გადახდა"}</strong>
               </label>)}
             </fieldset>}
+            {nanoChoices && paymentMethod === "online" && (
+              <p role="status" style={{fontFamily:FB,fontSize:14,fontWeight:500,color:"#71303A",margin:"-8px 0 0",lineHeight:1.6}}>
+                გადახდა მუშავდება საქართველოს ბანკის დაცულ გვერდზე.
+              </p>
+            )}
 
             <div>
               <label htmlFor="checkout-name" style={labelStyle}>სახელი და გვარი *</label>
