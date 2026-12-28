@@ -204,6 +204,11 @@ export default function CheckoutForm({
                   {!!product.regularPrice && product.regularPrice > product.price && <del style={{color:"#6B5F5A",fontSize:16}}>{product.regularPrice} ₾</del>}
                   <strong style={{fontSize:32,color:"#8B2F3A",lineHeight:1.15}}>{product.price} ₾</strong>
                 </div>
+                {needsAddress && <div style={{fontFamily:FB,fontSize:14,lineHeight:1.7,color:"#3D3335",marginTop:16,borderTop:"1px solid rgba(139,47,58,0.18)",paddingTop:14}}>
+                  <strong style={{color:"#8B2F3A"}}>საკურიერო მიტანა</strong>
+                  <div>თბილისში — 1–2 სამუშაო დღე</div>
+                  <div>რეგიონებში — 4–5 სამუშაო დღე</div>
+                </div>}
                 {planId !== "nano-collagen-3m" && <button type="button" onClick={()=>setChangePlanOpen(v=>!v)} aria-expanded={changePlanOpen} style={{background:"none",border:0,padding:"4px 0",marginTop:12,textDecoration:"underline",fontFamily:FB,color:"#8B2F3A",fontSize:14,cursor:"pointer"}}>კურსის შეცვლა {changePlanOpen ? "−" : "+"}</button>}
                 {planId !== "nano-collagen-3m" && changePlanOpen && <fieldset style={{border:0,padding:0,margin:"12px 0 0",minWidth:0}}>
                   <legend style={labelStyle}>აირჩიე კურსი</legend>
@@ -352,11 +357,6 @@ export default function CheckoutForm({
                     placeholder="ქუჩა, ბინა, სადარბაზო..."
                   />
                 </div>
-                {nanoChoices && <div style={{fontFamily:FB,fontSize:14,lineHeight:1.7,color:"#3D3335",background:"#FAF5F1",borderRadius:12,padding:"12px 16px"}}>
-                  <strong style={{color:"#8B2F3A"}}>საკურიერო მიტანა</strong>
-                  <div>თბილისში — 1–2 სამუშაო დღე</div>
-                  <div>რეგიონებში — 4–5 სამუშაო დღე</div>
-                </div>}
               </>
             )}
 
