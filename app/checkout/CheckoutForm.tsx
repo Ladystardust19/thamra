@@ -337,11 +337,6 @@ export default function CheckoutForm({
             </details> : <div><label htmlFor="checkout-email" style={labelStyle}>ელ. ფოსტა (არასავალდებულო)</label><input id="checkout-email" autoComplete="email" style={inputStyle} value={email} onChange={e=>setEmail(e.target.value)} inputMode="email"/></div>}
             {needsAddress && (
               <>
-                {nanoChoices && <div style={{fontFamily:FB,fontSize:14,lineHeight:1.7,color:"#3D3335",background:"#FAF5F1",borderRadius:12,padding:"12px 16px"}}>
-                  <strong style={{color:"#8B2F3A"}}>საკურიერო მიტანა</strong>
-                  <div>თბილისში — 1–2 სამუშაო დღე</div>
-                  <div>რეგიონებში — 4–5 სამუშაო დღე</div>
-                </div>}
                 <div>
                   <label htmlFor="checkout-city" style={labelStyle}>ქალაქი *</label>
                   <input id="checkout-city" autoComplete="address-level2" aria-required="true" aria-invalid={attempted&&!city.trim()} style={inputStyle} value={city} onChange={(e) => {setCity(e.target.value);trackStep("checkout_form_started");}} onBlur={()=>{if(city.trim())trackStep("checkout_city_completed");}} />
@@ -357,6 +352,11 @@ export default function CheckoutForm({
                     placeholder="ქუჩა, ბინა, სადარბაზო..."
                   />
                 </div>
+                {nanoChoices && <div style={{fontFamily:FB,fontSize:14,lineHeight:1.7,color:"#3D3335",background:"#FAF5F1",borderRadius:12,padding:"12px 16px"}}>
+                  <strong style={{color:"#8B2F3A"}}>საკურიერო მიტანა</strong>
+                  <div>თბილისში — 1–2 სამუშაო დღე</div>
+                  <div>რეგიონებში — 4–5 სამუშაო დღე</div>
+                </div>}
               </>
             )}
 
