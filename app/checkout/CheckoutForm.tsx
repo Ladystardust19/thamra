@@ -33,6 +33,13 @@ const inputStyle: React.CSSProperties = {
   outline: "none",
 };
 
+function NanoCourse({ id }: { id: string }) {
+  return <>
+    <span style={{display:"block",fontWeight:650}}>{id === "nano-collagen-3m" ? "3-თვიანი კურსი · 3 შეფუთვა · 90 პორცია" : "1-თვიანი კურსი · 1 შეფუთვა · 30 პორცია"}</span>
+    <span style={{display:"block",fontSize:13,fontWeight:400,marginTop:4,color:"#6B5F5A"}}>მიიღება დღეში ერთხელ</span>
+  </>;
+}
+
 export default function CheckoutForm({
   products,
   initialPlanId,
@@ -199,7 +206,7 @@ export default function CheckoutForm({
             {nanoChoices ? (
               <div style={{fontFamily:FB}}>
                 <div style={{fontSize:12,letterSpacing:"0.06em",color:"#6B5F5A",marginBottom:6}}>NANO COLLAGEN HAIR ACTIVE DA-1</div>
-                <div style={{fontWeight:650,fontSize:18,color:"#3D3335"}}>{planId==="nano-collagen-3m" ? "3-თვიანი კურსი · 90 პორცია" : "1-თვიანი კურსი · 30 პორცია"}</div>
+                <div style={{fontWeight:650,fontSize:18,color:"#3D3335"}}><NanoCourse id={planId} /></div>
                 <div style={{display:"flex",gap:10,alignItems:"baseline",marginTop:12}}>
                   {!!product.regularPrice && product.regularPrice > product.price && <del style={{color:"#6B5F5A",fontSize:16}}>{product.regularPrice} ₾</del>}
                   <strong style={{fontSize:32,color:"#8B2F3A",lineHeight:1.15}}>{product.price} ₾</strong>
@@ -217,7 +224,7 @@ export default function CheckoutForm({
                     if (!option) return null;
                     return <label key={id} style={{display:"flex",gap:10,alignItems:"center",border:planId===id?"1.5px solid #8B2F3A":"1px solid rgba(201,169,110,0.45)",borderRadius:8,padding:12,marginBottom:8,cursor:"pointer",background:planId===id?"#F5E4D6":"#FBF2E4"}}>
                       <input type="radio" name="nano-plan" checked={planId===id} disabled={loading} onChange={()=>{setPlanId(id);trackStep("checkout_plan_selected",id);setChangePlanOpen(false);}} style={{accentColor:"#8B2F3A"}}/>
-                      <span style={{flex:1,fontSize:14}}>{id==="nano-collagen-3m"?"3 თვე · 90 პორცია":"1 თვე · 30 პორცია"}</span><strong style={{color:"#8B2F3A"}}>{option.price} ₾</strong>
+                      <span style={{flex:1,fontSize:14}}><NanoCourse id={id} /></span><strong style={{color:"#8B2F3A"}}>{option.price} ₾</strong>
                     </label>
                   })}
                 </fieldset>}

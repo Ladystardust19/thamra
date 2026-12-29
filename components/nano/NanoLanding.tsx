@@ -204,10 +204,7 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-center gap-2">
                         <span className="font-body text-[15px] font-normal text-ink">
-                          {b.title}
-                        </span>
-                        <span className="font-body text-[13px] text-muted">
-                          · {b.servings}
+                          {b.id === BUNDLES[1].id ? "3-თვიანი კურსი · 3 შეფუთვა" : "1-თვიანი კურსი · 1 შეფუთვა"} · {b.servings}
                         </span>
                         {b.badge && (
                           <span className="rounded-full bg-oxblood px-2.5 py-0.5 font-body text-[11px] max-sm:tracking-normal uppercase tracking-[0.08em] text-cream-soft">
@@ -215,6 +212,7 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
                           </span>
                         )}
                       </span>
+                      <span className="mt-1 block font-body text-[13px] text-muted">მიიღება დღეში ერთხელ</span>
                       {canActivate && <span className="mt-1 block font-body text-[13px] font-medium text-oxblood underline underline-offset-2">გაიაქტიურე 25% ფასდაკლება · 30 წუთი</span>}
                       {(b.note || (b.id === BUNDLES[0].id && price === NANO_OFFER_PRICE)) && (
                         <span className="mt-1 block font-body text-[13px] font-light text-muted">
