@@ -35,7 +35,7 @@ const inputStyle: React.CSSProperties = {
 
 function NanoCourse({ id }: { id: string }) {
   return <>
-    <span style={{display:"block",fontWeight:650}}>{id === "nano-collagen-3m" ? "3-თვიანი კურსი · 3 შეფუთვა · 90 პორცია" : "1-თვიანი კურსი · 1 შეფუთვა · 30 პორცია"}</span>
+    <span style={{display:"block",fontWeight:650}}>{id === "nano-collagen-3m" ? "3 შეფუთვა · 90 პორცია" : "1 შეფუთვა · 30 პორცია"}</span>
     <span style={{display:"block",fontSize:13,fontWeight:400,marginTop:4,color:"#6B5F5A"}}>მიიღება დღეში ერთხელ</span>
   </>;
 }
