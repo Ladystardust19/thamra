@@ -2,64 +2,89 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Preserve the original framing and only load/play the clip in view. */
+/** Load shortly before the showcase reaches the viewport, then loop in view. */
 export default function OrderProductVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [source, setSource] = useState<string>();
   const [playing, setPlaying] = useState(false);
-  const manualPause = useRef(false);
+  const [shouldPlay, setShouldPlay] = useState(false);
   const inView = useRef(false);
+  const manuallyPaused = useRef(false);
+  const manuallyStarted = useRef(false);
 
-  const chooseSource = () =>
-    window.matchMedia("(max-width: 767px)").matches
-      ? "/nano-collagen/thamra-360-mobile.mp4"
-      : "/nano-collagen/thamra-360.mp4";
+  const chooseSource = () => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const lighter = window.matchMedia("(max-width: 767px)").matches || connection?.saveData || /(^|-)2g$|^3g$/.test(connection?.effectiveType || "");
+    return lighter ? "/nano-collagen/thamra-360-mobile.mp4" : "/nano-collagen/thamra-360.mp4";
+  };
+
+  const mayPlay = () => inView.current && !document.hidden && !manuallyPaused.current &&
+    (manuallyStarted.current || !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  const tryPlay = () => {
+    const video = videoRef.current;
+    if (!video || !video.getAttribute("src") || !mayPlay()) return;
+    // Explicit properties are important for muted inline autoplay in WebKit.
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+    void video.play().catch(() => {});
+  };
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
-    const observer = new IntersectionObserver(([entry]) => {
-      inView.current = entry.isIntersecting && entry.intersectionRatio >= 0.35;
-      if (!inView.current) video.pause();
-      else if (!manualPause.current && !reduced.matches && !saveData && !document.hidden) {
-        setSource(chooseSource());
-        if (video.getAttribute("src")) void video.play().catch(() => {});
+    // Begin downloading before the visitor reaches the product display.
+    const preloadObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setSource(chooseSource());
+        preloadObserver.disconnect();
       }
-    }, { threshold: [0, 0.35] });
-    observer.observe(video);
+    }, { rootMargin: "240px 0px", threshold: 0 });
+    const playbackObserver = new IntersectionObserver(([entry]) => {
+      inView.current = entry.isIntersecting && entry.intersectionRatio >= 0.12;
+      const allowed = mayPlay();
+      setShouldPlay(allowed);
+      if (allowed) {
+        setSource(current => current || chooseSource());
+        tryPlay();
+      } else video.pause();
+    }, { threshold: [0, 0.12] });
+    preloadObserver.observe(video);
+    playbackObserver.observe(video);
     const onVisibility = () => {
-      if (document.hidden) video.pause();
-      else if (inView.current && !manualPause.current && !reduced.matches && !saveData && video.getAttribute("src")) {
-        void video.play().catch(() => {});
-      }
+      const allowed = mayPlay();
+      setShouldPlay(allowed);
+      if (allowed) tryPlay();
+      else video.pause();
     };
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
-      observer.disconnect();
+      preloadObserver.disconnect();
+      playbackObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       video.pause();
     };
   }, []);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (source && video && inView.current && !document.hidden && !manualPause.current) {
-      void video.play().catch(() => {});
-    }
-  }, [source]);
+    if (source && shouldPlay) tryPlay();
+  }, [source, shouldPlay]);
 
   const toggle = () => {
     const video = videoRef.current;
     if (!video) return;
     if (!video.paused) {
-      manualPause.current = true;
+      manuallyPaused.current = true;
+      setShouldPlay(false);
       video.pause();
     } else {
-      manualPause.current = false;
-      if (!source) setSource(chooseSource());
-      else void video.play().catch(() => {});
+      manuallyPaused.current = false;
+      manuallyStarted.current = true;
+      setShouldPlay(true);
+      setSource(current => current || chooseSource());
+      tryPlay();
     }
   };
 
@@ -76,12 +101,19 @@ export default function OrderProductVideo() {
         height={1350}
         className="block aspect-[4/5] w-full object-contain"
         preload={source ? "auto" : "none"}
+        autoPlay={shouldPlay}
         muted
         loop
         playsInline
+        onLoadedMetadata={tryPlay}
+        onCanPlay={tryPlay}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
+        onEnded={() => {
+          setPlaying(false);
+          const video = videoRef.current;
+          if (video && mayPlay()) { video.currentTime = 0; tryPlay(); }
+        }}
         aria-label="THAMRA Nano-Collagen-ის შეფუთვის 360° ვიდეო"
       />
     </div>
