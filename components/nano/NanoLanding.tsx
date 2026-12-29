@@ -98,8 +98,8 @@ function Hero() {
                 alt: "THAMRA Nano Collagen Hair Active DA-1-ის შეფუთვა ყურძენთან და კენკრასთან ერთად",
               },
               {
-                src: "/nano-collagen/hero-da1-flowers.webp",
-                alt: "THAMRA Nano Collagen Hair Active Da-1-ის შეფუთვა და კენკრის სასმელი თეთრ ყვავილებთან",
+                src: "/nano-collagen/hero-da1-drink-powder.webp",
+                alt: "THAMRA Nano Collagen Hair Active Da-1-ის შეფუთვა, კენკრის სასმელი და საზომი კოვზი",
                 unoptimized: true,
                 deferred: true,
               },
