@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Load shortly before the showcase reaches the viewport, then loop in view. */
+/** Load only once the showcase is visible, then loop while in view. */
 export default function OrderProductVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [source, setSource] = useState<string>();
@@ -35,23 +35,16 @@ export default function OrderProductVideo() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    // Begin downloading before the visitor reaches the product display.
-    const preloadObserver = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setSource(chooseSource());
-        preloadObserver.disconnect();
-      }
-    }, { rootMargin: "240px 0px", threshold: 0 });
     const playbackObserver = new IntersectionObserver(([entry]) => {
       inView.current = entry.isIntersecting && entry.intersectionRatio >= 0.12;
       const allowed = mayPlay();
       setShouldPlay(allowed);
       if (allowed) {
+        // No MP4 URL is attached until the video actually enters the viewport.
         setSource(current => current || chooseSource());
         tryPlay();
       } else video.pause();
     }, { threshold: [0, 0.12] });
-    preloadObserver.observe(video);
     playbackObserver.observe(video);
     const onVisibility = () => {
       const allowed = mayPlay();
@@ -61,7 +54,6 @@ export default function OrderProductVideo() {
     };
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
-      preloadObserver.disconnect();
       playbackObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       video.pause();
