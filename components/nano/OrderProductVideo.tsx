@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
 
 /** Preserve the original framing and only load/play the clip in view. */
 export default function OrderProductVideo() {
@@ -65,7 +64,10 @@ export default function OrderProductVideo() {
   };
 
   return (
-    <div className="relative isolate w-full overflow-hidden rounded-2xl bg-[#e9dfd3] shadow-[0_12px_36px_rgba(25,5,12,.24)] ring-1 ring-cream/20 lg:rounded-[1.5rem]">
+    <div className="relative isolate w-full overflow-hidden rounded-2xl bg-[#e9dfd3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-oxblood lg:rounded-[1.5rem]"
+      role="button" tabIndex={0} onClick={toggle}
+      onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); toggle(); } }}
+      aria-label={playing ? "THAMRA-ის ვიდეოს შეჩერება" : "THAMRA-ის ვიდეოს გაშვება"}>
       <video
         ref={videoRef}
         src={source}
@@ -73,7 +75,7 @@ export default function OrderProductVideo() {
         width={1080}
         height={1350}
         className="block aspect-[4/5] w-full object-contain"
-        preload="none"
+        preload={source ? "auto" : "none"}
         muted
         loop
         playsInline
@@ -82,10 +84,6 @@ export default function OrderProductVideo() {
         onEnded={() => setPlaying(false)}
         aria-label="THAMRA Nano-Collagen-ის შეფუთვის 360° ვიდეო"
       />
-      <button type="button" onClick={toggle} aria-label={playing ? "ვიდეოს შეჩერება" : "ვიდეოს გაშვება"}
-        className="absolute bottom-2 right-2 grid size-7 place-items-center rounded-full bg-black/45 text-white transition-colors hover:bg-black/65 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white lg:size-9">
-        {playing ? <Pause size={13} aria-hidden /> : <Play size={13} aria-hidden />}
-      </button>
     </div>
   );
 }
