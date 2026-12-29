@@ -152,6 +152,7 @@ function Hero() {
 
 function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: Prices; selected: string; onSelect: (id: string) => void; checkoutHref: string }) {
   const selectedPrice = prices[selected] ?? null;
+  const checkoutClass = "mt-4 flex w-full items-center justify-center rounded-full bg-oxblood px-6 py-4 font-body text-[16px] tracking-wide text-cream-soft transition-colors hover:bg-oxblood-dark font-semibold";
   const dailyPrice = (price: number, bundleId: string) => (price / (bundleId === BUNDLES[1].id ? 90 : 30)).toFixed(2);
   return (
     <section id="nano-bundles" data-nano-section="bundles" aria-labelledby="nano-order-title" className="scroll-mt-20 bg-oxblood-dark bg-gradient-to-br from-oxblood to-oxblood-dark px-3 py-10 sm:px-6 sm:py-16 lg:py-20">
@@ -210,7 +211,7 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
                         </span>
                         {b.badge && (
                           <span className="rounded-full bg-oxblood px-2.5 py-0.5 font-body text-[11px] max-sm:tracking-normal uppercase tracking-[0.08em] text-cream-soft">
-                            რეკომენდებული კურსი
+                            {b.badge}
                           </span>
                         )}
                       </span>
@@ -248,12 +249,16 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
             )}
           </div>
 
-          <a
-            href={checkoutHref}
-            className="mt-4 flex w-full items-center justify-center rounded-full bg-oxblood px-6 py-4 font-body text-[16px] tracking-wide text-cream-soft transition-colors hover:bg-oxblood-dark font-semibold"
-          >
-            შეკვეთა
-          </a>
+          {selected === BUNDLES[1].id ? (
+            <Link href={checkoutHref} prefetch={true} className={checkoutClass}>
+              შეკვეთა
+            </Link>
+          ) : (
+            // Reload the monthly price with the latest offer cookie.
+            <a href={checkoutHref} className={checkoutClass}>
+              შეკვეთა
+            </a>
+          )}
           <p className="mx-auto my-4 flex max-w-md sm:mb-0 items-start gap-2.5 font-body text-[13px] leading-relaxed text-read">
             <Clock3 aria-hidden size={15} strokeWidth={1.4} className="mt-0.5 shrink-0 text-gold-ink" />
             <span>
