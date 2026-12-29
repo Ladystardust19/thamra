@@ -239,14 +239,11 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
           </fieldset>
 
           {/* Price + CTA */}
-          <div className="mt-5 flex items-center justify-between gap-3 border-t border-oxblood/20 pt-5">
+          <div className="mt-5 flex items-center justify-center border-t border-oxblood/20 pt-5">
             {selectedPrice !== null && (
-              <>
-                <span className="font-body text-base text-oxblood-dark">სულ</span>
-                <span data-nano-price className="font-display text-[2.2rem] font-normal leading-none text-oxblood">
-                  {selectedPrice} ₾
-                </span>
-              </>
+              <span data-nano-price className="font-display text-[2.2rem] font-normal leading-none text-oxblood">
+                {selectedPrice} ₾
+              </span>
             )}
           </div>
 
