@@ -53,9 +53,9 @@ export default function NanoLanding({ prices: basePrices }: { prices: Prices }) 
       <NanoVisitTracker />
       <main data-nano-landing className="bg-cream">
         <Hero />
+        <CourseSelector prices={prices} selected={selected} onSelect={setSelected} checkoutHref={checkoutHref} />
         <Testimonials />
         <FormulaStory />
-        <CourseSelector prices={prices} selected={selected} onSelect={setSelected} checkoutHref={checkoutHref} />
         <Ingredients />
         <IngredientOrigins />
         <Timeline />
