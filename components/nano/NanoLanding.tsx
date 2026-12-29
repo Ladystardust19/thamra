@@ -3,6 +3,7 @@
 import { ArrowUp, Check, ChevronDown, Clock3, Factory, FlaskConical, Leaf, Maximize2, Minimize2, Sparkle, X } from "lucide-react";
 import MonthlyOffer from "./MonthlyOffer";
 import NanoVisitTracker from "./NanoVisitTracker";
+import OrderProductVideo from "./OrderProductVideo";
 import { getProduct, NANO_OFFER_PRICE } from "@/lib/products";
 import { useEffect, useId, useRef, useState } from "react";
 import morningHero from "@/public/nano-collagen/hero-morning-da1.webp";
@@ -157,10 +158,15 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
   return (
     <section id="nano-bundles" data-nano-section="bundles" aria-labelledby="nano-order-title" className="scroll-mt-20 bg-oxblood-dark bg-gradient-to-br from-oxblood to-oxblood-dark px-3 py-10 sm:px-6 sm:py-16 lg:py-20">
       <div className="mx-auto grid max-w-5xl grid-cols-1 items-center justify-items-center gap-6 lg:grid-cols-[2fr_3fr] lg:gap-12">
-        <h2 id="nano-order-title" className="text-center font-display leading-tight text-cream-soft">
-          <span className="block text-balance text-[clamp(1.35rem,5.5vw,2.5rem)]">Nano-Collagen Hair Active Da-1</span>
-          <span className="mt-3 flex items-center justify-center gap-4 text-[1.8rem] font-bold before:h-px before:w-10 before:bg-cream/50 after:h-px after:w-10 after:bg-cream/50 lg:mt-6 lg:text-[2.25rem]">შეკვეთა</span>
-        </h2>
+        <div className="grid w-full max-w-xl grid-cols-[minmax(0,1fr)_minmax(104px,34%)] items-center gap-4 px-2 sm:gap-7 lg:max-w-sm lg:grid-cols-1 lg:justify-items-center lg:gap-6">
+          <h2 id="nano-order-title" className="text-center font-display leading-tight text-cream-soft">
+            <span className="block text-balance text-[clamp(1.35rem,5.5vw,2.5rem)]">Nano-Collagen Hair Active Da-1</span>
+            <span className="mt-3 flex items-center justify-center gap-2 text-[1.65rem] font-bold before:h-px before:w-5 before:bg-cream/50 after:h-px after:w-5 after:bg-cream/50 lg:mt-6 lg:gap-4 lg:text-[2.25rem] lg:before:w-10 lg:after:w-10">შეკვეთა</span>
+          </h2>
+          <div className="w-full max-w-[168px] justify-self-end lg:max-w-[244px] lg:justify-self-center">
+            <OrderProductVideo />
+          </div>
+        </div>
         <div className="w-full min-w-0 max-w-xl rounded-[1.75rem] bg-cream p-3 shadow-xl sm:p-8">
           {/* Bundle selector */}
           <fieldset className="min-w-0 w-full">
