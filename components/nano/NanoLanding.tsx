@@ -156,7 +156,7 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
   const checkoutClass = "mt-4 flex w-full items-center justify-center rounded-full bg-oxblood px-6 py-4 font-body text-[16px] tracking-wide text-cream-soft transition-colors hover:bg-oxblood-dark font-semibold";
   const dailyPrice = (price: number, bundleId: string) => (price / (bundleId === BUNDLES[1].id ? 90 : 30)).toFixed(2);
   return (
-    <section id="nano-bundles" data-nano-section="bundles" aria-labelledby="nano-order-title" className="scroll-mt-20 bg-cream px-3 py-10 sm:px-6 sm:py-16 lg:py-20">
+    <section id="nano-bundles" data-nano-section="bundles" aria-labelledby="nano-order-title" className="scroll-mt-20 border-y border-oxblood/15 bg-cream px-3 py-10 sm:px-6 sm:py-16 lg:py-20">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center justify-items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-5">
         <h2 id="nano-order-title" className="w-full max-w-xl text-center font-display leading-tight text-oxblood lg:col-start-2 lg:row-start-1 lg:self-end">
           <span className="block text-balance text-[clamp(1.65rem,6.2vw,2.65rem)]">Nano-Collagen Hair Active Da-1</span>
