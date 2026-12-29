@@ -87,21 +87,21 @@ function Hero() {
             sizes="(max-width: 487px) calc(100vw - 40px), 448px"
             photos={[
               {
+                src: "/nano-collagen/hero-da1-drink-powder.webp",
+                alt: "THAMRA Nano Collagen Hair Active Da-1-ის შეფუთვა, კენკრის სასმელი და საზომი კოვზი",
+                unoptimized: true,
+              },
+              {
                 src: morningHero.src,
                 blurDataURL: morningHero.blurDataURL,
                 unoptimized: true,
+                afterHero: true,
                 alt: "ქალი კენკრის სასმელს სვამს, წინ კი THAMRA Nano Collagen-ის შეფუთვა დევს",
               },
               {
                 src: "/nano-collagen/hero-berries.webp",
-                afterHero: true,
-                alt: "THAMRA Nano Collagen Hair Active DA-1-ის შეფუთვა ყურძენთან და კენკრასთან ერთად",
-              },
-              {
-                src: "/nano-collagen/hero-da1-drink-powder.webp",
-                alt: "THAMRA Nano Collagen Hair Active Da-1-ის შეფუთვა, კენკრის სასმელი და საზომი კოვზი",
-                unoptimized: true,
                 deferred: true,
+                alt: "THAMRA Nano Collagen Hair Active DA-1-ის შეფუთვა ყურძენთან და კენკრასთან ერთად",
               },
             ]}
           />
