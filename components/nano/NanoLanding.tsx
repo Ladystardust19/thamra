@@ -157,17 +157,15 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
   const dailyPrice = (price: number, bundleId: string) => (price / (bundleId === BUNDLES[1].id ? 90 : 30)).toFixed(2);
   return (
     <section id="nano-bundles" data-nano-section="bundles" aria-labelledby="nano-order-title" className="scroll-mt-20 bg-oxblood-dark bg-gradient-to-br from-oxblood to-oxblood-dark px-3 py-10 sm:px-6 sm:py-16 lg:py-20">
-      <div className="mx-auto grid max-w-5xl grid-cols-1 items-center justify-items-center gap-6 lg:grid-cols-[2fr_3fr] lg:gap-12">
-        <div className="grid w-full max-w-xl grid-cols-[minmax(0,1fr)_minmax(104px,34%)] items-center gap-4 px-2 sm:gap-7 lg:max-w-sm lg:grid-cols-1 lg:justify-items-center lg:gap-6">
-          <h2 id="nano-order-title" className="text-center font-display leading-tight text-cream-soft">
-            <span className="block text-balance text-[clamp(1.35rem,5.5vw,2.5rem)]">Nano-Collagen Hair Active Da-1</span>
-            <span className="mt-3 flex items-center justify-center gap-2 text-[1.65rem] font-bold before:h-px before:w-5 before:bg-cream/50 after:h-px after:w-5 after:bg-cream/50 lg:mt-6 lg:gap-4 lg:text-[2.25rem] lg:before:w-10 lg:after:w-10">შეკვეთა</span>
-          </h2>
-          <div className="w-full max-w-[168px] justify-self-end lg:max-w-[244px] lg:justify-self-center">
-            <OrderProductVideo />
-          </div>
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center justify-items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-5">
+        <h2 id="nano-order-title" className="w-full max-w-xl text-center font-display leading-tight text-cream-soft lg:col-start-2 lg:row-start-1 lg:self-end">
+          <span className="block text-balance text-[clamp(1.65rem,6.2vw,2.65rem)]">Nano-Collagen Hair Active Da-1</span>
+          <span className="mt-3 flex items-center justify-center gap-3 text-[1.8rem] font-bold before:h-px before:w-8 before:bg-cream/50 after:h-px after:w-8 after:bg-cream/50 lg:mt-5 lg:gap-4 lg:text-[2.25rem] lg:before:w-10 lg:after:w-10">შეკვეთა</span>
+        </h2>
+        <div className="w-full max-w-[440px] px-1 lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:max-w-[490px] lg:px-0">
+          <OrderProductVideo />
         </div>
-        <div className="w-full min-w-0 max-w-xl rounded-[1.75rem] bg-cream p-3 shadow-xl sm:p-8">
+        <div className="w-full min-w-0 max-w-xl rounded-[1.75rem] bg-cream p-3 shadow-xl sm:p-8 lg:col-start-2 lg:row-start-2 lg:self-start">
           {/* Bundle selector */}
           <fieldset className="min-w-0 w-full">
             <legend className="sr-only">შეძენის ვარიანტი</legend>
