@@ -39,7 +39,7 @@ export const BUNDLES = [
     badge: "ყველაზე პოპულარული" as string | null,
     title: "3 თვე",
     servings: "90 პორცია",
-    note: "ერთი თვე უფასოდ",
+    note: null,
   },
 ];
 
