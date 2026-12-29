@@ -9,6 +9,7 @@ export default function OrderProductVideo() {
   const [playing, setPlaying] = useState(false);
   const [shouldPlay, setShouldPlay] = useState(false);
   const inView = useRef(false);
+  const hasScrolled = useRef(false);
   const manuallyPaused = useRef(false);
   const manuallyStarted = useRef(false);
 
@@ -18,7 +19,7 @@ export default function OrderProductVideo() {
     return lighter ? "/nano-collagen/thamra-360-mobile.mp4" : "/nano-collagen/thamra-360.mp4";
   };
 
-  const mayPlay = () => inView.current && !document.hidden && !manuallyPaused.current &&
+  const mayPlay = () => inView.current && (hasScrolled.current || manuallyStarted.current) && !document.hidden && !manuallyPaused.current &&
     (manuallyStarted.current || !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   const tryPlay = () => {
@@ -35,8 +36,7 @@ export default function OrderProductVideo() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    const playbackObserver = new IntersectionObserver(([entry]) => {
-      inView.current = entry.isIntersecting && entry.intersectionRatio >= 0.12;
+    const syncPlayback = () => {
       const allowed = mayPlay();
       setShouldPlay(allowed);
       if (allowed) {
@@ -44,18 +44,27 @@ export default function OrderProductVideo() {
         setSource(current => current || chooseSource());
         tryPlay();
       } else video.pause();
-    }, { threshold: [0, 0.12] });
-    playbackObserver.observe(video);
-    const onVisibility = () => {
-      const allowed = mayPlay();
-      setShouldPlay(allowed);
-      if (allowed) tryPlay();
-      else video.pause();
     };
-    document.addEventListener("visibilitychange", onVisibility);
+    const playbackObserver = new IntersectionObserver(([entry]) => {
+      inView.current = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+      syncPlayback();
+    }, { threshold: [0, 0.35] });
+    const onScroll = () => {
+      if (window.scrollY <= 0) return;
+      hasScrolled.current = true;
+      window.removeEventListener("scroll", onScroll);
+      syncPlayback();
+    };
+    // A tall viewport can reveal the poster before any scroll. Never load the
+    // video in that case. Deep links and restored positions also work.
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    playbackObserver.observe(video);
+    document.addEventListener("visibilitychange", syncPlayback);
     return () => {
       playbackObserver.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("visibilitychange", syncPlayback);
       video.pause();
     };
   }, []);
