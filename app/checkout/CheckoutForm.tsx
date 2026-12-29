@@ -26,8 +26,8 @@ const inputStyle: React.CSSProperties = {
   fontFamily: FB,
   fontSize: 15,
   color: "#3D3335",
-  background: "#FDFBF8",
-  border: "1px solid rgba(201,169,110,0.4)",
+  background: "#FBF2E4",
+  border: "1px solid rgba(126,88,62,0.48)",
   borderRadius: 6,
   padding: "12px 14px",
   outline: "none",
@@ -145,8 +145,8 @@ export default function CheckoutForm({
     setLoading(false);
   }
 
-  if (courierAccepted) return <main style={{background:"#F2EBE3",minHeight:"100vh",padding:"120px 24px",textAlign:"center"}}>
-    <div style={{maxWidth:520,margin:"0 auto",background:"#FDFBF8",borderRadius:10,padding:32}}>
+  if (courierAccepted) return <main style={{background:"#EEE0CE",minHeight:"100vh",padding:"120px 24px",textAlign:"center"}}>
+    <div style={{maxWidth:520,margin:"0 auto",background:"#FBF2E4",borderRadius:10,padding:32}}>
       <h1 style={{fontFamily:FD,color:"#8B2F3A",fontSize:30}}>შეკვეთა მიღებულია!</h1>
       <p style={{fontFamily:FB,margin:"16px 0"}}>დაგიკავშირდებით შეკვეთის დასადასტურებლად. თანხას — {product.price} ₾ — პროდუქტის მიღებისას კურიერს გადაუხდი.</p>
       <Link href="/product/nano-collagen" style={{color:"#8B2F3A",fontFamily:FB}}>მთავარ პროდუქტზე დაბრუნება</Link>
@@ -154,7 +154,7 @@ export default function CheckoutForm({
   </main>;
 
   return (
-    <main style={{ background: "#F2EBE3", minHeight: "100vh", padding: "112px 24px 96px" }}>
+    <main style={{ background: "#EEE0CE", minHeight: "100vh", padding: "112px 24px 96px" }}>
       <div style={{ maxWidth: 880, margin: "0 auto" }}>
         <Link
           href={backToNano ? "/product/nano-collagen" : "/programs"}
@@ -189,8 +189,8 @@ export default function CheckoutForm({
           {/* Order summary */}
           <aside
             style={{
-              background: "#FDFBF8",
-              border: "1px solid rgba(201,169,110,0.35)",
+              background: "#FBF2E4",
+              border: "1px solid rgba(126,88,62,0.24)",
               borderRadius: 10,
               padding: "26px 24px",
               alignSelf: "start",
@@ -215,7 +215,7 @@ export default function CheckoutForm({
                   {["nano-collagen-3m","nano-collagen"].map(id=>{
                     const option=products.find(p=>p.id===id);
                     if (!option) return null;
-                    return <label key={id} style={{display:"flex",gap:10,alignItems:"center",border:planId===id?"1.5px solid #8B2F3A":"1px solid rgba(201,169,110,0.45)",borderRadius:8,padding:12,marginBottom:8,cursor:"pointer",background:planId===id?"#F8F0EC":"#FDFBF8"}}>
+                    return <label key={id} style={{display:"flex",gap:10,alignItems:"center",border:planId===id?"1.5px solid #8B2F3A":"1px solid rgba(201,169,110,0.45)",borderRadius:8,padding:12,marginBottom:8,cursor:"pointer",background:planId===id?"#F5E4D6":"#FBF2E4"}}>
                       <input type="radio" name="nano-plan" checked={planId===id} disabled={loading} onChange={()=>{setPlanId(id);trackStep("checkout_plan_selected",id);setChangePlanOpen(false);}} style={{accentColor:"#8B2F3A"}}/>
                       <span style={{flex:1,fontSize:14}}>{id==="nano-collagen-3m"?"3 თვე · 90 პორცია":"1 თვე · 30 პორცია"}</span><strong style={{color:"#8B2F3A"}}>{option.price} ₾</strong>
                     </label>
@@ -309,7 +309,7 @@ export default function CheckoutForm({
           <form onSubmit={submit} noValidate={nanoChoices} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             {nanoChoices && <fieldset style={{border:0,padding:0,margin:0,minWidth:0}}>
               <legend style={{...labelStyle,marginBottom:10}}>გადახდის მეთოდი</legend>
-              {(["courier","online"] as const).map(method => <label key={method} style={{display:"flex",alignItems:"center",gap:10,padding:14,marginBottom:8,border:paymentMethod===method?"1.5px solid #8B2F3A":"1px solid rgba(201,169,110,0.45)",borderRadius:8,background:paymentMethod===method?"#FDFBF8":"#F2EBE3",fontFamily:FB,cursor:"pointer"}}>
+              {(["courier","online"] as const).map(method => <label key={method} style={{display:"flex",alignItems:"center",gap:10,padding:14,marginBottom:8,border:paymentMethod===method?"1.5px solid #8B2F3A":"1px solid rgba(201,169,110,0.45)",borderRadius:8,background:paymentMethod===method?"#FBF2E4":"#F3E6D6",fontFamily:FB,cursor:"pointer"}}>
                 <input type="radio" name="payment-method" checked={paymentMethod===method} disabled={loading} onChange={()=>{setPaymentMethod(method);trackStep(method==="courier"?"checkout_payment_courier":"checkout_payment_online");}} style={{accentColor:"#8B2F3A"}}/>
                 <strong style={{fontSize:15,color:"#3D3335"}}>{method==="courier"?"კურიერთან გადახდა":"ონლაინ გადახდა"}</strong>
               </label>)}
