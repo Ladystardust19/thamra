@@ -216,7 +216,6 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
                           </span>
                         )}
                       </span>
-                      <span className="mt-1 block font-body text-[13px] text-muted">მიიღება დღეში ერთხელ</span>
                       {canActivate && <span className="mt-1 block font-body text-[13px] font-medium text-oxblood underline underline-offset-2">გაიაქტიურე 25% ფასდაკლება · 30 წუთი</span>}
                       {(b.note || (b.id === BUNDLES[0].id && price === NANO_OFFER_PRICE)) && (
                         <span className="mt-1 block font-body text-[13px] font-light text-muted">
