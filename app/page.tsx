@@ -58,6 +58,9 @@ const rootCauses = [
   },
 ];
 
+// Retain the homepage tagline for a future editorial update.
+const SHOW_HOME_TAGLINE = false;
+
 const benefits = [
   {
     icon: "leaf",
@@ -448,16 +451,18 @@ export default function Home() {
       {/* ============================================================ */}
       <section className="bg-surface/40">
         <div className={`${CONTAINER} py-20 md:py-[140px]`}>
-          <Reveal>
-            <p className="mx-auto max-w-3xl text-center font-body text-[16px] sm:text-[20px] font-light leading-[1.8] text-read">
-              თამრა ზრუნავს ქალის ორგანიზმზე მიაღწიოს ბუნებრივ ჰორმონალურ ბალანსს, რომელიც თმის სიმკვრივეზე პირდაპირ აისახება.
-            </p>
-            <p className="mx-auto mt-6 max-w-3xl text-center font-display text-[22px] sm:text-[32px] font-normal italic leading-[1.4] text-oxblood">
-              უფრო ძლიერი, სიცოცხლით სავსე თმა — ყოველდღიურად.
-            </p>
-          </Reveal>
+          {SHOW_HOME_TAGLINE && (
+            <Reveal>
+              <p className="mx-auto max-w-3xl text-center font-body text-[16px] sm:text-[20px] font-light leading-[1.8] text-read">
+                თამრა ზრუნავს ქალის ორგანიზმზე მიაღწიოს ბუნებრივ ჰორმონალურ ბალანსს, რომელიც თმის სიმკვრივეზე პირდაპირ აისახება.
+              </p>
+              <p className="mx-auto mt-6 max-w-3xl text-center font-display text-[22px] sm:text-[32px] font-normal italic leading-[1.4] text-oxblood">
+                უფრო ძლიერი, სიცოცხლით სავსე თმა — ყოველდღიურად.
+              </p>
+            </Reveal>
+          )}
 
-          <div className="mt-24 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+          <div className={`${SHOW_HOME_TAGLINE ? "mt-24 " : ""}grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8`}>
             {benefits.map((b, i) => (
               <Reveal key={b.title} delay={i * 120}>
                 <div className="group h-full border-b border-gold/15 p-6 sm:p-8 transition-transform duration-1000 hover:-translate-y-1">
