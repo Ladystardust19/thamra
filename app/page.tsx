@@ -126,8 +126,8 @@ const advisors = [
     institution: "პირველი ქართული გამაჯანსაღებელი პლატფორმა 'Mindor'-ის დამფუძნებელი",
     quote:
       "მენოპაუზა მხოლოდ ესტროგენის დეფიციტს არ ნიშნავს. ის ასევე ხასიათდება სტრესის მატებით, ძილის გაუარესებით და ზოგადი მღელვარებით. Thamra-ს შექმნაზე მუშაობისას გავითვალითვალისწინეთ არა მხოლოდ ჰორმონული ცვლილებები, არამედ ქალის ნერვული სისტემა და სტრესი, რისი რეგულაციაც თმის სიჯანსაღის შეუცვლელი საფუძველია.",
-    photo: "/lasha-jakeli-2.webp",
-    portrait: { width: "272%", left: "-77%", top: "-94%" },
+    photo: "/nano-collagen/lasha-jakeli-portrait.webp",
+    portrait: { width: "100%", left: "0%", top: "0%" },
   },
   {
     name: "Maia Sidamonishvili",
@@ -383,14 +383,28 @@ export default function Home() {
             {advisors.map((a) => (
               <article key={a.name} className="border-t border-[#c9a96e] pt-6">
                 <div className="relative h-[210px] w-[160px] overflow-hidden rounded-lg">
-                  <Image
-                    src={a.photo}
-                    alt=""
-                    width={672}
-                    height={1008}
-                    className="absolute h-auto max-w-none"
-                    style={a.portrait}
-                  />
+                  {a.name === "Lasha Jakeli" ? (
+                    <Image
+                      src={a.photo}
+                      alt="Lasha Jakeli"
+                      fill
+                      sizes="240px"
+                      quality={90}
+                      loading="lazy"
+                      decoding="async"
+                      className="object-cover"
+                      style={{ objectPosition: "50% 17%", transform: "scale(1.45)", transformOrigin: "50% 35%" }}
+                    />
+                  ) : (
+                    <Image
+                      src={a.photo}
+                      alt=""
+                      width={672}
+                      height={1008}
+                      className="absolute h-auto max-w-none"
+                      style={a.portrait}
+                    />
+                  )}
                 </div>
                 <header className="mt-5 xl:min-h-[132px]">
                   <h3 className="font-display text-2xl leading-tight text-ink">{a.name}</h3>
