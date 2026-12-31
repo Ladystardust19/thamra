@@ -75,6 +75,11 @@ export default function CheckoutForm({
   // Hidden products (reached via a direct product-page link) show a fixed title
   // instead of the program dropdown — they aren't in the dropdown's option list.
   const courier = nanoChoices && paymentMethod === "courier";
+  // Preview-only payment design. Production retains the existing payment flow until the deposit backend is verified.
+  const depositPreview = nanoChoices && !analyticsEnabled;
+  const advancePayment = 10;
+  const remainingPayment = product.price - advancePayment;
+  const payableToday = courier ? advancePayment : product.price;
   const showFixedTitle = isService || !!product.hidden;
 
   const canSubmit =
@@ -102,6 +107,10 @@ export default function CheckoutForm({
     e.preventDefault();
     if (!canSubmit) {
       if (nanoChoices && !loading) { setAttempted(true); trackStep("checkout_validation_missing"); }
+      return;
+    }
+    if (depositPreview) {
+      setError("ეს წინასწარი ვერსიაა. რეალური გადახდა არ შესრულდება.");
       return;
     }
     trackStep("checkout_submit");
@@ -318,10 +327,14 @@ export default function CheckoutForm({
               <legend style={{...labelStyle,marginBottom:10}}>გადახდის მეთოდი</legend>
               {(["courier","online"] as const).map(method => <label key={method} style={{display:"flex",alignItems:"center",gap:10,padding:14,marginBottom:8,border:paymentMethod===method?"1.5px solid #8B2F3A":"1px solid rgba(201,169,110,0.45)",borderRadius:8,background:paymentMethod===method?"#FBF2E4":"#F3E6D6",fontFamily:FB,cursor:"pointer"}}>
                 <input type="radio" name="payment-method" checked={paymentMethod===method} disabled={loading} onChange={()=>{setPaymentMethod(method);trackStep(method==="courier"?"checkout_payment_courier":"checkout_payment_online");}} style={{accentColor:"#8B2F3A"}}/>
-                <strong style={{fontSize:15,color:"#3D3335"}}>{method==="courier"?"კურიერთან გადახდა":"ონლაინ გადახდა"}</strong>
+                <span style={{flex:1,minWidth:0}}>
+                  <strong style={{display:"block",fontSize:15,color:"#3D3335"}}>{method === "courier" ? "კურიერთან გადახდა" : depositPreview ? "სრულად გადახდა ბარათით" : "ონლაინ გადახდა"}</strong>
+                  {depositPreview && method === "courier" && <span style={{display:"block",fontSize:13,lineHeight:1.6,color:"#6B5F5A",marginTop:4}}>10 ₾ წინასწარ, {remainingPayment} ₾ მიღებისას.</span>}
+                </span>
+                {depositPreview && <strong style={{fontSize:15,whiteSpace:"nowrap",color:"#8B2F3A"}}>{method === "courier" ? `${advancePayment} ₾` : `${product.price} ₾`}</strong>}
               </label>)}
             </fieldset>}
-            {nanoChoices && paymentMethod === "online" && (
+            {nanoChoices && !depositPreview && paymentMethod === "online" && (
               <p role="status" style={{fontFamily:FB,fontSize:14,fontWeight:500,color:"#71303A",margin:"-8px 0 0",lineHeight:1.6}}>
                 გადახდა მუშავდება საქართველოს ბანკის დაცულ გვერდზე.
               </p>
@@ -367,6 +380,11 @@ export default function CheckoutForm({
               </>
             )}
 
+            {depositPreview && <div aria-live="polite" style={{marginTop:4,padding:"16px 18px",border:"1px solid rgba(139,47,58,0.18)",borderRadius:10,background:"#FBF2E4",fontFamily:FB,color:"#3D3335",display:"grid",gap:10}}>
+              <div style={{display:"flex",justifyContent:"space-between",gap:12,fontSize:14}}><span>შეკვეთის ღირებულება</span><span>{product.price} ₾</span></div>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:12,borderTop:"1px solid rgba(139,47,58,0.18)",paddingTop:10}}><strong>დღეს გადასახდელი</strong><strong style={{fontSize:22,color:"#8B2F3A",whiteSpace:"nowrap"}}>{payableToday} ₾</strong></div>
+              {courier && <div style={{display:"flex",justifyContent:"space-between",gap:12,fontSize:14}}><span>მიღებისას გადასახდელი</span><strong>{remainingPayment} ₾</strong></div>}
+            </div>}
             {attempted && missing.length > 0 && <p role="alert" style={{fontFamily:FB,fontSize:14,color:"#b00020",margin:0}}>გთხოვ შეავსო: {missing.join(", ")}.</p>}
             {error && (
               <p style={{ fontFamily: FB, fontSize: 14, color: "#b00020", margin: 0 }}>{error}</p>
@@ -390,11 +408,11 @@ export default function CheckoutForm({
                 transition: "opacity 0.15s",
               }}
             >
-              {loading ? "..." : courier ? "შეკვეთის გაფორმება" : `გადაიხადე ${product.price} ₾`}
+              {loading ? "..." : depositPreview ? (courier ? `დაადასტურე შეკვეთა — ${advancePayment} ₾` : `გადაიხადე ${product.price} ₾`) : courier ? "შეკვეთის გაფორმება" : `გადაიხადე ${product.price} ₾`}
             </button>
 
-            {!nanoChoices && (
-              <p style={{fontFamily: FB,fontSize: 12,fontWeight: 300,color: "#6B5F5A",margin: 0,lineHeight: 1.5}}>
+            {(!nanoChoices || depositPreview) && (
+              <p style={{fontFamily: FB,fontSize: 12,fontWeight: 400,color: "#6B5F5A",margin: 0,lineHeight: 1.5,textAlign: depositPreview ? "center" : undefined}}>
                 გადახდა მუშავდება საქართველოს ბანკის დაცულ გვერდზე.
               </p>
             )}
