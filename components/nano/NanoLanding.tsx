@@ -65,11 +65,11 @@ export default function NanoLanding({ prices: basePrices }: { prices: Prices }) 
             className="mx-auto block h-auto w-full max-w-[1646px]"
           />
         </section>
+        <Timeline />
         <Testimonials />
         <FormulaStory />
         <Ingredients />
         <IngredientOrigins />
-        <Timeline />
         <Compare />
         <Experts />
         <Ritual />
