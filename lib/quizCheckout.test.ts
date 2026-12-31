@@ -1,5 +1,5 @@
 import { POST as offer } from "../app/api/nano-offer/route";
-import { nanoCookie } from "./nanoOffer";
+import { createHmac } from "node:crypto";
 import { GET as purchase } from "../app/api/purchase-event/route";
 import {receipt, receiptCookie} from "./purchaseReceipt";
 import {it,expect,vi} from "vitest";
@@ -124,45 +124,35 @@ it.each([["nano-collagen", 97], ["nano-collagen-3m", 258]] as const)(
   }
 );
 
-it("only charges the monthly offer after 30 seconds and contact submission on the Nano page", async () => {
-  vi.useFakeTimers();
+it("retired Nano first-purchase offer cannot change the catalog price", async () => {
   vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "test-only");
+  vi.stubEnv("VERCEL_ENV", "production");
   try {
     const origin = "https://thamra.ge";
-    let cookie = "";
-    const request = (path: string, body = {}, page = "/product/nano-collagen") =>
-      new NextRequest(origin + path, {method:"POST", body:typeof body === "string" ? body : JSON.stringify(body),
-        headers:{cookie, origin, host:"thamra.ge", referer:origin + page}});
-    const buy = (expectedPrice: number, planId = "nano-collagen") => checkout(request("/api/checkout", {
-      planId, expectedPrice, quizRecommendationId:"f1d677ce-3117-4c1c-9c46-9d06e50ac150", customer:{name:"Test",phone:"555111111",city:"Test",address:"Test"}
-    }));
-    const start = "/api/nano-offer";
-    const claim = start + "?claim";
-    expect((await offer(request(start, {}, "/quiz"))).status).toBe(403);
-    expect((await offer(request(claim))).status).toBe(403);
+    const now = Date.now();
+    const legacyToken = now + "." + createHmac("sha256", "test-only").update("nano-month:active:" + now).digest("hex");
+    const buy = (expectedPrice: number, planId = "nano-collagen", paymentMethod = "online") =>
+      checkout(new NextRequest(origin + "/api/checkout", {
+        method: "POST",
+        headers: { host: "thamra.ge", cookie: "thamra-nano-offer=" + legacyToken },
+        body: JSON.stringify({ planId, expectedPrice, checkoutOffer: legacyToken, paymentMethod,
+          quizRecommendationId: "f1d677ce-3117-4c1c-9c46-9d06e50ac150",
+          customer: { name: "Test", phone: "555111111", city: "Test", address: "Test" }
+        })
+      }));
+    expect((await offer()).status).toBe(410);
+    const before = db.orders.length;
     expect((await buy(97)).status).toBe(409);
+    expect((await buy(97, "nano-collagen", "courier")).status).toBe(409);
+    expect(db.orders).toHaveLength(before);
     expect((await buy(129)).status).toBe(200);
-    expect(db.orders.at(-1)?.payment_detail).toMatchObject({quizRecommendationId:"f1d677ce-3117-4c1c-9c46-9d06e50ac150"});
-    expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({amount:129}));
-    const visit = (await (await offer(request(start))).json()).start;
-    const contact = { start: visit, name: "Test", phone: "555111111" };
-    vi.advanceTimersByTime(29999);
-    expect((await offer(request(claim, contact))).status).toBe(403);
-    vi.advanceTimersByTime(1);
-    expect((await buy(97)).status).toBe(409);
-    expect((await offer(request(claim, { ...contact, phone: "" }))).status).toBe(400);
-    cookie = nanoCookie + "=" + (await offer(request(claim, contact))).cookies.get(nanoCookie)!.value;
-    expect((await buy(97)).status).toBe(200);
-    expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({amount:97}));
-    expect((await buy(258,"nano-collagen-3m")).status).toBe(200);
-    expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({amount:258}));
-    const nextVisit = await (await offer(request(start))).json();
-    expect(nextVisit.active).toBe(true);
-    expect((await buy(129)).status).toBe(409);
-    vi.advanceTimersByTime(1800000);
-    expect((await buy(97)).status).toBe(409);
+    expect(db.orders.at(-1)).toMatchObject({ amount: 129, payment_detail: { quizRecommendationId: "f1d677ce-3117-4c1c-9c46-9d06e50ac150" } });
+    expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({ amount: 129 }));
+    expect((await buy(129, "nano-collagen", "courier")).status).toBe(200);
+    expect(db.orders.at(-1)).toMatchObject({ amount: 129, payment_detail: { paymentMethod: "courier" } });
+    expect((await buy(258, "nano-collagen-3m")).status).toBe(200);
+    expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({ amount: 258 }));
   } finally {
-    vi.useRealTimers();
     vi.unstubAllEnvs();
   }
 });

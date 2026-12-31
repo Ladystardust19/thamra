@@ -6,8 +6,7 @@ import { quizOffer, readQuiz, quizOrder, quizCookie, cookieOptions, sealQuiz, va
 import { receipt, receiptCookie } from "@/lib/purchaseReceipt";
 import { randomUUID } from "node:crypto";
 import { isIP } from "node:net";
-import { nanoCookie, priceForVisitor, offerAge } from "@/lib/nanoOffer";
-import { getProduct, NANO_OFFER_PRICE } from "@/lib/products";
+import { getProduct } from "@/lib/products";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { isValidTemplateSlot } from "@/lib/consultation";
 
@@ -60,7 +59,6 @@ export async function POST(req: NextRequest) {
     const payload = (await req.json().catch(() => ({}))) as {
       planId?: string;
       expectedPrice?: number;
-      checkoutOffer?: string;
       answers?: number[][];
       sessionId?: string;
       quizRecommendationId?: string;
@@ -83,8 +81,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({error:"existing quiz order"},{status:409});
     }
     const catalog = getProduct(clean(payload.planId));
-    const checkoutDiscount = catalog?.id === "nano-collagen" && typeof payload.checkoutOffer === "string" && offerAge(payload.checkoutOffer, "active") !== null;
-    const product = quiz ? quizOffer : catalog && (checkoutDiscount ? { ...catalog, price: NANO_OFFER_PRICE } : priceForVisitor(catalog, req.cookies.get(nanoCookie)?.value));
+    const product = quiz ? quizOffer : catalog;
     if (product?.id === "nano-collagen" && payload.expectedPrice !== product.price) {
       return NextResponse.json({ error: "price_changed" }, { status: 409 });
     }

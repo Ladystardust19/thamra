@@ -43,12 +43,10 @@ function NanoCourse({ id }: { id: string }) {
 export default function CheckoutForm({
   products,
   initialPlanId,
-  checkoutOffer,
   analyticsEnabled,
 }: {
   products: Product[];
   initialPlanId: string;
-  checkoutOffer?: string;
   analyticsEnabled: boolean;
 }) {
   const [planId, setPlanId] = useState(initialPlanId);
@@ -116,7 +114,6 @@ export default function CheckoutForm({
           planId,
           paymentMethod: courier ? "courier" : "online",
           expectedPrice: product.price,
-          ...(checkoutOffer ? { checkoutOffer } : {}),
           // Link this order to the originating quiz lead (empty when the buyer
           // didn't come through the quiz in this tab).
           sessionId: peekSessionId(),

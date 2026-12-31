@@ -1,10 +1,9 @@
 "use client";
 
 import { ArrowUp, Check, ChevronDown, Clock3, Factory, FlaskConical, Leaf, Maximize2, Minimize2, Sparkle, X } from "lucide-react";
-import MonthlyOffer from "./MonthlyOffer";
 import NanoVisitTracker from "./NanoVisitTracker";
 import OrderProductVideo from "./OrderProductVideo";
-import { getProduct, NANO_OFFER_PRICE } from "@/lib/products";
+import { getProduct } from "@/lib/products";
 import { useEffect, useId, useRef, useState } from "react";
 import morningHero from "@/public/nano-collagen/hero-morning-da1.webp";
 import ProductGallery from "@/components/ProductGallery";
@@ -40,9 +39,7 @@ import {
 
 type Prices = Record<string, number | null>;
 
-export default function NanoLanding({ prices: basePrices }: { prices: Prices }) {
-  const [active, setActive] = useState(false);
-  const prices = active ? { ...basePrices, [BUNDLES[0].id]: NANO_OFFER_PRICE } : basePrices;
+export default function NanoLanding({ prices }: { prices: Prices }) {
   // Default to the "most popular" 3-month bundle — standard high-intent default.
   const [selected, setSelected] = useState(BUNDLES[1].id);
 
@@ -50,7 +47,6 @@ export default function NanoLanding({ prices: basePrices }: { prices: Prices }) 
 
   return (
     <>
-      <MonthlyOffer onUnlock={setActive} />
       <NanoVisitTracker />
       <main data-nano-landing className="bg-cream">
         <Hero />
@@ -195,11 +191,9 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
                 const price = prices[b.id] ?? null;
                 const referencePrice = getProduct(b.id)?.regularPrice ?? null;
                 const savings = price !== null && referencePrice !== null ? referencePrice - price : 0;
-                const canActivate = b.id === BUNDLES[0].id && price !== NANO_OFFER_PRICE;
                 return (
                   <label
                     key={b.id}
-                    onClick={() => { if (canActivate) window.dispatchEvent(new Event("thamra-monthly-offer")); }}
                     className={`relative flex cursor-pointer items-center gap-2 rounded-2xl border p-3 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-offset-4 sm:gap-4 sm:p-4 ${
                       checked
                         ? "border-oxblood bg-paper ring-1 ring-oxblood"
@@ -236,10 +230,9 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
                           </span>
                         )}
                       </span>
-                      {canActivate && <span className="mt-1 block font-body text-[13px] font-medium text-oxblood underline underline-offset-2">გაიაქტიურე 25% ფასდაკლება · 30 წუთი</span>}
-                      {(b.note || (b.id === BUNDLES[0].id && price === NANO_OFFER_PRICE)) && (
+                      {b.note && (
                         <span className="mt-1 block font-body text-[13px] font-light text-muted">
-                          {b.note || "−25% პირველ შენაძენზე"}
+                          {b.note}
                         </span>
                       )}
                     </span>
@@ -267,16 +260,9 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
             )}
           </div>
 
-          {selected === BUNDLES[1].id ? (
-            <Link href={checkoutHref} prefetch={true} className={checkoutClass}>
-              შეკვეთა
-            </Link>
-          ) : (
-            // Reload the monthly price with the latest offer cookie.
-            <a href={checkoutHref} className={checkoutClass}>
-              შეკვეთა
-            </a>
-          )}
+          <Link href={checkoutHref} prefetch={true} className={checkoutClass}>
+            შეკვეთა
+          </Link>
           <p className="mx-auto my-4 flex max-w-md sm:mb-0 items-start gap-2.5 font-body text-[13px] leading-relaxed text-read">
             <Clock3 aria-hidden size={15} strokeWidth={1.4} className="mt-0.5 shrink-0 text-gold-ink" />
             <span>
