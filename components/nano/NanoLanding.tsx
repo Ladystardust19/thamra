@@ -55,6 +55,16 @@ export default function NanoLanding({ prices: basePrices }: { prices: Prices }) 
       <main data-nano-landing className="bg-cream">
         <Hero />
         <CourseSelector prices={prices} selected={selected} onSelect={setSelected} checkoutHref={checkoutHref} />
+        <section aria-label="Nano-Collagen Hair Active Da-1-ის უპირატესობები" className="bg-cream">
+          <Image
+            src="/nano-collagen/da1-benefits.webp"
+            alt="Nano-Collagen Hair Active Da-1-ის უპირატესობები და აქტიური ნუტრიენტები"
+            width={1646}
+            height={506}
+            unoptimized
+            className="mx-auto block h-auto w-full max-w-[1646px]"
+          />
+        </section>
         <Testimonials />
         <FormulaStory />
         <Ingredients />
