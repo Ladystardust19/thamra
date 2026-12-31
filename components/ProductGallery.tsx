@@ -58,7 +58,6 @@ export default function ProductGallery({ photos, sizes, square = false }: {
 
   const currentPhoto = photos[active];
   const zoomSize = currentPhoto?.zoomSize;
-  const zoomLabel = currentPhoto?.contain ? "შემადგენლობის გადიდება" : "ფოტოს გადიდება";
   return (
     <section aria-label="პროდუქტის ფოტოები" className="relative min-w-0">
       <div
@@ -132,10 +131,6 @@ export default function ProductGallery({ photos, sizes, square = false }: {
         <ChevronRight aria-hidden size={19} strokeWidth={1.6} />
       </button>
       {zoomSize && (
-        <>
-          <div className="text-center">
-            <button type="button" onClick={openZoom} className="inline-flex items-center gap-1.5 rounded text-sm text-oxblood underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-oxblood"><ZoomIn aria-hidden size={16} />{zoomLabel}</button>
-          </div>
           <dialog ref={zoomDialog} aria-label="პროდუქტის გადიდებული ფოტო" className="m-auto max-h-[94dvh] w-[96vw] max-w-4xl overflow-hidden rounded-xl bg-paper p-0 backdrop:bg-black/60">
             <div className="flex items-center justify-between gap-2 border-b border-hairline bg-paper p-3">
               <button type="button" aria-pressed={zoomed} onClick={() => setZoomed(value => !value)} className="inline-flex items-center gap-1.5 rounded-full border border-hairline px-4 py-2 text-sm text-oxblood">
@@ -148,7 +143,6 @@ export default function ProductGallery({ photos, sizes, square = false }: {
               <Image src={currentPhoto.src} alt={currentPhoto.alt} width={zoomSize.width} height={zoomSize.height} unoptimized style={zoomed ? { width: zoomSize.width, maxWidth: "none" } : undefined} className={`block h-auto w-full ${currentPhoto.contain ? "min-w-[600px]" : ""}`} />
             </div>
           </dialog>
-        </>
       )}
       <p className="sr-only" aria-live="polite" aria-atomic="true">ფოტო {active + 1} / {photos.length}</p>
     </section>
