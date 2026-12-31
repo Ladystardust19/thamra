@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, Check, ChevronDown, Clock3, Factory, FlaskConical, Leaf, Maximize2, Minimize2, Sparkle, X } from "lucide-react";
+import { ArrowUp, Check, ChevronDown, Clock3, Droplet, Factory, FlaskConical, Leaf, Maximize2, Minimize2, Network, Scale, Sparkle, X } from "lucide-react";
 import NanoVisitTracker from "./NanoVisitTracker";
 import OrderProductVideo from "./OrderProductVideo";
 import { getProduct } from "@/lib/products";
@@ -51,16 +51,7 @@ export default function NanoLanding({ prices }: { prices: Prices }) {
       <main data-nano-landing className="bg-cream">
         <Hero />
         <CourseSelector prices={prices} selected={selected} onSelect={setSelected} checkoutHref={checkoutHref} />
-        <section aria-label="Nano-Collagen Hair Active Da-1-ის უპირატესობები" className="bg-cream">
-          <Image
-            src="/nano-collagen/da1-benefits.webp"
-            alt="Nano-Collagen Hair Active Da-1-ის უპირატესობები და აქტიური ნუტრიენტები"
-            width={1646}
-            height={506}
-            unoptimized
-            className="mx-auto block h-auto w-full max-w-[1646px]"
-          />
-        </section>
+        <NutritionBenefits />
         <Timeline />
         <Testimonials />
         <FormulaStory />
@@ -78,6 +69,77 @@ export default function NanoLanding({ prices }: { prices: Prices }) {
         <FinalCta href="#nano-bundles" />
       </main>
     </>
+  );
+}
+
+/* Responsive version of the approved benefits banner. The mobile copy is
+ * real text rather than a scaled-down desktop image. */
+const NUTRITION_BENEFITS = [
+  {
+    icon: Network,
+    title: "ამზადებს თმას ზრდისთვის",
+    text: "იაპონური ნანო-კოლაგენის პეპტიდი ააქტიურებს ახალი თმის ზრდას.",
+  },
+  {
+    icon: Sparkle,
+    title: "მატებს სისქეს და სისავსეს",
+    text: "შეიცავს აქტიურ კერატინს და ბიოტინს, რომლებიც თმის სტრუქტურას შიგნიდან ამაგრებს და ქმნის მოცულობას.",
+  },
+  {
+    icon: Droplet,
+    title: "ანიჭებს ბზინვარებას და სირბილეს",
+    text: "ჰიალურონის მჟავა და ვიტამინი B5 ხდის თმას უფრო რბილს, ელასტიურს და ცოცხალს.",
+  },
+  {
+    icon: Scale,
+    title: "თმას იცავს სტრესისგან და აძლიერებს კოლაგენის შედეგს",
+    text: "L-თიანინი ამცირებს თმის სტრესულ ცვენას. თუთია, C და D3 ვიტამინები აძლიერებენ კოლაგენის ეფექტს ახალი თმის ზრდისთვის",
+  },
+];
+
+function NutritionBenefits() {
+  return (
+    <section aria-label="Nano-Collagen Hair Active Da-1-ის უპირატესობები" data-nano-section="nutrition-benefits" className="bg-cream">
+      <Image
+        src="/nano-collagen/da1-benefits.webp"
+        alt="Nano-Collagen Hair Active Da-1-ის უპირატესობები და აქტიური ნუტრიენტები"
+        width={1646}
+        height={506}
+        unoptimized
+        className="mx-auto hidden h-auto w-full max-w-[1646px] xl:block"
+      />
+      <div className="bg-gradient-to-br from-burgundy via-[#4c2b29] to-[#30221b] px-5 py-7 text-cream-soft sm:px-8 sm:py-10 xl:hidden">
+        <div className="mx-auto max-w-4xl">
+          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,34%)] items-center gap-4 sm:gap-8">
+            <div className="min-w-0">
+              <p className="font-body text-[14px] leading-snug sm:text-lg">Nano-Collagen Hair Active Da-1</p>
+              <h2 className="mt-3 text-balance font-display text-[clamp(1.4rem,5.8vw,2.5rem)] font-semibold leading-[1.25]">შენს თმას შიგნიდან კვებავს</h2>
+            </div>
+            <div className="relative aspect-[405/506] w-full max-w-[220px] justify-self-end overflow-hidden rounded-xl">
+              <Image
+                src="/nano-collagen/da1-benefits.webp"
+                alt="ქალი THAMRA-ს კენკრის სასმელს სვამს"
+                width={1646}
+                height={506}
+                unoptimized
+                className="absolute right-0 top-0 h-full w-auto max-w-none"
+              />
+            </div>
+          </div>
+          <ul className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4">
+            {NUTRITION_BENEFITS.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex items-start gap-3 rounded-2xl border border-cream-soft/20 bg-cream-soft/[0.06] p-4 sm:gap-4 sm:p-5">
+                <Icon aria-hidden className="mt-0.5 shrink-0 text-cream-soft" size={25} strokeWidth={1.5} />
+                <div className="min-w-0">
+                  <h3 className="font-body text-[17px] font-semibold leading-[1.45] sm:text-lg">{title}</h3>
+                  <p className="mt-2 font-body text-[16px] leading-[1.65] text-cream-soft/95">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
   );
 }
 
