@@ -10,8 +10,6 @@ export const nanoPrices = {
   month: format(month),
   course: format(course),
   regular: format(regular),
-  day: format(month / 30),
-  courseDay: format(course / 90),
   saving: format(regular - course),
   discount: Math.round((regular - course) / regular * 100),
 };

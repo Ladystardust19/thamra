@@ -69,7 +69,6 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <p className="mb-5 text-base leading-[1.85]">ახალი, სქელი თმის ამოსვლას 12 კვირა სჭირდება. 3-თვიანი კურსით თმას ბოლომდე აღადგენ, ძველ მოცულობას დაიბრუნებ და <strong className="font-semibold">ზოგავ {nanoPrices.saving} ₾-ს (-{nanoPrices.discount}%)</strong>.</p>
 <ul className="!my-7 space-y-5 ">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]"><strong className="mb-2 block font-medium text-lg leading-relaxed">სრული 12 კვირა</strong> თმის გასასქელებლად და სიგრძის გასაზრდელად.</li>
-<li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]"><strong className="mb-2 block font-medium text-lg leading-relaxed">სულ {nanoPrices.courseDay} ₾ დღეში.</strong></li>
 </ul>
 <p className="mb-5 text-base leading-[1.85]"><del className="mr-2 text-lg opacity-70">{nanoPrices.regular} ₾</del> <strong className="font-normal text-4xl">{nanoPrices.course} ₾</strong></p>
 <Link href="/checkout?plan=nano-collagen-3m" className="mt-auto flex min-h-14 items-center justify-center gap-3 rounded-lg border border-current px-4 py-3 text-base"><strong className="font-semibold">შეუკვეთე 3-თვიანი კურსი</strong></Link>
@@ -79,7 +78,7 @@ return <main className="bg-cream px-5 pb-20 pt-28 sm:pt-32">
 <ul className="!my-7 space-y-5 ">
 <li className="border-l-2 border-gold/50 pl-4 text-base leading-[1.85]"><strong className="mb-2 block font-medium text-lg leading-relaxed">30 დღე</strong> თმის ძირების გასაძლიერებლად.</li>
 </ul>
-<p className="mb-5 text-base leading-[1.85]"><strong className="font-normal text-4xl">{nanoPrices.month} ₾</strong> <em>(≈ {nanoPrices.day} ₾ დღეში)</em></p>
+<p className="mb-5 text-base leading-[1.85]"><strong className="font-normal text-4xl">{nanoPrices.month} ₾</strong></p>
 <Link href="/checkout?plan=nano-collagen" className="mt-auto flex min-h-14 items-center justify-center gap-3 rounded-lg border border-current px-4 py-3 text-base"><strong className="font-semibold">შეუკვეთე 1-თვიანი კურსი</strong></Link>
 </section></div>
 <h2 id="section-7" className="!mt-14 scroll-mt-28 border-t border-gold/25 pt-8 font-display text-2xl leading-[1.4] text-oxblood sm:text-3xl">გამოყენებული სამეცნიერო წყაროები:</h2>

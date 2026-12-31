@@ -17,7 +17,7 @@ export default function CourseChoice() {
       title: "სრული 3-თვიანი კურსი",
       quantity: "3 შეფუთვა · 90 პორცია",
       summary: "ახალი, სქელი თმის ამოსვლას 12 კვირა სჭირდება. 3-თვიანი კურსით თმას ბოლომდე აღადგენ, ძველ მოცულობას დაიბრუნებ და",
-      benefits: ["სრული 12 კვირა თმის გასასქელებლად.", "სულ " + formatPrice(coursePrice / 90) + " ₾ დღეში."],
+      benefits: ["სრული 12 კვირა თმის გასასქელებლად."],
       price: coursePrice,
       action: "შეუკვეთე 3-თვიანი კურსი",
     },
@@ -64,7 +64,6 @@ export default function CourseChoice() {
                 <div className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-2">
                   {featured && <del className="text-lg opacity-70">{formatPrice(regularPrice)} ₾</del>}
                   <p className="text-4xl tracking-tight">{formatPrice(plan.price)} <span style={{ fontFamily: "LariSerif" }}>₾</span></p>
-                  {!featured && <span className="text-sm">({formatPrice(monthlyPrice / 30)} ₾ დღეში)</span>}
                 </div>
                 <Link href={"/checkout?plan=" + plan.id} className={"flex min-h-14 items-center justify-center gap-3 rounded-lg px-4 py-4 text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 " + (featured ? "bg-cream-soft text-oxblood hover:bg-white" : "bg-oxblood text-cream-soft hover:bg-oxblood/90")}>
                   {plan.action}

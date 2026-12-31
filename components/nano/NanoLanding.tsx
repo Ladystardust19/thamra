@@ -232,7 +232,6 @@ function Hero() {
 function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: Prices; selected: string; onSelect: (id: string) => void; checkoutHref: string }) {
   const selectedPrice = prices[selected] ?? null;
   const checkoutClass = "mt-4 flex w-full items-center justify-center rounded-full bg-oxblood px-6 py-4 font-body text-[16px] tracking-wide text-cream-soft transition-colors hover:bg-oxblood-dark font-semibold";
-  const dailyPrice = (price: number, bundleId: string) => (price / (bundleId === BUNDLES[1].id ? 90 : 30)).toFixed(2);
   return (
     <section id="nano-bundles" data-nano-section="bundles" aria-labelledby="nano-order-title" className="scroll-mt-20 border-y border-oxblood/15 bg-cream px-3 py-10 sm:px-6 sm:py-16 lg:py-20">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center justify-items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-5">
@@ -304,7 +303,6 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
                           <del className="font-body text-[12px] leading-none text-muted">{referencePrice?.toLocaleString("ka-GE")} ₾</del>
                         )}
                         <span data-nano-price className="font-display text-[1.4rem] leading-none tabular-nums">{price.toLocaleString("ka-GE")} ₾</span>
-                        <span className="font-body text-[12px] font-medium leading-tight text-oxblood sm:text-[13px]">{dailyPrice(price, b.id)} ₾ დღეში</span>
                       </span>
                     )}
                   </label>
