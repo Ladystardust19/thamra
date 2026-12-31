@@ -7,11 +7,12 @@ import { useRef, useState, type KeyboardEvent, type TouchEvent, type UIEvent } f
 const ARROW_CLASS = "absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-hairline bg-paper/95 text-oxblood-dark shadow-sm transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oxblood disabled:opacity-50 motion-reduce:transition-none";
 
 export default function ProductGallery({ photos, sizes, square = false }: {
-  photos: readonly { src: string; alt: string; unoptimized?: boolean; deferred?: boolean; afterHero?: boolean; blurDataURL?: string }[];
+  photos: readonly { src: string; alt: string; unoptimized?: boolean; deferred?: boolean; afterHero?: boolean; blurDataURL?: string; contain?: boolean; backgroundColor?: string; zoomSize?: { width: number; height: number } }[];
   sizes: string;
   square?: boolean;
 }) {
   const track = useRef<HTMLDivElement>(null);
+  const zoomDialog = useRef<HTMLDialogElement>(null);
   const touchStart = useRef(0);
   const [active, setActive] = useState(0);
 
@@ -49,6 +50,7 @@ export default function ProductGallery({ photos, sizes, square = false }: {
     showPhoto(next);
   }
 
+  const zoomSize = photos[active]?.zoomSize;
   return (
     <section aria-label="პროდუქტის ფოტოები" className="relative min-w-0">
       <div
@@ -66,6 +68,7 @@ export default function ProductGallery({ photos, sizes, square = false }: {
           <div
             key={photo.src}
             aria-hidden={index !== active}
+            style={photo.backgroundColor ? { backgroundColor: photo.backgroundColor } : undefined}
             className={`relative w-full shrink-0 snap-start snap-always bg-surface ${square ? "aspect-square" : "aspect-[1122/1402]"}`}
           >
             {(index === 0 || browsing || (!photo.deferred && (!photo.afterHero || heroReady))) && (
@@ -84,7 +87,7 @@ export default function ProductGallery({ photos, sizes, square = false }: {
                 quality={index === 0 ? undefined : 94}
                 sizes={sizes}
                 draggable={false}
-                className={square ? "object-cover" : "object-contain"}
+                className={square && !photo.contain ? "object-cover" : "object-contain"}
               />
             )}
           </div>
@@ -111,6 +114,19 @@ export default function ProductGallery({ photos, sizes, square = false }: {
       <button type="button" aria-label="შემდეგი ფოტო" disabled={active === photos.length - 1} onClick={() => showPhoto(active + 1)} className={`${ARROW_CLASS} right-3 sm:right-4`}>
         <ChevronRight aria-hidden size={19} strokeWidth={1.6} />
       </button>
+      {zoomSize && (
+        <>
+          <div className="text-center">
+            <button type="button" onClick={() => zoomDialog.current?.showModal()} className="rounded text-sm text-oxblood underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-oxblood">შემადგენლობის გადიდება</button>
+          </div>
+          <dialog ref={zoomDialog} aria-label="პროდუქტის შემადგენლობა" className="m-auto max-h-[94vh] w-[94vw] max-w-3xl overflow-auto rounded-xl bg-paper p-0 backdrop:bg-black/60">
+            <div className="sticky top-0 z-10 flex justify-end bg-paper p-3">
+              <button type="button" onClick={() => zoomDialog.current?.close()} className="rounded-full border border-hairline px-4 py-2 text-sm text-oxblood">დახურვა</button>
+            </div>
+            <Image src={photos[active].src} alt={photos[active].alt} width={zoomSize.width} height={zoomSize.height} unoptimized className="block h-auto w-full min-w-[600px]" />
+          </dialog>
+        </>
+      )}
       <p className="sr-only" aria-live="polite" aria-atomic="true">ფოტო {active + 1} / {photos.length}</p>
     </section>
   );

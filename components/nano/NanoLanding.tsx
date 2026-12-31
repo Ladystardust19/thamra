@@ -109,9 +109,13 @@ function Hero() {
                 alt: "ქალი კენკრის სასმელს სვამს, წინ კი THAMRA Nano Collagen-ის შეფუთვა დევს",
               },
               {
-                src: "/nano-collagen/hero-berries.webp",
-                deferred: true,
-                alt: "THAMRA Nano Collagen Hair Active DA-1-ის შეფუთვა ყურძენთან და კენკრასთან ერთად",
+                src: "/nano-collagen/da1-supplement-facts.webp",
+                afterHero: true,
+                unoptimized: true,
+                contain: true,
+                backgroundColor: "#681a22",
+                zoomSize: { width: 1238, height: 2000 },
+                alt: "THAMRA Nano Collagen Hair Active DA-1-ის სრული შემადგენლობა და ნუტრიენტების დოზები",
               },
             ]}
           />
