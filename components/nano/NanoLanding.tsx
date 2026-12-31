@@ -113,6 +113,10 @@ function Hero() {
             {HERO.title}
           </h1>
 
+          <p className="mt-5 max-w-lg font-body text-[15px] leading-[1.8] text-read">
+            Nano-Collagen Hair Active Da-1 შექმნილია თმის შინაგანი კვების შესავსებად, ესენციური ბიოაქტიური ნუტრიენტებით ანიჭებს თმას სისქეს, მოცულობას და ცოცხალ ბზინვარებას.
+          </p>
+
           {/* 3 key benefits */}
           <div className="mt-7 max-w-lg border-t border-oxblood/20">
             {[
