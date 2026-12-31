@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
     }
     const catalog = getProduct(clean(payload.planId));
     const product = quiz ? quizOffer : catalog;
-    if (product?.id === "nano-collagen" && payload.expectedPrice !== product.price) {
+    if ((product?.id === "nano-collagen" || product?.id === "nano-collagen-3m") && payload.expectedPrice !== product.price) {
       return NextResponse.json({ error: "price_changed" }, { status: 409 });
     }
     if (!product) {

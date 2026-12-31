@@ -144,14 +144,19 @@ it("retired Nano first-purchase offer cannot change the catalog price", async ()
     const before = db.orders.length;
     expect((await buy(97)).status).toBe(409);
     expect((await buy(97, "nano-collagen", "courier")).status).toBe(409);
+    expect((await buy(129)).status).toBe(409);
+    expect((await buy(258, "nano-collagen-3m")).status).toBe(409);
+    expect((await buy(258, "nano-collagen-3m", "courier")).status).toBe(409);
     expect(db.orders).toHaveLength(before);
-    expect((await buy(129)).status).toBe(200);
-    expect(db.orders.at(-1)).toMatchObject({ amount: 129, payment_detail: { quizRecommendationId: "f1d677ce-3117-4c1c-9c46-9d06e50ac150" } });
-    expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({ amount: 129 }));
-    expect((await buy(129, "nano-collagen", "courier")).status).toBe(200);
-    expect(db.orders.at(-1)).toMatchObject({ amount: 129, payment_detail: { paymentMethod: "courier" } });
-    expect((await buy(258, "nano-collagen-3m")).status).toBe(200);
-    expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({ amount: 258 }));
+    expect((await buy(248)).status).toBe(200);
+    expect(db.orders.at(-1)).toMatchObject({ amount: 248, payment_detail: { quizRecommendationId: "f1d677ce-3117-4c1c-9c46-9d06e50ac150" } });
+    expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({ amount: 248 }));
+    expect((await buy(248, "nano-collagen", "courier")).status).toBe(200);
+    expect(db.orders.at(-1)).toMatchObject({ amount: 248, payment_detail: { paymentMethod: "courier" } });
+    expect((await buy(496, "nano-collagen-3m")).status).toBe(200);
+    expect(createBogOrder).toHaveBeenLastCalledWith(expect.objectContaining({ amount: 496 }));
+    expect((await buy(496, "nano-collagen-3m", "courier")).status).toBe(200);
+    expect(db.orders.at(-1)).toMatchObject({ amount: 496, payment_detail: { paymentMethod: "courier" } });
   } finally {
     vi.unstubAllEnvs();
   }

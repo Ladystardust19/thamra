@@ -24,7 +24,7 @@ export interface Product {
   productPage?: string;
 }
 
-export const NANO_REGULAR_PRICE = 129;
+export const NANO_REGULAR_PRICE = 248;
 
 export const PRODUCTS: Product[] = [
   {
