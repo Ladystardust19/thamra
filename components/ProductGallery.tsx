@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from "lucide-react";
 import Image from "next/image";
 import { useRef, useState, type KeyboardEvent, type TouchEvent, type UIEvent } from "react";
 
@@ -15,6 +15,12 @@ export default function ProductGallery({ photos, sizes, square = false }: {
   const zoomDialog = useRef<HTMLDialogElement>(null);
   const touchStart = useRef(0);
   const [active, setActive] = useState(0);
+  const [zoomed, setZoomed] = useState(false);
+
+  function openZoom() {
+    setZoomed(false);
+    zoomDialog.current?.showModal();
+  }
 
   const [heroReady, setHeroReady] = useState(false);
   const [browsing, setBrowsing] = useState(false);
@@ -50,7 +56,9 @@ export default function ProductGallery({ photos, sizes, square = false }: {
     showPhoto(next);
   }
 
-  const zoomSize = photos[active]?.zoomSize;
+  const currentPhoto = photos[active];
+  const zoomSize = currentPhoto?.zoomSize;
+  const zoomLabel = currentPhoto?.contain ? "შემადგენლობის გადიდება" : "ფოტოს გადიდება";
   return (
     <section aria-label="პროდუქტის ფოტოები" className="relative min-w-0">
       <div
@@ -90,6 +98,15 @@ export default function ProductGallery({ photos, sizes, square = false }: {
                 className={square && !photo.contain ? "object-cover" : "object-contain"}
               />
             )}
+            {photo.zoomSize && (
+              <button
+                type="button"
+                tabIndex={index === active ? 0 : -1}
+                aria-label={photo.contain ? "შემადგენლობის გადიდება" : `ფოტო ${index + 1} — გადიდება`}
+                onClick={openZoom}
+                className="absolute inset-0 cursor-zoom-in rounded-[inherit] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-oxblood"
+              />
+            )}
           </div>
         ))}
       </div>
@@ -117,13 +134,19 @@ export default function ProductGallery({ photos, sizes, square = false }: {
       {zoomSize && (
         <>
           <div className="text-center">
-            <button type="button" onClick={() => zoomDialog.current?.showModal()} className="rounded text-sm text-oxblood underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-oxblood">შემადგენლობის გადიდება</button>
+            <button type="button" onClick={openZoom} className="inline-flex items-center gap-1.5 rounded text-sm text-oxblood underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-oxblood"><ZoomIn aria-hidden size={16} />{zoomLabel}</button>
           </div>
-          <dialog ref={zoomDialog} aria-label="პროდუქტის შემადგენლობა" className="m-auto max-h-[94vh] w-[94vw] max-w-3xl overflow-auto rounded-xl bg-paper p-0 backdrop:bg-black/60">
-            <div className="sticky top-0 z-10 flex justify-end bg-paper p-3">
+          <dialog ref={zoomDialog} aria-label="პროდუქტის გადიდებული ფოტო" className="m-auto max-h-[94dvh] w-[96vw] max-w-4xl overflow-hidden rounded-xl bg-paper p-0 backdrop:bg-black/60">
+            <div className="flex items-center justify-between gap-2 border-b border-hairline bg-paper p-3">
+              <button type="button" aria-pressed={zoomed} onClick={() => setZoomed(value => !value)} className="inline-flex items-center gap-1.5 rounded-full border border-hairline px-4 py-2 text-sm text-oxblood">
+                {zoomed ? <ZoomOut aria-hidden size={18} /> : <ZoomIn aria-hidden size={18} />}
+                {zoomed ? "შემცირება" : "გადიდება"}
+              </button>
               <button type="button" onClick={() => zoomDialog.current?.close()} className="rounded-full border border-hairline px-4 py-2 text-sm text-oxblood">დახურვა</button>
             </div>
-            <Image src={photos[active].src} alt={photos[active].alt} width={zoomSize.width} height={zoomSize.height} unoptimized className="block h-auto w-full min-w-[600px]" />
+            <div className="max-h-[calc(94dvh-64px)] overflow-auto overscroll-contain">
+              <Image src={currentPhoto.src} alt={currentPhoto.alt} width={zoomSize.width} height={zoomSize.height} unoptimized style={zoomed ? { width: zoomSize.width, maxWidth: "none" } : undefined} className={`block h-auto w-full ${currentPhoto.contain ? "min-w-[600px]" : ""}`} />
+            </div>
           </dialog>
         </>
       )}

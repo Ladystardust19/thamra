@@ -98,11 +98,13 @@ function Hero() {
             photos={[
               {
                 src: "/nano-collagen/hero-da1-drink-powder.webp",
+                zoomSize: { width: 1254, height: 1254 },
                 alt: "THAMRA Nano Collagen Hair Active Da-1-ის შეფუთვა, კენკრის სასმელი და საზომი კოვზი",
                 unoptimized: true,
               },
               {
                 src: morningHero.src,
+                zoomSize: { width: morningHero.width, height: morningHero.height },
                 blurDataURL: morningHero.blurDataURL,
                 unoptimized: true,
                 afterHero: true,
