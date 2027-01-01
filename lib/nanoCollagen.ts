@@ -167,7 +167,7 @@ export const EXPERTS = {
   items: [
     {
       name: "Andries van Riezen",
-      role: "THAMRA-ს მთავარი ფორმულატორი · Biochemist · Nutraceutical Formulation Expert · Acenzia Bio-Science R&D (Ontario, Canada)",
+      role: "THAMRA-ს მთავარი ფორმულატორი · ბიოქიმიკოსი · ნუტრაცეუტიკული ფორმულაციების ექსპერტი · Acenzia Bio-Science R&D (Ontario, Canada)",
       quote: {
         beforeProduct: "საკვები დანამატის ფორმულის შექმნისას იშვიათად ხდება, რომ ნედლეულსა და დროზე შეზღუდვა არ არსებობდეს.",
         afterProduct: "-ზე მუშაობისას ზუსტად ეს თავისუფლება მქონდა. 9 კომპონენტი უმაღლესი სიზუსტით დავაბალანსე და ნანო-კოლაგენის სწრაფი შეწოვა ისე სრულვყავი, რომ ორგანიზმმა თითოეული მილიგრამი რეალურად აითვისოს.\n\nროცა ფორმულა უკომპრომისოა, შედეგი დროის საკითხია: მკვრივი, ძლიერი და ჯანსაღი თმა.",
@@ -177,7 +177,7 @@ export const EXPERTS = {
     },
     {
       name: "Tomoyuki Amano",
-      role: "თამრას ტექნოლოგი\nBiomedical Researcher · Georgia Institute of Technology, USA",
+      role: "THAMRA-ს ტექნოლოგი · ბიომედიცინის ინჟინერი · Georgia Institute of Technology, USA",
       quote: {
         beforeProduct: "თმა ჩვენი შინაგანი ბალანსის ანარეკლია. როცა ის ითხოვს გაჯანსაღებას, ზედაპირული გამოსავალი არ არსებობს.",
         productName: "THAMRA",
@@ -188,7 +188,7 @@ export const EXPERTS = {
     },
     {
       name: "Lasha Jakeli",
-      role: "MD · Neurologist · Stress Physiology Expert · პლატფორმა „Mindor“-ის დამფუძნებელი",
+      role: "ნევროლოგი · პლატფორმა „Mindor“-ის დამფუძნებელი",
       quote: {
         beforeProduct: "ნერვული სისტემა და მთლიანი სხეულის ჯანმრთელობა განუყოფელია. როცა ორგანიზმი მუდმივ სტრესშია, ის ენერგიას ზრდიდან გადარჩენისკენ მიმართავს, თმა კი ამას პირველი გრძნობს.",
         afterProduct:
@@ -201,7 +201,7 @@ export const EXPERTS = {
     },
     {
       name: "Maia Sidamonishvili",
-      role: "Gynecologist · THAMRA-ს მრჩეველი",
+      role: "გინეკოლოგი · THAMRA-ს მრჩეველი",
       quote: {
         beforeProduct: "როგორც გინეკოლოგი, წლებია ვხედავ, რომ ქალის სხეული ერთიანი, მგრძნობიარე სისტემაა. თმა კი მისი შინაგანი რიტმისა და სასიცოცხლო ძალის ყველაზე გულწრფელი ხმა.",
         afterProduct:
