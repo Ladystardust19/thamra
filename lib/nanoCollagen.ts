@@ -53,7 +53,7 @@ export const COMPARE = {
   ],
   rows: [
     { feature: "სწრაფი და ადვილი შეწოვა", includes: { thamra: true, other: false } },
-    { feature: "ყველაზე ეფექტური ნუტრიენტები თმის ჯანმრთელობისთვის", includes: { thamra: true, other: false } },
+    { feature: "ყველაზე ეფექტური ნუტრიენტები თმის ჯანმრთელობისთვის", includes: { thamra: true, other: "ზოგჯერ" } },
     { feature: "გამოქვეყნებული კვლევები კომპონენტებზე", includes: { thamra: true, other: "ზოგჯერ" } },
     { feature: "შემოწმებულია მძიმე მეტალებზე", includes: { thamra: true, other: "ზოგჯერ" } },
     { feature: "ამცირებს სტრესულ ცვენას", includes: { thamra: true, other: false } },
