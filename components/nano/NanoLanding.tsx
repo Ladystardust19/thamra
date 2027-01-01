@@ -99,40 +99,33 @@ const NUTRITION_BENEFITS = [
 
 function NutritionBenefits() {
   return (
-    <section aria-label="Nano-Collagen Hair Active Da-1-ის უპირატესობები" data-nano-section="nutrition-benefits" className="bg-cream">
-      <Image
-        src="/nano-collagen/da1-benefits.webp"
-        alt="Nano-Collagen Hair Active Da-1-ის უპირატესობები და აქტიური ნუტრიენტები"
-        width={1646}
-        height={506}
-        unoptimized
-        className="mx-auto hidden h-auto w-full max-w-[1646px] xl:block"
-      />
-      <div className="bg-gradient-to-br from-burgundy via-[#4c2b29] to-[#30221b] px-5 py-7 text-cream-soft sm:px-8 sm:py-10 xl:hidden">
-        <div className="mx-auto max-w-4xl">
-          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,34%)] items-center gap-4 sm:gap-8">
-            <div className="min-w-0">
+    <section aria-label="Nano-Collagen Hair Active Da-1-ის უპირატესობები" data-nano-section="nutrition-benefits" className="bg-cream lg:px-8 lg:py-10">
+      <div className="bg-gradient-to-br from-burgundy via-[#4c2b29] to-[#30221b] px-5 py-7 text-cream-soft sm:px-8 sm:py-10 lg:mx-auto lg:max-w-[1180px] lg:rounded-[28px] lg:p-9 xl:p-11">
+        <div className="mx-auto max-w-4xl lg:grid lg:max-w-none lg:grid-cols-[minmax(0,1fr)_minmax(0,32%)] lg:items-center lg:gap-x-8 xl:gap-x-10">
+          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,34%)] items-center gap-4 sm:gap-8 lg:contents">
+            <div className="min-w-0 lg:col-start-1 lg:row-start-1">
               <p className="font-body text-[14px] leading-snug sm:text-lg">Nano-Collagen Hair Active Da-1</p>
-              <h2 className="mt-3 text-balance font-display text-[clamp(1.4rem,5.8vw,2.5rem)] font-semibold leading-[1.25]">შენს თმას შიგნიდან კვებავს</h2>
+              <h2 className="mt-3 text-balance font-display text-[clamp(1.4rem,5.8vw,2.5rem)] font-semibold leading-[1.25] lg:max-w-[580px] lg:text-[clamp(2rem,3vw,2.65rem)]">შენს თმას შიგნიდან კვებავს</h2>
             </div>
-            <div className="relative aspect-[405/506] w-full max-w-[220px] justify-self-end overflow-hidden rounded-xl">
+            <div className="relative aspect-[405/506] w-full max-w-[220px] justify-self-end overflow-hidden rounded-xl lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:rounded-[20px]">
               <Image
                 src="/nano-collagen/da1-benefits.webp"
                 alt="ქალი THAMRA-ს კენკრის სასმელს სვამს"
                 width={1646}
                 height={506}
                 unoptimized
+                loading="lazy"
                 className="absolute right-0 top-0 h-full w-auto max-w-none"
               />
             </div>
           </div>
-          <ul className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4">
+          <ul className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4 lg:col-start-1 lg:row-start-2 lg:mt-7 lg:gap-3">
             {NUTRITION_BENEFITS.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex items-start gap-3 rounded-2xl border border-cream-soft/20 bg-cream-soft/[0.06] p-4 sm:gap-4 sm:p-5">
+              <li key={title} className="flex items-start gap-3 rounded-2xl border border-cream-soft/20 bg-cream-soft/[0.06] p-4 sm:gap-4 sm:p-5 lg:gap-3 lg:p-4">
                 <Icon aria-hidden className="mt-0.5 shrink-0 text-cream-soft" size={25} strokeWidth={1.5} />
                 <div className="min-w-0">
-                  <h3 className="font-body text-[17px] font-semibold leading-[1.45] sm:text-lg">{title}</h3>
-                  <p className="mt-2 font-body text-[16px] leading-[1.65] text-cream-soft/95">{text}</p>
+                  <h3 className="font-body text-[17px] font-semibold leading-[1.45] sm:text-lg lg:text-[17px]">{title}</h3>
+                  <p className="mt-2 font-body text-[16px] leading-[1.65] text-cream-soft/95 lg:text-[15px] lg:leading-[1.6]">{text}</p>
                 </div>
               </li>
             ))}
