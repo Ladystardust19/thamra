@@ -53,12 +53,12 @@ export default function NanoLanding({ prices }: { prices: Prices }) {
         <CourseSelector prices={prices} selected={selected} onSelect={setSelected} checkoutHref={checkoutHref} />
         <NutritionBenefits />
         <Timeline />
+        <Experts />
         <Testimonials />
         <FormulaStory />
         <Ingredients />
         <IngredientOrigins />
         <Compare />
-        <Experts />
         <Ritual />
         <Faq />
         <div data-nano-section="article" className="border-y border-gold/20 bg-cream px-5 py-7 text-center">
@@ -795,7 +795,7 @@ function Experts() {
                 </button>
                 <div className="mt-4 px-1 lg:min-h-[6rem]">
                   <h3 className="font-display text-[1.45rem] leading-tight text-oxblood">{expert.name}</h3>
-                  <p className="mt-1.5 font-body text-[13px] italic leading-snug text-muted">{expert.role}</p>
+                  <p className="mt-1.5 whitespace-pre-line font-body text-[13px] italic leading-snug text-muted">{expert.role}</p>
                 </div>
                 <ExpertQuote expert={expert} />
               </li>
