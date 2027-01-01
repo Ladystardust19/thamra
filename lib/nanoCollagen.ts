@@ -162,7 +162,7 @@ export const RITUAL = {
 
 // ------------------------------------------------ 6. Expert perspectives
 export const EXPERTS = {
-  title: "ექსპერტების სიტყვა",
+  title: "THAMRA-ს ექსპერტები",
   productName: "NANO COLLAGEN HAIR ACTIVE DA-1",
   items: [
     {
