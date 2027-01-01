@@ -355,9 +355,12 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
         title: 'რამდენად ხშირად იყენებ ცხელ ხელსაწყოებს ან იღებავ თმას?',
         reason: 'ფენი, უთო და ქიმიური საღებავი ღერის ზედაპირს ასუსტებს.',
         options: [
-          { value: 'იშვიათად', label: 'თითქმის არ ვიყენებ' },
-          { value: 'ზომიერად', label: 'კვირაში ერთხელ ან ორჯერ, ან პერიოდული ღებვა' },
-          { value: 'ხშირად', label: 'თითქმის ყოველდღე ან ხშირი გაღიავება' }
+          // Keep the first three stored answer indices stable for earlier reports.
+          { value: 'იშვიათად', label: 'იშვიათად' },
+          { value: 'ზომიერად', label: 'პერიოდულად' },
+          { value: 'ხშირად', label: 'ხშირად' },
+          { value: 'არასდროს', label: 'არასდროს' },
+          { value: 'თითქმის ყოველდღე', label: 'თითქმის ყოველდღე' }
         ]
       },
       {
@@ -609,7 +612,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
           title: 'მგრძნობიარე ან გაღიზიანებული',
           text: 'თავის კანის მომატებული მგრძნობელობა ნიშნავს, რომ შენს კანს დაცვა და აღდგენა აკლია. გაღიზიანებულ გარემოში თმის ძირები სათანადოდ ვერ იკვებება, რის გამოც თმა კარგავს სიმტკიცეს და დროზე ადრე ცვივა.'
         },
-        a.q11 === 'ხშირად' && {
+        ['ხშირად', 'თითქმის ყოველდღე'].includes(a.q11) && {
           title: 'ხშირი ღებვა და თერმული ხელსაწყოები',
           text: 'ხშირი გაღიავება და მაღალი ტემპერატურა პირდაპირ გიზიანებს თმის შიდა სტრუქტურას და აორთქლებს ტენიანობას. ამ დროს მხოლოდ გარეგანი მოვლა საკმარისი აღარ არის. თმას შიგნიდან სჭირდება აღმდგენი ელემენტები, სხვა შემთხვევაში ღერები გამოფიტვას და მტვრევას ვერ გადაურჩება.'
         },
@@ -622,7 +625,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
       if (a.q10 === 'მშრალი' || a.q10 === 'მგრძნობიარე') lifestyleScore += 32;
       if (a.q10 === 'ცხიმიანი') lifestyleScore += 22;
       if (a.q11 === 'ზომიერად') lifestyleScore += 18;
-      if (a.q11 === 'ხშირად') lifestyleScore += 38;
+      if (['ხშირად', 'თითქმის ყოველდღე'].includes(a.q11)) lifestyleScore += 38;
       lifestyleScore = Math.min(94, lifestyleScore);
 
       let agingScore = 26;
@@ -827,7 +830,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
       if (a.q10 === 'ცხიმიანი') {
         add('შენ აღნიშნე, რომ თავის კანი სწრაფად გიცხიმიანდება ან გექერცლება. როცა თავის კანის ბალანსი დარღვეულია, თმის ძირები იხშობა და სუნთქვა უჭირს. ამის გამო თმა სწრაფად კარგავს მოცულობას და ახალი ღერები სუსტი ამოდის.');
       }
-      if (a.q11 === 'ხშირად') {
+      if (['ხშირად', 'თითქმის ყოველდღე'].includes(a.q11)) {
         add('შენ აღნიშნე, რომ თმას ხშირად იღებავ ან ცხელი ხელსაწყოებით ისწორებ. მაღალი ტემპერატურა და საღებავი თმის გარე ფენას აზიანებს, ღერი შრება, შუაზე ტყდება და თმა სიგრძეში ვეღარ იზრდება.');
       }
       if (a.q8.includes('ცვენა')) {
@@ -1155,7 +1158,8 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
 
           <div class="space-y-3">
             ${(step.id === 'q6' ? [3,4,1,2].map(i => step.options[i]) :
-                step.id === 'q7' ? [0,3,4,2].map(i => step.options[i]) : step.options).map((opt,index) => {
+                step.id === 'q7' ? [0,3,4,2].map(i => step.options[i]) :
+                step.id === 'q11' ? [3,0,1,2,4].map(i => step.options[i]) : step.options).map((opt,index) => {
               const isSelected = isMulti
                 ? (selected || []).includes(opt.value)
                 : selected === opt.value;
