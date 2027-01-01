@@ -279,10 +279,12 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
         title: 'როგორ იცვლება შენი ენერგია დღის განმავლობაში?',
         reason: 'ენერგიის დეფიციტი პირველ რიგში თმის ზრდის ტემპზე აისახება.',
         options: [
+          // Keep index 0 for previously saved high-energy answers only.
           { value: 'მაღალი', label: 'სტაბილურად მაღალი ენერგია მაქვს' },
-          { value: 'შუადღის ვარდნა', label: 'შუადღისთვის ძალა მეცლება' },
-          { value: 'დაბალი', label: 'დილიდანვე დაღლილი ვიღვიძებ' },
-          { value: 'ნორმალური', label: 'ნორმალური ენერგია მაქვს' }
+          { value: 'შუადღის ვარდნა', label: 'მკვეთრად ეცემა შუადღისას' },
+          { value: 'დაბალი', label: 'დილით უენერგიოდ ვარ' },
+          { value: 'ნორმალური', label: 'ნორმალური' },
+          { value: 'მუდმივად დაბალი', label: 'მუდმივად დაბალი' }
         ]
       },
       {
@@ -578,7 +580,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
 
       let energyScore = 22;
       if (a.q6 === 'შუადღის ვარდნა') energyScore = 62;
-      if (a.q6 === 'დაბალი') energyScore = 88;
+      if (a.q6 === 'დაბალი' || a.q6 === 'მუდმივად დაბალი') energyScore = 88;
 
       let hormoneScore = 25;
       if (a.q3 === 'მშობიარობის შემდგომი პერიოდი') hormoneScore = 86;
@@ -809,7 +811,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
       if (['ღამით გამოღვიძება', 'გამოუძინებელი'].includes(a.q5)) {
         add('შენ აღნიშნე, რომ ბოლო პერიოდში ძილი გიწყდება ან არ გყოფნის. სწორედ ღრმა ძილის დროს იზრდება და ძლიერდება თმა. როცა ძილი ირღვევა, ახალი თმის ამოსვლა ნელდება და ღერები სუსტდება.');
       }
-      if (['დაბალი', 'შუადღის ვარდნა'].includes(a.q6)) {
+      if (['დაბალი', 'მუდმივად დაბალი', 'შუადღის ვარდნა'].includes(a.q6)) {
         add('შენ აღნიშნე, რომ დღის განმავლობაში ენერგია გეცლება. როცა სხეულს ძალა აკლია, ის მთელ მარაგს სხვა ორგანოებს ახმარს, თმას კი საკვები აღარ რჩება. ამის გამო თმა თხელდება და ცვენა ძლიერდება.');
       }
       if (a.q7 === 'არარეგულარული') {
@@ -843,7 +845,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
       const a = state.answers;
       const signals = [];
 
-      if (a.q6 === 'დაბალი' || a.q6 === 'შუადღის ვარდნა') {
+      if (['დაბალი', 'მუდმივად დაბალი', 'შუადღის ვარდნა'].includes(a.q6)) {
         signals.push({
           title: 'დაბალი ენერგია დღის განმავლობაში',
           paidIngredient: 'ვიტამინი D3 და B5 (პანთოტენის მჟავა)',
@@ -1148,7 +1150,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
           </details>` : `<p class="text-[13px] text-burgundy-soft leading-relaxed mb-6">${step.subtitle}</p>`}
 
           <div class="space-y-3">
-            ${(step.id === 'q6' ? [0,3,1,2].map(i => step.options[i]) : step.options).map((opt,index) => {
+            ${(step.id === 'q6' ? [3,4,1,2].map(i => step.options[i]) : step.options).map((opt,index) => {
               const isSelected = isMulti
                 ? (selected || []).includes(opt.value)
                 : selected === opt.value;
