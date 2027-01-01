@@ -293,9 +293,12 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
         title: 'ბოლო ექვს თვეში როგორ შეიცვალა შენი კვება?',
         reason: 'თმის ღერის 85%-ზე მეტი ცილისგან შედგება.',
         options: [
-          { value: 'დაბალანსებული', label: 'დაბალანსებული და რეგულარული' },
+          { value: 'დაბალანსებული', label: 'დაბალანსებულად ვიკვებები' },
+          // Preserve index 1 for reports saved with the old combined answer.
           { value: 'არარეგულარული', label: 'არარეგულარული, ცილას თითქმის არ ვიღებ' },
-          { value: 'დიეტა', label: 'დიეტაზე ვარ ან ბოლო 6 თვეში წონაში დავიკელი' }
+          { value: 'დიეტა', label: 'დიეტაზე ვარ ან საგრძნობლად დავიკელი წონაში' },
+          { value: 'არაჯანსაღად ვიკვებები', label: 'არაჯანსაღად ვიკვებები' },
+          { value: 'ნაკლებ ცილოვან საკვებს ვიღებ', label: 'ნაკლებ ცილოვან საკვებს ვიღებ' }
         ]
       },
       {
@@ -589,7 +592,8 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
       
 
       let nutritionScore = 24;
-      if (a.q7 === 'არარეგულარული') nutritionScore = 64;
+      const splitNutritionAnswer = ['არაჯანსაღად ვიკვებები', 'ნაკლებ ცილოვან საკვებს ვიღებ'].includes(a.q7);
+      if (a.q7 === 'არარეგულარული' || splitNutritionAnswer) nutritionScore = 64;
       if (a.q7 === 'დიეტა') nutritionScore = 86;
 
       const careDetails = [
@@ -672,7 +676,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
           name: 'კვება და ცილის მარაგი',
           score: nutritionScore,
           status: getStatus(nutritionScore),
-          desc: nutritionScore >= 70
+          desc: splitNutritionAnswer ? a.q7 : nutritionScore >= 70
             ? 'წონის კლება ან მკაცრი დიეტა შენს თმას ართმევს მთავარ საშენ მასალას (ცილასა და ვიტამინებს), რის გამოც თმა გითხელდება და გცვივა.'
             : nutritionScore >= 45
             ? 'არარეგულარული კვების გამო თმა ყოველდღიურად ვერ იღებს საკმარის საკვებს, ამიტომ ღერები გისუსტდება და გემტვრევა.'
@@ -1150,7 +1154,8 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
           </details>` : `<p class="text-[13px] text-burgundy-soft leading-relaxed mb-6">${step.subtitle}</p>`}
 
           <div class="space-y-3">
-            ${(step.id === 'q6' ? [3,4,1,2].map(i => step.options[i]) : step.options).map((opt,index) => {
+            ${(step.id === 'q6' ? [3,4,1,2].map(i => step.options[i]) :
+                step.id === 'q7' ? [0,3,4,2].map(i => step.options[i]) : step.options).map((opt,index) => {
               const isSelected = isMulti
                 ? (selected || []).includes(opt.value)
                 : selected === opt.value;
