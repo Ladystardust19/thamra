@@ -240,7 +240,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
         id: 'q3b',
         type: 'single',
         condition: (a) => a.q3 === 'მშობიარობის შემდგომი პერიოდი',
-        title: 'რამდენი ხანი გავიდა მშობიარობიდან?',
+        title: 'რა დრო გავიდა მშობიარობიდან?',
         reason: 'ეს გვეხმარება ზუსტად განვსაზღვროთ თმის აღდგენის ფაზა.',
         options: [
           { value: '3 თვემდე', label: '3 თვემდე' },
@@ -252,7 +252,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
       {
         id: 'q4',
         type: 'single',
-        title: 'როგორია შენი სტრესის დონე ბოლო 3-6 თვეში?',
+        title: 'რამდენად ხშირად გქონდა სტრესი ბოლო 3–6 თვეში?',
         reason: 'სტრესის გავლენა თმაზე ხშირად რამდენიმე თვის დაგვიანებით ჩანს.',
         options: [
           { value: 'დაბალი', label: 'დაბალი, მშვიდი რიტმი მაქვს' },
@@ -276,7 +276,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
       {
         id: 'q6',
         type: 'single',
-        title: 'როგორია შენი ენერგიის დონე დღის განმავლობაში?',
+        title: 'როგორ იცვლება შენი ენერგია დღის განმავლობაში?',
         reason: 'ენერგიის დეფიციტი პირველ რიგში თმის ზრდის ტემპზე აისახება.',
         options: [
           { value: 'მაღალი', label: 'სტაბილურად მაღალი ენერგია მაქვს' },
@@ -288,7 +288,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
       {
         id: 'q7',
         type: 'single',
-        title: 'როგორია შენი კვება და ცილის მიღება?',
+        title: 'ბოლო ექვს თვეში როგორ შეიცვალა შენი კვება?',
         reason: 'თმის ღერის 85%-ზე მეტი ცილისგან შედგება.',
         options: [
           { value: 'დაბალანსებული', label: 'დაბალანსებული და რეგულარული' },
@@ -322,7 +322,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
         id: 'q9',
         type: 'multi',
         maxSelect: 5,
-        title: 'სად ამჩნევ ყველაზე დიდ ცვლილებას?',
+        title: 'სად ამჩნევ ცვლილებას?',
         subtitle: 'შეგიძლია მონიშნო რამდენიმე ზონა.',
         options: [
           { value: 'გაყოფის ხაზზე', label: 'გაყოფის ხაზზე' },
@@ -335,7 +335,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
       {
         id: 'q10',
         type: 'single',
-        title: 'როგორია შენი თავის კანის მდგომარეობა?',
+        title: 'როგორია შენი თავის კანი?',
         reason: 'თავის კანი თმის ძირების ნიადაგია. რაც უფრო ჯანსაღია გარემო, მით უფრო ძლიერია თმა.',
         options: [
           { value: 'ნორმალური', label: 'ნორმალური და კომფორტული' },
@@ -347,7 +347,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
       {
         id: 'q11',
         type: 'single',
-        title: 'რამდენად ხშირად იყენებ თერმულ ხელსაწყოებს ან ღებვას?',
+        title: 'რამდენად ხშირად იყენებ ცხელ ხელსაწყოებს ან იღებავ თმას?',
         reason: 'ფენი, უთო და ქიმიური საღებავი ღერის ზედაპირს ასუსტებს.',
         options: [
           { value: 'იშვიათად', label: 'თითქმის არ ვიყენებ' },
@@ -369,7 +369,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
         id: 'methods',
         type: 'multi',
         maxSelect: 4,
-        title: 'რა საშუალებები ან მეთოდები გიცდია აქამდე თმის გასაძლიერებლად?',
+        title: 'თმის მოვლის რომელი საშუალებები ან პროცედურები გიცდია?',
         subtitle: '(შეგიძლია მონიშნო რამდენიმე ვარიანტი)',
         options: [
           { value: 'topical', label: 'ცვენის საწინააღმდეგო შამპუნები, ნიღბები და ამპულები' },
@@ -383,7 +383,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
         id: 'q12',
         condition: a => !a.methods?.includes('none'),
         type: 'single',
-        title: 'როგორი შედეგი მოგცა ამ მცდელობებმა?',
+        title: 'საერთო ჯამში, რა შედეგი გქონდა?',
         reason: 'ეს დაგვეხმარება ზუსტად გავიგოთ, რა აკლდა შენს წინა რუტინას.',
         options: [
           { value: 'no_result', label: 'თითქმის ვერანაირი ცვლილება ვერ შევამჩნიე' },
@@ -399,7 +399,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
     // =========================================================================
     function getActiveSteps() {
       // The storage order must remain stable for previously saved reports.
-      const order = ['q8','q9','q10','q11','interstitial2','q2','q3','q3b','q4','q5','q6','q7','interstitial1','methods','q12','q1'];
+      const order = ['q2','q3','q3b','q4','q5','q6','q7','interstitial1','q8','q9','q10','q11','interstitial2','methods','q12','q1'];
       return order.map(id => STEPS.find(step => step.id === id)).filter(step => !step.condition || step.condition(state.answers));
     }
 
