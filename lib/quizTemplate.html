@@ -391,13 +391,16 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
         id: 'q12',
         condition: a => !a.methods?.includes('none'),
         type: 'single',
-        title: 'საერთო ჯამში, რა შედეგი გქონდა?',
+        title: 'როგორი შედეგი გქონდა?',
         reason: 'ეს დაგვეხმარება ზუსტად გავიგოთ, რა აკლდა შენს წინა რუტინას.',
         options: [
-          { value: 'no_result', label: 'თითქმის ვერანაირი ცვლილება ვერ შევამჩნიე' },
-          { value: 'temporary', label: 'შედეგი იყო, მაგრამ მხოლოდ დროებითი (შეწყვეტისთანავე პრობლემა დაბრუნდა)' },
-          { value: 'using_now', label: 'ნაწილობრივ კმაყოფილი ვარ, თუმცა უფრო ძლიერი და შესამჩნევი ეფექტი მინდა' },
-          { value: 'never_tried', label: 'ჯერ არაფერი მიცდია, ამიტომ შედეგს ვერ შევაფასებ' }
+          { value: 'no_result', label: 'შედეგი საერთოდ არ მქონია' },
+          { value: 'temporary', label: 'შედეგი დროებითი იყო' },
+          { value: 'using_now', label: 'ნაწილობრივ კმაყოფილი ვარ' },
+          // Keep index 3 for saved reports and the automatic skip from methods.
+          { value: 'never_tried', label: 'ჯერ არაფერი მიცდია, ამიტომ შედეგს ვერ შევაფასებ' },
+          { value: 'satisfied', label: 'შედეგით კმაყოფილი ვარ' },
+          { value: 'too_early', label: 'ჯერ ადრეა შედეგის შეფასება' }
         ]
       }
     ];
@@ -1159,7 +1162,8 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
           <div class="space-y-3">
             ${(step.id === 'q6' ? [3,4,1,2].map(i => step.options[i]) :
                 step.id === 'q7' ? [0,3,4,2].map(i => step.options[i]) :
-                step.id === 'q11' ? [3,0,1,2,4].map(i => step.options[i]) : step.options).map((opt,index) => {
+                step.id === 'q11' ? [3,0,1,2,4].map(i => step.options[i]) :
+                step.id === 'q12' ? step.options.filter(opt => opt.value !== 'never_tried') : step.options).map((opt,index) => {
               const isSelected = isMulti
                 ? (selected || []).includes(opt.value)
                 : selected === opt.value;
