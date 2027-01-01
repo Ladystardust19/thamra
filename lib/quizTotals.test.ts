@@ -8,9 +8,16 @@ it("counts each category separately without keeping answer combinations",()=>{
   expect(validVotes(votes)).toBe(true);
   const first=addVotes(undefined,votes);
   expect(addVotes(first,{age:[2],concerns:[3],goals:[1]})).toEqual({
-    age:[0,1,1,0,0],concerns:[1,0,1,1],goals:[0,2,0,0,1,0]
+    age:[0,1,1,0,0],concerns:[1,0,1,1],goals:[0,2,0,0,1,0,0,0]
   });
   expect(first.age[2]).toBe(0);
+});
+it("keeps historical goal counts separate from new growth and maintenance",()=>{
+  const previous={...addVotes(undefined,votes),goals:[0,1,4,2,1,0]};
+  const updated={...votes,goals:[5,6,1,0,4,7]};
+  expect(validVotes(updated)).toBe(true);
+  expect(validVotes({...votes,goals:[0,1,2,3,4,5,6]})).toBe(false);
+  expect(addVotes(previous,updated).goals).toEqual([1,2,4,2,2,1,1,1]);
 });
 it("rejects identifiers, invalid and duplicate options",()=>{
   for(const v of [{email:"a@example.com"},{run:"abc"},{age:[]},{age:[5]},{concerns:[0,3]},{goals:[2,2]}])
