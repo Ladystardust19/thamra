@@ -190,7 +190,7 @@ export const EXPERTS = {
     },
     {
       name: "Maia Sidamonishvili",
-      role: "MD · Founder · Gynecologist · THAMRA-ს მთავარი მრჩეველი",
+      role: "Gynecologist · THAMRA-ს მრჩეველი",
       quote: {
         beforeProduct: "როგორც გინეკოლოგი, წლებია ვხედავ, რომ ქალის სხეული ერთიანი, მგრძნობიარე სისტემაა. თმა კი მისი შინაგანი რიტმისა და სასიცოცხლო ძალის ყველაზე გულწრფელი ხმა.",
         afterProduct:
