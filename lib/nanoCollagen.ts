@@ -176,6 +176,17 @@ export const EXPERTS = {
       imagePosition: "50% 22%",
     },
     {
+      name: "Tomoyuki Amano",
+      role: "თამრას ტექნოლოგი\nBiomedical Researcher · Georgia Institute of Technology, USA",
+      quote: {
+        beforeProduct: "თმა ჩვენი შინაგანი ბალანსის ანარეკლია. როცა ის ითხოვს გაჯანსაღებას, ზედაპირული გამოსავალი არ არსებობს.",
+        productName: "THAMRA",
+        afterProduct: "-ს Nano-Collagen Hair Activ Da1-ზე მუშაობისას ჩემი როლი იყო მეპოვნა ჰარმონია, თანამედროვე მეცნიერებასა და თმის განახლების ბუნებრივ რიტმს შორის.\n\nსწორედ ამიტომ მიყვარს ეს ფორმულა: ის არა მხოლოდ უფრთხილდება თმას, რომელიც უკვე არსებობს, არამედ საიმედო საფუძველს ქმნის, უფრო ძლიერი და სავსე თმისთვის.",
+      },
+      image: "/tomoyuki-amano.webp",
+      imagePosition: "50% 22%",
+    },
+    {
       name: "Lasha Jakeli",
       role: "MD · Neurologist · Stress Physiology Expert · პლატფორმა „Mindor“-ის დამფუძნებელი",
       quote: {
@@ -199,17 +210,7 @@ export const EXPERTS = {
       image: "/maia-sidamonishvili-jakeli.webp",
       imagePosition: "50% 17%",
     },
-    {
-      name: "Tomoyuki Amano",
-      role: "PhD Neuroscientist · Biomedical Researcher · Georgia Institute of Technology, USA",
-      quote: {
-        beforeProduct: "თმა ჩვენი შინაგანი ბალანსის ანარეკლია. როცა ის ითხოვს გაჯანსაღებას, ზედაპირული გამოსავალი არ არსებობს.",
-        productName: "THAMRA",
-        afterProduct: "-ს Nano-Collagen Hair Activ Da1-ზე მუშაობისას ჩემი როლი იყო მეპოვნა ჰარმონია, თანამედროვე მეცნიერებასა და თმის განახლების ბუნებრივ რიტმს შორის.\n\nსწორედ ამიტომ მიყვარს ეს ფორმულა: ის არა მხოლოდ უფრთხილდება თმას, რომელიც უკვე არსებობს, არამედ საიმედო საფუძველს ქმნის, უფრო ძლიერი და სავსე თმისთვის.",
-      },
-      image: "/tomoyuki-amano.webp",
-      imagePosition: "50% 22%",
-    },
+
   ],
 };
 
