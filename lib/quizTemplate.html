@@ -209,7 +209,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
           // Keep indexes 2 and 3 for decoding earlier reports.
           { value: 'გრძელი და ძლიერი', label: 'გრძელი და ძლიერი' },
           { value: 'ბზინვარე და ელასტიკური', label: 'ბზინვარე და ელასტიკური' },
-          { value: 'ახალგაზრდული თმის შენარჩუნება', label: 'თმის გაახალგაზრდავება' },
+          { value: 'ახალგაზრდული თმის შენარჩუნება', label: 'თმის ელასტიურობისა და ბზინვარების დაბრუნება' },
           { value: 'ცვენის შეჩერება', label: 'ცვენის შეჩერება' },
           { value: 'ახალი თმის ზრდა', label: 'ახალი თმის ზრდა' },
           { value: 'თმის არსებული მდგომარეობის შენარჩუნება', label: 'თმის არსებული მდგომარეობის შენარჩუნება' }
@@ -269,7 +269,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
         id: 'q5',
         type: 'single',
         title: 'როგორ გძინავს ბოლო პერიოდში?',
-        reason: 'თმის ძირის უჯრედების აღდგენა ღრმა ძილის ფაზაში ხდება.',
+        reason: 'ღრმა ძილის დროს ორგანიზმი ყველაზე აქტიურად აღადგენს თმის ძირს და ზრდისთვის საჭირო რესურსს.',
         options: [
           { value: 'კარგი', label: 'ღრმად და საკმარისად მძინავს' },
           { value: 'ჩაძინება მიჭირს', label: 'ზოგჯერ მიჭირს ჩაძინება' },
@@ -281,7 +281,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
         id: 'q6',
         type: 'single',
         title: 'როგორ იცვლება შენი ენერგია დღის განმავლობაში?',
-        reason: 'ენერგიის დეფიციტი პირველ რიგში თმის ზრდის ტემპზე აისახება.',
+        reason: 'როცა სხეულს ენერგია აკლია, თმის ძირები ზრდის ტემპს ანელებს.',
         options: [
           // Keep index 0 for previously saved high-energy answers only.
           { value: 'მაღალი', label: 'სტაბილურად მაღალი ენერგია მაქვს' },
@@ -294,8 +294,8 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
       {
         id: 'q7',
         type: 'single',
-        title: 'ბოლო ექვს თვეში როგორ შეიცვალა შენი კვება?',
-        reason: 'თმას ზრდისა და სისქისთვის მუდმივად სჭირდება ცილა, ამინომჟავები და მიკროელემენტები. ბოლო 6 თვის განმავლობაში კვების რაციონის ცვლილება ხდება ფარული დეფიციტების მიზეზი, რაც თმის ხარისხზე პირდაპირ გავლენას ახდენს.',
+        title: 'როგორი იყო შენი კვება ბოლო 6 თვეში?',
+        reason: 'თმის ღერი ძირითადად ცილისგან შენდება. როცა კვება არათანაბარია, თმის ძირს საშენი მასალა აკლდება.',
         options: [
           { value: 'დაბალანსებული', label: 'დაბალანსებულად ვიკვებები' },
           // Preserve index 1 for reports saved with the old combined answer.
@@ -309,7 +309,6 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
       {
         id: 'interstitial1',
         type: 'interstitial',
-        badge: 'იცოდი, რომ?',
         headline: 'ორგანიზმისთვის თმა პრიორიტეტული არ არის.',
         body: [
           'თმის ძირს ზრდისთვის ძალიან ბევრი ენერგია და ცილა სჭირდება. როცა დაღლილი ხარ, ცუდად გძინავს, სტრესში ხარ ან ჰორმონები იცვლება, სხეული მთელ რესურსს სასიცოცხლო ორგანოებს ახმარს, თმა კი აუცილებელი საშენი ნუტრიენტების გარეშე რჩება.'
@@ -371,7 +370,6 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
       {
         id: 'interstitial2',
         type: 'interstitial',
-        badge: 'იცოდი, რომ?',
         headline: 'თმის სისქე კანის ქვეშ იბადება',
         body: [
           'თმის ცოცხალი ძირი კანის ქვეშ კოლაგენის რბილ ბალიშზე ზის.',
@@ -418,24 +416,31 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
     const cycleStep = {
       id: 'cycle',
       type: 'single',
-      title: 'როგორია შენი ყოველთვიური ციკლი ბოლო პერიოდში?',
+      title: 'როგორია შენი ციკლი?',
       subtitle: '',
       options: [
-        { value: 'regular', label: 'რეგულარული' },
-        { value: 'heavy', label: 'რეგულარულია, მაგრამ უხვი და დამღლელი (ენერგიას მართმევს)' },
-        { value: 'occasionally_irregular', label: 'ხანდახან იგვიანებს ან ირევა (განსაკუთრებით სტრესის ფონზე)' },
-        { value: 'frequently_irregular', label: 'ხშირად არარეგულარულია' },
-        { value: 'skip', label: 'მირჩევნია გამოტოვება' }
+        { value: 'regular', label: 'რეგულარულია' },
+        { value: 'heavy', label: 'უხვი და დამღლელია' },
+        { value: 'irregular', label: 'იგვიანებს ან ირევა' },
+        { value: 'skip', label: 'გამოტოვება' }
       ]
     };
-    const showCycle = stage => stage === 'არცერთი ჩამოთვლილი';
-
+    const showCycle = a => !!a.q2 && a.q2 !== '55+' && a.q3 === 'არცერთი ჩამოთვლილი';
+    const maintenanceOnly = a => a.q8.length === 1 && a.q8[0] === 'პრევენცია';
+    // Presentation order is independent of the saved answer indexes.
+    const questionNumbers = {
+      q8:1, q9:2, q10:3, q11:4, q4:5, q5:6, q6:7, q7:8,
+      q2:9, q3:10, cycle:'11A', q3b:'11B', methods:12, q12:13, q1:14
+    };
     function getActiveSteps() {
-      // The storage order must remain stable for previously saved reports.
-      const order = ['q2','q3','q3b','q4','q5','q6','q7','interstitial1','q8','q9','q10','q11','interstitial2','methods','q12','q1'];
-      const active = order.map(id => STEPS.find(step => step.id === id)).filter(step => !step.condition || step.condition(state.answers));
-      if (showCycle(state.answers.q3)) active.splice(active.findIndex(s => s.id === 'q4'), 0, cycleStep);
-      return active;
+      const order = ['q8','q9','q10','q11','interstitial2','q4','q5','q6','q7','interstitial1',
+        'q2','q3','cycle','q3b','methods','q12','q1'];
+      return order.map(id => id === 'cycle' ? cycleStep : STEPS.find(step => step.id === id))
+        .filter(step => {
+          if (step.id === 'cycle') return showCycle(state.answers);
+          if (step.id === 'q9') return !maintenanceOnly(state.answers);
+          return !step.condition || step.condition(state.answers);
+        });
     }
 
     function startQuiz() {
@@ -490,7 +495,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
 
     function selectSingle(stepId, value) {
       state.answers[stepId] = value;
-      if (stepId === 'q3' && !showCycle(value)) state.answers.cycle = null;
+      if ((stepId === 'q2' || stepId === 'q3') && !showCycle(state.answers)) state.answers.cycle = null;
       if (stepId === 'q3' && value !== 'მშობიარობის შემდგომი პერიოდი') {
         state.answers.q3b = null;
       }
@@ -516,6 +521,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
         }
         state.answers[stepId] = [...current, value];
       }
+      if (stepId === 'q8' && maintenanceOnly(state.answers)) state.answers.q9 = [];
       if (stepId === 'methods') {
         state.answers.q12 = state.answers.methods.includes('none') ? 'never_tried' : null;
       }
@@ -622,6 +628,10 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
       else if (a.q3 === 'ორსულობა ან მისი დაგეგმვა') hormoneScore = 68;
       
 
+      if (showCycle(a)) {
+        if (a.cycle === 'heavy') energyScore += 1;
+        if (a.cycle === 'irregular') hormoneScore += 1;
+      }
       let nutritionScore = 24;
       const splitNutritionAnswer = ['არაჯანსაღად ვიკვებები', 'ნაკლებ ცილოვან საკვებს ვიღებ', 'ზოგჯერ ვახერხებ სწორად კვებას'].includes(a.q7);
       if (a.q7 === 'არარეგულარული' || splitNutritionAnswer) nutritionScore = 64;
@@ -707,11 +717,9 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
           name: 'კვება და ცილის მარაგი',
           score: nutritionScore,
           status: getStatus(nutritionScore),
-          desc: a.q7 === 'ზოგჯერ ვახერხებ სწორად კვებას' ? [
-            'თმის ღერი ძირითადად ცილისგან შენდება. როცა კვება ზოგჯერ სრულყოფილია, ზოგჯერ კი არა, ორგანიზმი მიღებულ ცილას პირველ რიგში სასიცოცხლოდ აუცილებელ ორგანოებს უგზავნის.',
-            'თმის ძირი ამ რიგში ყოველთვის ბოლოა. ამიტომ არათანაბარი კვების დროს ძირთან საშენი მასალა წყვეტილად მიდის.',
-            'ასეთ დროს თმის ზრდა არ ჩერდება, მაგრამ ახალი ღერი ხშირად უფრო წვრილი და სუსტი ამოდის. თმის შესამჩნევი სისქისთვის, ძირს ყოველდღიურად ესენციური ნუტრიენტებით მომარაგება სჭირდება.'
-          ].join('</p><p>') : splitNutritionAnswer ? a.q7 : nutritionScore >= 70
+          desc: a.q7 === 'ზოგჯერ ვახერხებ სწორად კვებას'
+            ? 'დატვირთულ დღეებში სწორად კვება ყოველთვის მარტივი არ არის. ორგანიზმი ამას ადვილად უმკლავდება, რადგან არსებულ ცილას ჯერ მთავარ ორგანოებს უნაწილებს. თმის ძირი კი ბოლო ადგილზე რჩება. როცა საშენი მასალა მასთან არათანაბრად მიდის, ახალი ღერი სასურველ სისქეს ვერ იღებს. ასეთ დროს მკაცრი დიეტა აუცილებელი არ არის. თმის ძირს მარტივად ასათვისებელი, ყოველდღიური მხარდაჭერა სჭირდება, რომ მარაგი აღარ დააკლდეს.'
+            : splitNutritionAnswer ? a.q7 : nutritionScore >= 70
             ? 'წონის კლება ან მკაცრი დიეტა შენს თმას ართმევს მთავარ საშენ მასალას (ცილასა და ვიტამინებს), რის გამოც თმა გითხელდება და გცვივა.'
             : nutritionScore >= 45
             ? 'არარეგულარული კვების გამო თმა ყოველდღიურად ვერ იღებს საკმარის საკვებს, ამიტომ ღერები გისუსტდება და გემტვრევა.'
@@ -1063,7 +1071,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
         backBtn.classList.remove('hidden');
         backBtn.classList.add('flex');
         spacer.classList.add('hidden');
-        stepLabel.textContent = `${state.stepIndex + 1} / ${steps.length}`;
+        stepLabel.textContent = step.type === 'interstitial' ? '' : `${questionNumbers[step.id]} / 14`;
         progressTrack.classList.remove('hidden');
         progressFill.style.width = `${pct}%`;
 
@@ -1153,22 +1161,20 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
 
     function renderQuizStep(step) {
       if (step.type === 'interstitial') {
+        const body = step.id === 'interstitial2' && maintenanceOnly(state.answers) ? [
+          step.body[0],
+          'დროთა განმავლობაში ეს ბალიში ბუნებრივად თხელდება, რის გამოც ძირი ვიწროვდება და ღერი სიმკვრივეს კარგავს.',
+          'კარგი ამბავი ისაა, რომ ეს ცოცხალი გარემოა. როცა ორგანიზმი დროულად იღებს თმისთვის აუცილებელ ნუტრიენტებს, ძირის საყრდენი მყარი რჩება და თმა სისქეს დიდხანს ინარჩუნებს.'
+        ] : step.body;
         return `
           <div class="fade-in pt-4">
             <div class="bg-burgundy text-cream rounded-3xl p-7 sm:p-8 shadow-soft border border-roseaccent/25">
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 text-cta-gold text-xs font-semibold tracking-wide mb-5">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
-                </svg>
-                <span>${step.badge}</span>
-              </div>
-
               <h2 class="font-serif text-2xl font-semibold text-white leading-snug mb-4">
                 ${step.headline}
               </h2>
 
               <div class="space-y-3.5 text-[14px] text-cream/90 leading-relaxed">
-                ${step.body.map(p => `<p>${p}</p>`).join('')}
+                ${body.map(p => `<p>${p}</p>`).join('')}
               </div>
             </div>
           </div>
@@ -1298,7 +1304,29 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
         </section>`;
     }
 
+    function experienceLine(a) {
+      const methods = a.methods || [];
+      if (methods.includes('none')) return 'რადგან სერიოზული ნაბიჯი ჯერ არ გადაგიდგამს, ახლა საუკეთესო დროა ძირს თავიდანვე სწორი შიდა მხარდაჭერა მისცე.';
+      if (methods.includes('procedures')) return 'პროცედურები კარგ ბიძგს აძლევს ძირს, მაგრამ შედეგის შესანარჩუნებლად ორგანიზმს ყოველდღიური შიდა საშენი მასალა სჭირდება.';
+      if (!['no_result','temporary','using_now'].includes(a.q12)) return '';
+      if (methods.includes('supplements')) return 'ჩვეულებრივი ვიტამინები და სტანდარტული კოლაგენი სხეულში ჯერ სხვა ქსოვილებზე ნაწილდება, თმის ძირამდე კი მცირე ნაწილი აღწევს.';
+      if (methods.includes('topical') || methods.includes('natural')) return 'აქამდე ძირითადად გარეგანი მოვლა გიცდია. ეს ღერის ზედაპირს იცავს, მაგრამ კანის ქვეშ არსებულ კოლაგენის ბალიშამდე ვერ აღწევს.';
+      return '';
+    }
+
+    function goalLine(a) {
+      const options = STEPS.find(step => step.id === 'q1').options;
+      const labels = (a.q1 || []).map(value => options.find(o => o.value === value)?.label).filter(Boolean);
+      if (!labels.length) return '';
+      const target = labels.length === 1 ? 'შენს მიზანს' : 'შენს მიზნებს';
+      const ending = labels.length === 1 && labels[0] === 'თმის არსებული მდგომარეობის შენარჩუნება'
+        ? 'და თმას სიმკვრივესა და ძალას უნარჩუნებს.' : 'და თმას რეალურად აღადგენს.';
+      return `იმისთვის, რომ მიაღწიო ${target} (${labels.join(', ')}), საჭიროა თმისთვის სპეციალურად შექმნილი, მაღალშეწოვადი საშენი ნუტრიენტები, რომლებიც ყოველდღიურად აღწევს ძირებში ${ending}`;
+    }
+
     function renderResultsContainer() {
+      const experience = experienceLine(state.answers);
+      const goal = goalLine(state.answers);
       const analysis=computeAnalysis();
       const signals=buildBodySignals(state.answers);
       const paid=state.unlockedPaid;
@@ -1327,11 +1355,13 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
 
         ${state.answers.q3==='ორსულობა ან მისი დაგეგმვა'?'<p class="chapter">მნიშვნელოვანია ორსულობისას: ნებისმიერი დანამატის დაწყებამდე აუცილებელია შენს ექიმთან შეთანხმება.</p>':state.answers.q3==='მშობიარობის შემდგომი პერიოდი'?'<p class="chapter">მშობიარობის შემდეგ, განსაკუთრებით ძუძუთი კვების პერიოდში, ნებისმიერი დანამატის მიღება ექიმთან შეათანხმე.</p>':''}
         ${paid ? renderPaidReport() : `<section class="chapter folio-grid product-recommendation" id="product-recommendation" tabindex="-1" aria-labelledby="recommendation-title">
-          <h2 class="consult-intro" id="recommendation-title">თამრას თმის კონსულტანტის რეკომენდაცია</h2>
+          <h2 class="consult-intro" id="recommendation-title">შენი პერსონალური რეკომენდაცია</h2>
           ${previewProductProfiles()}
           <div class="reading recommendation-copy">
             ${recommendation.text.map(paragraph=>`<p>${paragraph}</p>`).join("")}
+            ${experience ? `<p>${experience}</p>` : ''}
             <p class="recommendation-lead">ამიტომ შენი თმის პროფილის მიხედვით გირჩევ გაეცნო</p>
+            ${goal ? `<p>${goal}</p>` : ''}
             <a class="recommendation-button recommendation-primary" href="${inlineProduct ? '#quiz-inline-product' : '/product/nano-collagen?utm_source=quiz&utm_medium=referral&utm_content=result_recommendation'}" target="${inlineProduct ? '_self' : '_top'}" onclick="if(inlineProduct) openInlineProduct(event); else {trackRecommendation('product_click');quizPixel('QuizProductClicked')}"><span><strong>NANO COLLAGEN HAIR ACTIVE DA-1</strong></span><span aria-hidden="true">${inlineProduct ? "↓" : "→"}</span></a>
           </div>
 
