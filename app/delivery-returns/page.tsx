@@ -13,34 +13,24 @@ export default function DeliveryReturnsPage() {
       title="მიწოდება, გაუქმება, დაბრუნება და თანხის ანაზღაურება"
       updated="ბოლო განახლება: 2026 წლის 23 ივლისი"
     >
-      <PolicySection title="1. წინასწარი შეკვეთა">
-        <PolicyList
-          items={[
-            "THAMRA ამ ეტაპზე იყიდება წინასწარი შეკვეთით.",
-            "წინასწარი შეკვეთების გაგზავნის სავარაუდო დაწყების თარიღია 2026 წლის 10 სექტემბერი.",
-          ]}
-        />
-      </PolicySection>
-
-      <PolicySection title="2. მიწოდება">
+      <PolicySection title="1. მიწოდება">
         <PolicyList
           items={[
             "მიწოდება ხორციელდება EasyWay-ის მეშვეობით მთელი საქართველოს მასშტაბით.",
             "თბილისი — EasyWay-ისთვის გადაცემიდან დაახლოებით 1–3 სამუშაო დღე.",
             "რეგიონები — დაახლოებით 2–7 სამუშაო დღე.",
             "ცალკეულ დასახლებებში მიწოდება დამოკიდებულია EasyWay-ის მოქმედ მარშრუტზე.",
-            "მიწოდების ღირებულება გამოითვლება მისამართისა და ამანათის პარამეტრების მიხედვით და მომხმარებელს გადახდამდე უნდა ეცნობოს.",
           ]}
         />
       </PolicySection>
 
-      <PolicySection title="3. შეკვეთის გაუქმება">
+      <PolicySection title="2. შეკვეთის გაუქმება">
         <PolicyList
           items={["შეკვეთის გაუქმება შესაძლებელია მის EasyWay-ისთვის გადაცემამდე."]}
         />
       </PolicySection>
 
-      <PolicySection title="4. პროდუქტის დაბრუნება">
+      <PolicySection title="3. პროდუქტის დაბრუნება">
         <PolicyList
           items={[
             "გაუხსნელი და ჰერმეტულად დაცული პროდუქტის დაბრუნების მოთხოვნა შესაძლებელია მიღებიდან 14 კალენდარული დღის განმავლობაში.",
@@ -50,7 +40,7 @@ export default function DeliveryReturnsPage() {
         />
       </PolicySection>
 
-      <PolicySection title="5. დაზიანებული ან არასწორი პროდუქტი">
+      <PolicySection title="4. დაზიანებული ან არასწორი პროდუქტი">
         <PolicyList
           items={[
             "დაზიანებული, დეფექტური ან არასწორად მიწოდებული პროდუქტის დაბრუნების ხარჯს იხდის THAMRA.",
@@ -58,7 +48,7 @@ export default function DeliveryReturnsPage() {
         />
       </PolicySection>
 
-      <PolicySection title="6. თანხის დაბრუნება">
+      <PolicySection title="5. თანხის დაბრუნება">
         <PolicyList
           items={[
             "თანხა ბრუნდება იმავე გადახდის საშუალებით, მოთხოვნის მიღებიდან არაუგვიანეს 14 კალენდარული დღისა.",
@@ -67,7 +57,7 @@ export default function DeliveryReturnsPage() {
         />
       </PolicySection>
 
-      <PolicySection title="7. დაბრუნება და გაუქმება">
+      <PolicySection title="6. დაბრუნება და გაუქმება">
         <P style={{ marginBottom: 20 }}>
           დაბრუნებისა და გაუქმების მოთხოვნისთვის დაგვიკავშირდი:
         </P>
