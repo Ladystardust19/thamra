@@ -1367,8 +1367,8 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
           <div class="reading recommendation-copy">
             ${recommendation.text.map(paragraph=>`<p>${typeof paragraph === 'function' ? paragraph(state.answers) : paragraph}</p>`).join("")}
             ${experience ? `<p>${experience}</p>` : ''}
-            <p class="recommendation-lead">ამიტომ შენი თმის პროფილის მიხედვით გირჩევ გაეცნო</p>
             ${goal ? `<p>${goal}</p>` : ''}
+            <p class="recommendation-lead">ამიტომ შენი პასუხებიდან გამომდინარე გირჩევ გაეცნო</p>
             <a class="recommendation-button recommendation-primary" href="${inlineProduct ? '#quiz-inline-product' : '/product/nano-collagen?utm_source=quiz&utm_medium=referral&utm_content=result_recommendation'}" target="${inlineProduct ? '_self' : '_top'}" onclick="if(inlineProduct) openInlineProduct(event); else {trackRecommendation('product_click');quizPixel('QuizProductClicked')}"><span><strong>NANO COLLAGEN HAIR ACTIVE DA-1</strong></span><span aria-hidden="true">${inlineProduct ? "↓" : "→"}</span></a>
           </div>
 
