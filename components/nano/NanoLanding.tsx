@@ -49,10 +49,12 @@ export default function NanoLanding({ prices }: { prices: Prices }) {
     <>
       <NanoVisitTracker />
       <main data-nano-landing className="bg-cream">
-        <Hero monthlyPrice={prices[BUNDLES[0].id] ?? null} />
-        <CourseSelector prices={prices} selected={selected} onSelect={setSelected} checkoutHref={checkoutHref} />
-        <NutritionBenefits />
         <Timeline />
+        <section aria-label="Nano-Collagen Hair Active Da-1 და შეკვეთა">
+          <Hero />
+          <CourseSelector prices={prices} selected={selected} onSelect={setSelected} checkoutHref={checkoutHref} />
+        </section>
+        <NutritionBenefits />
         <Experts />
         <Testimonials />
         <FormulaStory />
@@ -137,9 +139,9 @@ function NutritionBenefits() {
 }
 
 /* ============================ 1. HERO ============================ */
-function Hero({ monthlyPrice }: { monthlyPrice: number | null }) {
+function Hero() {
   return (
-    <section data-nano-section="hero" className="px-5 pb-12 pt-20 md:px-8 lg:pb-16 lg:pt-32">
+    <div data-nano-section="hero" className="px-5 py-8 md:px-8 lg:py-12">
       <div className="mx-auto grid max-w-6xl items-center gap-4 lg:grid-cols-2 lg:items-start lg:gap-16">
         <div className="mx-auto w-full max-w-md lg:hidden">
           <h1 className="whitespace-pre-line [font-family:var(--font-cormorant),Georgia,serif] text-[clamp(1.65rem,7vw,2.2rem)] font-bold leading-[1.06] tracking-[0.025em] text-oxblood">
@@ -183,7 +185,7 @@ function Hero({ monthlyPrice }: { monthlyPrice: number | null }) {
 
         {/* Mobile purchase shortcut */}
         <div className="mx-auto w-full max-w-md lg:hidden">
-          <HeroPurchaseShortcut monthlyPrice={monthlyPrice} />
+          <HeroPurchaseShortcut />
         </div>
 
         {/* Copy + purchase */}
@@ -194,7 +196,7 @@ function Hero({ monthlyPrice }: { monthlyPrice: number | null }) {
           <div className="hidden lg:block">
             <HeroTagline />
             <div className="mt-5 max-w-lg">
-              <HeroPurchaseShortcut monthlyPrice={monthlyPrice} />
+              <HeroPurchaseShortcut />
             </div>
           </div>
 
@@ -236,7 +238,7 @@ function Hero({ monthlyPrice }: { monthlyPrice: number | null }) {
 
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -249,15 +251,9 @@ function HeroTagline() {
   );
 }
 
-function HeroPurchaseShortcut({ monthlyPrice }: { monthlyPrice: number | null }) {
+function HeroPurchaseShortcut() {
   return (
     <>
-      {monthlyPrice !== null && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-oxblood/15 pt-3">
-          <span className="font-body text-[14px] text-read">1 შეფუთვა · {BUNDLES[0].servings}</span>
-          <span data-nano-price className="font-display text-[2rem] leading-none text-oxblood tabular-nums">{monthlyPrice.toLocaleString("ka-GE")} ₾</span>
-        </div>
-      )}
       <a href="#nano-bundles" className="mt-3 flex min-h-[48px] w-full items-center justify-center rounded-full bg-oxblood px-4 py-3 text-center font-body text-[15px] font-semibold text-cream-soft transition-colors hover:bg-oxblood-dark">
         იხილე შეძენის ვარიანტები
       </a>
@@ -270,7 +266,7 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
   const selectedPrice = prices[selected] ?? null;
   const checkoutClass = "mt-4 flex w-full items-center justify-center rounded-full bg-oxblood px-6 py-4 font-body text-[16px] tracking-wide text-cream-soft transition-colors hover:bg-oxblood-dark font-semibold";
   return (
-    <section id="nano-bundles" data-nano-section="bundles" aria-labelledby="nano-order-title" className="scroll-mt-20 border-y border-oxblood/15 bg-cream px-3 py-10 sm:px-6 sm:py-16 lg:py-20">
+    <div id="nano-bundles" data-nano-section="bundles" aria-labelledby="nano-order-title" className="scroll-mt-20 border-y border-oxblood/15 bg-cream px-3 py-10 sm:px-6 sm:py-16 lg:py-20">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center justify-items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-5">
         <h2 id="nano-order-title" className="order-1 w-full lg:order-none max-w-xl text-center font-display leading-tight text-oxblood lg:col-start-1 lg:row-start-1 lg:self-end">
           <span className="block text-balance text-[clamp(1.65rem,6.2vw,2.65rem)]">Nano-Collagen Hair Active Da-1</span>
@@ -369,7 +365,7 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
           <OrderProductVideo />
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -644,7 +640,7 @@ const CURVE_BASELINE = 80; // y% where connectors end / month labels sit
 
 function Timeline() {
   return (
-    <section id="nano-timeline" aria-labelledby="nano-timeline-title" className="bg-cream px-5 py-20 md:px-8 md:py-28">
+    <section id="nano-timeline" aria-labelledby="nano-timeline-title" className="bg-cream px-5 pt-24 pb-6 md:px-8 md:pt-32 md:pb-10">
       <div className="mx-auto max-w-5xl">
         <h2 id="nano-timeline-title" className="inline-block max-w-2xl rounded-[1.5rem] bg-surface/70 px-6 py-4 font-display text-[1.95rem] font-normal leading-[1.15] text-oxblood sm:text-[2.2rem] md:text-[2.75rem]">
           {TIMELINE.title}
