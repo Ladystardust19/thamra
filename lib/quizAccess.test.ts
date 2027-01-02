@@ -33,7 +33,7 @@ it.each(["pending","failed","completed"])("gates the full template on verified o
 });
 it("keeps the initial assessment public and the detailed report private",async()=>{
   const html=await (await GET(new NextRequest("https://thamra.ge/api/quiz-report?demo=1"))).text();
-  expect(html).toContain("თამრას თმის კონსულტანტის რეკომენდაცია");
+  expect(html).toContain("შენი პერსონალური რეკომენდაცია");
   expect(html).toContain("/product/nano-collagen?utm_source=quiz");
   expect(html).not.toContain("დაჯავშნე 45 წუთიანი ვიდეო კონსულტაცია · 90 ₾");
   expect(html).not.toContain("function renderPaidReport");
