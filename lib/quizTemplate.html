@@ -294,14 +294,15 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
         id: 'q7',
         type: 'single',
         title: 'ბოლო ექვს თვეში როგორ შეიცვალა შენი კვება?',
-        reason: 'თმის ღერის 85%-ზე მეტი ცილისგან შედგება.',
+        reason: 'თმას ზრდისა და სისქისთვის მუდმივად სჭირდება ცილა, ამინომჟავები და მიკროელემენტები. ბოლო 6 თვის განმავლობაში კვების რაციონის ცვლილება ხდება ფარული დეფიციტების მიზეზი, რაც თმის ხარისხზე პირდაპირ გავლენას ახდენს.',
         options: [
           { value: 'დაბალანსებული', label: 'დაბალანსებულად ვიკვებები' },
           // Preserve index 1 for reports saved with the old combined answer.
           { value: 'არარეგულარული', label: 'არარეგულარული, ცილას თითქმის არ ვიღებ' },
           { value: 'დიეტა', label: 'დიეტაზე ვარ ან საგრძნობლად დავიკელი წონაში' },
           { value: 'არაჯანსაღად ვიკვებები', label: 'არაჯანსაღად ვიკვებები' },
-          { value: 'ნაკლებ ცილოვან საკვებს ვიღებ', label: 'ნაკლებ ცილოვან საკვებს ვიღებ' }
+          { value: 'ნაკლებ ცილოვან საკვებს ვიღებ', label: 'ნაკლებ ცილოვან საკვებს ვიღებ' },
+          { value: 'ზოგჯერ ვახერხებ სწორად კვებას', label: 'ზოგჯერ ვახერხებ სწორად კვებას' }
         ]
       },
       {
@@ -601,7 +602,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
       
 
       let nutritionScore = 24;
-      const splitNutritionAnswer = ['არაჯანსაღად ვიკვებები', 'ნაკლებ ცილოვან საკვებს ვიღებ'].includes(a.q7);
+      const splitNutritionAnswer = ['არაჯანსაღად ვიკვებები', 'ნაკლებ ცილოვან საკვებს ვიღებ', 'ზოგჯერ ვახერხებ სწორად კვებას'].includes(a.q7);
       if (a.q7 === 'არარეგულარული' || splitNutritionAnswer) nutritionScore = 64;
       if (a.q7 === 'დიეტა') nutritionScore = 86;
 
@@ -1165,7 +1166,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
           <div class="space-y-3">
             ${(step.id === 'q1' ? [5,6,1,0,4,7].map(i => step.options[i]) :
                 step.id === 'q6' ? [3,4,1,2].map(i => step.options[i]) :
-                step.id === 'q7' ? [0,3,4,2].map(i => step.options[i]) :
+                step.id === 'q7' ? [0,3,4,5,2].map(i => step.options[i]) :
                 step.id === 'q11' ? [3,0,1,2,4].map(i => step.options[i]) :
                 step.id === 'q12' ? step.options.filter(opt => opt.value !== 'never_tried') : step.options).map((opt,index) => {
               const isSelected = isMulti
