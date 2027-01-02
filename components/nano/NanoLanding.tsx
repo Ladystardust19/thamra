@@ -145,8 +145,9 @@ function Hero({ monthlyPrice }: { monthlyPrice: number | null }) {
           <h1 className="whitespace-pre-line [font-family:var(--font-cormorant),Georgia,serif] text-[clamp(1.65rem,7vw,2.2rem)] font-bold leading-[1.06] tracking-[0.025em] text-oxblood">
             {HERO.title}
           </h1>
-          <p className="mt-2 font-body text-[16px] font-medium leading-[1.55] text-oxblood">
-            თმის კვება შიგნიდან — სისქის, მოცულობის და გაახალგაზრდავებისთვის.
+          <p className="mt-3 text-oxblood">
+            <span className="block font-display text-[1.3rem] font-medium leading-[1.35]">თმის კვება შიგნიდან,</span>
+            <span className="mt-1 block font-body text-[14px] font-normal leading-[1.55] text-oxblood/85">სისქის, მოცულობის და გაახალგაზრდავებისთვის</span>
           </p>
         </div>
 
