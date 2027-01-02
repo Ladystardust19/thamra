@@ -3,7 +3,7 @@ export const totalsId = "626e2c8f-c011-4898-b6ee-010fa86464c4";
 export const categories = {
   age: ["18–25","26–34","35–44","45–54","55+"],
   concerns: ["თმის ცვენა","გათხელება და მოცულობის დაკარგვა","სიმშრალე და მტვრევა","სისქის შენარჩუნება"],
-  goals: ["სწრაფი ზრდა","სქელი და მოცულობითი","გრძელი და ძლიერი","ბზინვარე და ელასტიკური","თმის გაახალგაზრდავება","ცვენის შეჩერება"]
+  goals: ["სწრაფი ზრდა","სქელი და მოცულობითი თმა","გრძელი და ძლიერი","ბზინვარე და ელასტიკური","თმის ელასტიურობისა და ბზინვარების დაბრუნება","ცვენის შეჩერება","ახალი თმის ზრდა","თმის არსებული მდგომარეობის შენარჩუნება"]
 };
 export const fields = ["age","concerns","goals"] as const;
 export type Counts = Record<typeof fields[number],number[]>;
@@ -15,7 +15,7 @@ export function validVotes(input:unknown):input is Counts {
     const a=(input as Counts)[k];
     return Array.isArray(a)&&a.length>0&&a.length<=categories[k].length&&
       (k!=="age"||a.length===1)&&(k!=="concerns"||!a.includes(3)||a.length===1)&&
-      new Set(a).size===a.length&&a.every(n=>Number.isInteger(n)&&n>=0&&n<categories[k].length);
+      (k!=="goals"||a.length<=6)&&new Set(a).size===a.length&&a.every(n=>Number.isInteger(n)&&n>=0&&n<categories[k].length);
   });
 }
 
