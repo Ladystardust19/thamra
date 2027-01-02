@@ -140,15 +140,12 @@ function NutritionBenefits() {
 function Hero({ monthlyPrice }: { monthlyPrice: number | null }) {
   return (
     <section data-nano-section="hero" className="px-5 pb-12 pt-20 md:px-8 lg:pb-16 lg:pt-32">
-      <div className="mx-auto grid max-w-6xl items-center gap-4 lg:grid-cols-2 lg:gap-16">
+      <div className="mx-auto grid max-w-6xl items-center gap-4 lg:grid-cols-2 lg:items-start lg:gap-16">
         <div className="mx-auto w-full max-w-md lg:hidden">
           <h1 className="whitespace-pre-line [font-family:var(--font-cormorant),Georgia,serif] text-[clamp(1.65rem,7vw,2.2rem)] font-bold leading-[1.06] tracking-[0.025em] text-oxblood">
             {HERO.title}
           </h1>
-          <p className="mt-3 text-oxblood">
-            <span className="block font-display text-[1.3rem] font-medium leading-[1.35]">თმის კვება შიგნიდან,</span>
-            <span className="mt-1 block font-body text-[14px] font-normal leading-[1.55] text-oxblood/85">სისქის, მოცულობის და გაახალგაზრდავებისთვის</span>
-          </p>
+          <HeroTagline />
         </div>
 
         {/* Packaging */}
@@ -186,16 +183,7 @@ function Hero({ monthlyPrice }: { monthlyPrice: number | null }) {
 
         {/* Mobile purchase shortcut */}
         <div className="mx-auto w-full max-w-md lg:hidden">
-          {monthlyPrice !== null && (
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-oxblood/15 pt-3">
-              <span className="font-body text-[14px] text-read">1 შეფუთვა · {BUNDLES[0].servings}</span>
-              <span data-nano-price className="font-display text-[2rem] leading-none text-oxblood tabular-nums">{monthlyPrice.toLocaleString("ka-GE")} ₾</span>
-            </div>
-          )}
-          <a href="#nano-bundles" className="mt-3 flex min-h-[48px] w-full items-center justify-center rounded-full bg-oxblood px-4 py-3 text-center font-body text-[15px] font-semibold text-cream-soft transition-colors hover:bg-oxblood-dark">
-            იხილე შეძენის ვარიანტები
-          </a>
-          <p className="mt-3 text-center font-body text-[12px] leading-relaxed text-read">უფასო მიტანა · კურიერთან გადახდის შესაძლებლობა</p>
+          <HeroPurchaseShortcut monthlyPrice={monthlyPrice} />
         </div>
 
         {/* Copy + purchase */}
@@ -203,6 +191,12 @@ function Hero({ monthlyPrice }: { monthlyPrice: number | null }) {
           <h1 className="mt-3 hidden whitespace-pre-line lg:block [font-family:var(--font-cormorant),Georgia,serif] text-[clamp(1.75rem,7.8vw,2.75rem)] font-bold leading-[1.04] tracking-[0.025em] text-oxblood md:text-[clamp(2.2rem,3.6vw,3.5rem)]">
             {HERO.title}
           </h1>
+          <div className="hidden lg:block">
+            <HeroTagline />
+            <div className="mt-5 max-w-lg">
+              <HeroPurchaseShortcut monthlyPrice={monthlyPrice} />
+            </div>
+          </div>
 
           <p className="mt-5 max-w-lg font-body text-[15px] leading-[1.8] text-read">
             Nano-Collagen Hair Active Da-1 შექმნილია ქალის თმის შინაგანი კვების შესავსებად. ესენციური ნუტრიენტებით ანიჭებს თმას სისქეს, მოცულობას და ცოცხალ ბზინვარებას.
@@ -246,20 +240,43 @@ function Hero({ monthlyPrice }: { monthlyPrice: number | null }) {
   );
 }
 
+function HeroTagline() {
+  return (
+    <p className="mt-3 text-oxblood">
+      <span className="block font-display text-[1.3rem] font-medium leading-[1.35] lg:text-[1.55rem]">თმის კვება შიგნიდან,</span>
+      <span className="mt-1 block font-body text-[14px] font-normal leading-[1.55] text-oxblood/85 lg:text-[16px]">სისქის, მოცულობის და გაახალგაზრდავებისთვის</span>
+    </p>
+  );
+}
+
+function HeroPurchaseShortcut({ monthlyPrice }: { monthlyPrice: number | null }) {
+  return (
+    <>
+      {monthlyPrice !== null && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-oxblood/15 pt-3">
+          <span className="font-body text-[14px] text-read">1 შეფუთვა · {BUNDLES[0].servings}</span>
+          <span data-nano-price className="font-display text-[2rem] leading-none text-oxblood tabular-nums">{monthlyPrice.toLocaleString("ka-GE")} ₾</span>
+        </div>
+      )}
+      <a href="#nano-bundles" className="mt-3 flex min-h-[48px] w-full items-center justify-center rounded-full bg-oxblood px-4 py-3 text-center font-body text-[15px] font-semibold text-cream-soft transition-colors hover:bg-oxblood-dark">
+        იხილე შეძენის ვარიანტები
+      </a>
+      <p className="mt-3 text-center font-body text-[12px] leading-relaxed text-read">უფასო მიტანა · კურიერთან გადახდის შესაძლებლობა</p>
+    </>
+  );
+}
+
 function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: Prices; selected: string; onSelect: (id: string) => void; checkoutHref: string }) {
   const selectedPrice = prices[selected] ?? null;
   const checkoutClass = "mt-4 flex w-full items-center justify-center rounded-full bg-oxblood px-6 py-4 font-body text-[16px] tracking-wide text-cream-soft transition-colors hover:bg-oxblood-dark font-semibold";
   return (
     <section id="nano-bundles" data-nano-section="bundles" aria-labelledby="nano-order-title" className="scroll-mt-20 border-y border-oxblood/15 bg-cream px-3 py-10 sm:px-6 sm:py-16 lg:py-20">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center justify-items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-5">
-        <h2 id="nano-order-title" className="order-1 w-full lg:order-none max-w-xl text-center font-display leading-tight text-oxblood lg:col-start-2 lg:row-start-1 lg:self-end">
+        <h2 id="nano-order-title" className="order-1 w-full lg:order-none max-w-xl text-center font-display leading-tight text-oxblood lg:col-start-1 lg:row-start-1 lg:self-end">
           <span className="block text-balance text-[clamp(1.65rem,6.2vw,2.65rem)]">Nano-Collagen Hair Active Da-1</span>
           <span className="mt-3 flex items-center justify-center gap-3 text-[1.8rem] font-bold before:h-px before:w-8 before:bg-oxblood/25 after:h-px after:w-8 after:bg-oxblood/25 lg:mt-5 lg:gap-4 lg:text-[2.25rem] lg:before:w-10 lg:after:w-10">შეკვეთა</span>
         </h2>
-        <div className="order-3 w-full max-w-[440px] px-1 lg:order-none lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:max-w-[490px] lg:px-0">
-          <OrderProductVideo />
-        </div>
-        <div className="order-2 w-full min-w-0 max-w-xl rounded-[1.75rem] border border-oxblood/10 bg-paper p-3 lg:order-none shadow-[0_12px_40px_rgba(83,46,42,.06)] sm:p-8 lg:col-start-2 lg:row-start-2 lg:self-start">
+        <div className="order-2 w-full min-w-0 max-w-xl rounded-[1.75rem] border border-oxblood/10 bg-paper p-3 lg:order-none shadow-[0_12px_40px_rgba(83,46,42,.06)] sm:p-8 lg:col-start-1 lg:row-start-2 lg:self-start">
           {/* Bundle selector */}
           <fieldset className="min-w-0 w-full">
             <legend className="sr-only">შეძენის ვარიანტი</legend>
@@ -347,6 +364,9 @@ function CourseSelector({ prices, selected, onSelect, checkoutHref }: { prices: 
             </span>
           </p>
 
+        </div>
+        <div className="order-3 w-full max-w-[440px] px-1 lg:order-none lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:max-w-[490px] lg:px-0">
+          <OrderProductVideo />
         </div>
       </div>
     </section>
