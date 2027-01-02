@@ -163,6 +163,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
         q2: null,
         q3: null,
         q3b: null,
+        cycle: null,
         q4: null,
         q5: null,
         q6: null,
@@ -413,10 +414,28 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
     // =========================================================================
     // 2. NAVIGATION & FLOW HELPERS
     // =========================================================================
+    // Session only: keep cycle information out of stored reports and analytics.
+    const cycleStep = {
+      id: 'cycle',
+      type: 'single',
+      title: 'როგორია შენი ყოველთვიური ციკლი ბოლო პერიოდში?',
+      subtitle: '',
+      options: [
+        { value: 'regular', label: 'რეგულარული' },
+        { value: 'heavy', label: 'რეგულარულია, მაგრამ უხვი და დამღლელი (ენერგიას მართმევს)' },
+        { value: 'occasionally_irregular', label: 'ხანდახან იგვიანებს ან ირევა (განსაკუთრებით სტრესის ფონზე)' },
+        { value: 'frequently_irregular', label: 'ხშირად არარეგულარულია' },
+        { value: 'skip', label: 'მირჩევნია გამოტოვება' }
+      ]
+    };
+    const showCycle = stage => stage === 'არცერთი ჩამოთვლილი';
+
     function getActiveSteps() {
       // The storage order must remain stable for previously saved reports.
       const order = ['q2','q3','q3b','q4','q5','q6','q7','interstitial1','q8','q9','q10','q11','interstitial2','methods','q12','q1'];
-      return order.map(id => STEPS.find(step => step.id === id)).filter(step => !step.condition || step.condition(state.answers));
+      const active = order.map(id => STEPS.find(step => step.id === id)).filter(step => !step.condition || step.condition(state.answers));
+      if (showCycle(state.answers.q3)) active.splice(active.findIndex(s => s.id === 'q4'), 0, cycleStep);
+      return active;
     }
 
     function startQuiz() {
@@ -471,6 +490,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
 
     function selectSingle(stepId, value) {
       state.answers[stepId] = value;
+      if (stepId === 'q3' && !showCycle(value)) state.answers.cycle = null;
       if (stepId === 'q3' && value !== 'მშობიარობის შემდგომი პერიოდი') {
         state.answers.q3b = null;
       }
@@ -511,7 +531,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
       state.consultationBooked = false;
       state.bookedSlot = null;
       state.answers = {
-        q1: [], q2: null, q3: null, q3b: null, q4: null, q5: null,
+        q1: [], q2: null, q3: null, q3b: null, cycle: null, q4: null, q5: null,
         q6: null, q7: null, q8: [], q9: [], q10: null, q11: null, methods: [], q12: null
       };
       render();
@@ -1037,7 +1057,7 @@ body.inline-results{min-height:0!important;height:auto!important;overflow:visibl
       if (state.screen === 'quiz') {
         const steps = getActiveSteps();
         const step = steps[state.stepIndex];
-        recordStage(step.id);
+        if (step.id !== 'cycle') recordStage(step.id);
         const pct = Math.round(((state.stepIndex + 1) / steps.length) * 100);
 
         backBtn.classList.remove('hidden');
